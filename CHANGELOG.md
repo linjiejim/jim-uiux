@@ -11,6 +11,15 @@
 - `NavItem` 新 `target`（`"_blank"` 自动带 `rel="noreferrer"`），`onClick` 拿到点击事件；`AppShell` 新 `actions`：品牌旁的小图标按钮，手机顶栏右端也有一份。
 - 根元素多了 `data-scroll`、`data-sidebar` 和 `group/shell`，页面可以按外壳的状态调整。
 
+## 1.10.2 · 2026-11-24
+
+长文目录的摆法、按需加载页面的切换，交付自检多两条（理由见 `references/decisions.md`「1.10.2」）。
+
+- `patterns/page-layouts.md` 新增「长文 + 目录」：正文 `narrow`，目录栏 224 宽、紧挨正文，两者作为一组在主区居中；内容区放不下时收起目录。
+- `patterns/feedback.md`：切到按需加载的页面时，页头立刻换，正文 300ms 后出骨架，不留空白；下一步多半会去的页面空闲时预取。
+- `checklist.md`：宽屏（≥ 1600）截图确认页面居中；在侧栏连续切换页面，确认正文不留空白。
+- `consumers.json` 登记 ohmwork。
+
 ## 1.10.1 · 2026-11-24
 
 英文版的更新记录；`InlineRename` 的文字和同列对齐（理由见 `references/decisions.md`「1.10.0」里标了 1.10.1 的几行）。
