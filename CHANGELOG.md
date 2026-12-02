@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.0 · 2026-12-02
+
+`AppShell` 收下游的几项：整页滚动、全宽页面、抽屉里的链接、外部链接（理由见 `references/decisions.md`「1.11.0」）。不传新参数时和原来一样。
+
+- `AppShell` 新 `scroll`：默认 `"inside"` 只滚主区域，和原来一样；`"document"` 整页滚动，侧栏和手机顶栏吸住。手机上地址栏能收起、点状态栏回到顶部，页内查找和锚点像普通网页。内容型网站用它。
+- `Page fill` 在整页滚动的外壳里取视口高度减去手机顶栏（`--shell-top`）；只滚主区域时不变。
+- 全宽页面：`hidden` 把侧栏整个收起（md 以上不留图标栏），`onCollapse` 让侧栏自己的按钮也整个收起；`mobileBar={false}` 去掉手机顶栏，用 `mobileOpen` / `onMobileOpenChange` 从页面自己的栏打开抽屉。
+- 抽屉里点任何链接都立刻关上，包括项目自己的路由链接；新标签打开的不关。
+- `NavItem` 新 `target`（`"_blank"` 自动带 `rel="noreferrer"`），`onClick` 拿到点击事件；`AppShell` 新 `actions`：品牌旁的小图标按钮，手机顶栏右端也有一份。
+- 根元素多了 `data-scroll`、`data-sidebar` 和 `group/shell`，页面可以按外壳的状态调整。
+
 ## 1.10.1 · 2026-11-24
 
 英文版的更新记录；`InlineRename` 的文字和同列对齐（理由见 `references/decisions.md`「1.10.0」里标了 1.10.1 的几行）。
