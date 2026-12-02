@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.0 · 2026-12-02
+
+`AppShell` takes in what downstream added: document scrolling, full-width pages, links in the drawer, outside links (see `references/decisions.md`, 1.11.0). Without the new props it is unchanged.
+
+- New `AppShell` `scroll`: the default `"inside"` scrolls only the main area, as before; `"document"` scrolls the whole page with the sidebar and the phone bar pinned. On phones the address bar folds away, a tap on the status bar goes to the top, and find in page and anchors work like any web page. Use it for content sites.
+- `Page fill` under a document-scrolling shell takes the viewport less the phone bar (`--shell-top`); inside-scrolling shells are unchanged.
+- Full-width pages: `hidden` folds the sidebar away entirely (no icon rail at md and up), and `onCollapse` makes the sidebar's own button do the same; `mobileBar={false}` drops the phone bar, and `mobileOpen` / `onMobileOpenChange` open the drawer from the page's own bar.
+- Any link clicked in the drawer closes it at once, the app's own router links included; links opened in a new tab leave it open.
+- New `NavItem` `target` (`"_blank"` adds `rel="noreferrer"`), and `onClick` gets the click event; new `AppShell` `actions`: small icon buttons beside the brand, repeated at the right end of the phone bar.
+- The root carries `data-scroll`, `data-sidebar` and `group/shell`, so pages can adapt to the shell's state.
+
 ## 1.10.2 · 2026-11-24
 
 Where a long read's table of contents goes, switching to pages that load on demand, and two more hand-over checks (see `references/decisions.md`, 1.10.2).

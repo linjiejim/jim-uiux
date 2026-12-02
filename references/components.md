@@ -306,6 +306,13 @@
 
 见 `patterns/layout.md`。页面里面怎么排（概览、详情页、分栏、看板……）见 `patterns/page-layouts.md`。
 
+- `AppShell` 的 `scroll`：`"inside"`（默认）只滚主区域，工具类应用用；`"document"` 整页滚动，侧栏和手机顶栏吸住，内容型网站（课程、文档、长文）用。根元素带 `data-scroll`、`data-sidebar="open|collapsed|hidden"` 和 `group/shell`，页面可以按它们调整。
+- `actions`：品牌旁边的小图标按钮（外观、语言），手机顶栏右端也有一份；侧栏收起时不显示。
+- 全宽页面：`hidden` 把侧栏整个收起（md 以上不留 56 的图标栏，抽屉照常）；`onCollapse` 让侧栏自己的按钮也是整个收起，两处按钮的意思一致。`mobileBar={false}` 去掉手机顶栏，页面自己的栏里放按钮，用 `mobileOpen` / `onMobileOpenChange` 打开抽屉。
+- 抽屉里点任何链接都立刻关上，不管是 `NavItem` 还是项目自己的路由链接；新标签打开（⌘ / Ctrl / Shift / 中键）不关。
+- `NavItem` 的 `target="_blank"` 用于离开站点的链接（自动带 `rel="noreferrer"`）；`onClick` 拿到点击事件，可以 `preventDefault` 后由路由跳转，链接照样能在新标签打开。
+- `Page fill`：在只滚主区域的外壳里铺满主区域；在整页滚动的外壳里是视口高度减去 `--shell-top`（手机顶栏的 48）。
+
 - `PageColumns`：主栏 + 320 的侧栏，侧栏吸顶。分不分栏看它自己的宽度（container query），不看窗口：≥ 896 才分两栏，主栏至少留 544（宽松留白时 528），侧栏、rail 占掉多少都一样；更窄时侧栏落到主栏下面。`asideLabel` 给侧栏起名字（读屏用）。
 
 ## 字符串
