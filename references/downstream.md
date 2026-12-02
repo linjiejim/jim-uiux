@@ -82,7 +82,7 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 
 流程：先在项目里验证 → 按 `SKILL.md`「Changing the system」改 jim-uiux（组件、gallery 示例、规范、`decisions.md` 写来源）→ 发版 → 再往下推，项目里自制的版本换成 kit 的。
 
-### 候选清单（2026-11-16 盘点）
+### 候选清单（2026-11-16 盘点，2026-12-02 补充）
 
 收了或否了就从这里删掉，结论写进 `decisions.md`（1.4.0 收了 `Info`、`Kbd`、`CopyButton`、`Callout` 和 IconButton 的提示文字；1.5.0 收了 `ResizeHandle`、`Progress`；1.8.0 收了 `Slider`、`SwatchPicker`（分类色选择）、`Stat`；1.10.0 收了 `InlineRename`（retrace、turnery 和另一个项目，输入法组字的判断来自 turnery），`overlays.md` 的重命名一行同时改了）。「kit 里已有」指 kit 组件内部已经私下实现了一份，收回来主要是导出、统一规格。
 
@@ -99,9 +99,19 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 | 嵌入页：返回键先在嵌入页内部后退；视图状态写进宿主地址 | greenhouse（`useHostBack`、`greenhouse:route`） | 补进 `overlays.md`「嵌入页」两条规则，嵌入页 kit 仍不收 |
 | kit 内部的界面图标集中到一处，可以整套换图标库 | ivan（Phosphor）、greenhouse（`ICONS`） | 换皮肤的项目需要，见下文「已知限制」 |
 | 桌面高密度档、嵌入页 kit | greenhouse | 已在 `decisions.md`「待定」 |
+| 一个 `Field` 里放一组复选框 | 一个项目（新建表单里的两组复选框） | 1.9.0 起 `Field` 里的复选框拿字段的 id，一组复选框就共用 id，点字段标签会勾上其中一个；那个项目先给每个复选框单独的 id。kit 缺口：`Field` 支持一组控件（`fieldset` + `legend`），或者出 `CheckboxGroup` |
+| 项目给自己的颜色加对比度检查 | retrace（`retrace-contrast.test.ts`：车道色、diff 底色） | `guards/contrast-lib.ts` 已经够用，缺写法说明和一个示例测试。单独成文件，重装 guards 不会覆盖 |
+| 3D 视图之上、浮层之下的两层（提示条、盖在视图上的图纸） | turnery（`--z-bench-notice` 20、`--z-bench-cover` 30） | `--z-sticky`（10）和 `--z-float`（40）之间没有层；只有一个项目，先观察 |
 
 不收：retrace 的搜索高亮、另一个项目的批量选择条（都只有一个项目）；人员选择器（依赖各项目的接口）。
 
 ## 已知限制
 
 - kit 组件内部用到的界面图标（关闭、勾选、箭头、提示级别，约 20 个）直接引 `lucide-react`。换了图标库的项目装上组件后，两套图标会混在一起。在「图标集中到一处」落地之前，先接受，或者记进项目 `DESIGN.md` 的例外。
+
+2026-12-02 turnery、retrace 和另一个项目从 1.7.0 升到 1.11.0 时查出来、还没修的：
+
+- 弹框打开时，默认焦点跳过排在前面的分段控件和开关，直接落到第一个下拉或输入框。retrace 的设置弹框因此自己指定焦点（记在它的 `DESIGN.md` 例外里）。
+- 抽屉翻页时遇到未保存的修改，确认文案仍写「关闭后……」，可这时是翻页，不是关闭。
+- 地址从外部变化（浏览器返回、点链接）时，抽屉关了，放弃修改的确认框却还留在屏幕上；浏览器返回键也会不问就丢掉草稿。
+- `pnpm consumers` 把只是落后于上游的文件也算进「反哺候选」：这次 turnery 的 `radio-group`、retrace 的 `contrast.test.ts` 都只是 1.7.0 的原样，不是项目自己改的。应按项目 `DESIGN.md` 标注的版本对比，把「落后」和「项目自己改的」分开。
