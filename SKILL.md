@@ -66,7 +66,7 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | `references/tokens.md` | Colours, categorical colours, more contrast, type, in-app text size, spacing tokens, radius, shadow, motion, knobs, presets, the theme studio, dark mode |
 | `references/components.md` | Picking or using a component; its sizes and behaviour |
 | `references/patterns/overlays.md` | Dialog vs drawer vs sheet vs popover; inspector, command palette; sizes; closing; stacking; embedded pages |
-| `references/patterns/feedback.md` | Toast, undo vs confirm, errors, loading, the five data states, infinite scroll, upload queue |
+| `references/patterns/feedback.md` | Toast, undo vs confirm, errors, loading, the five data states, rows coming and going in a live list, infinite scroll, upload queue |
 | `references/patterns/forms.md` | Fields, validation, submit, selection controls |
 | `references/patterns/list-crud.md` | Any list/table page with create, edit, delete |
 | `references/patterns/filters.md` | Search and filters on a list; faceted filters |
@@ -75,9 +75,9 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | `references/patterns/annotations.md` | Select text → comment → thread side panel |
 | `references/patterns/settings.md` | Settings and preferences pages |
 | `references/patterns/updates.md` | New version ready (restart / reload), "what's new" after an update, writing CHANGELOG.md, release notes in CI |
-| `references/patterns/layout.md` | App shell, workbench shell (rail, secondary column, inspector), page widths, responsive rules |
+| `references/patterns/layout.md` | App shell (phone tab bar included), workbench shell (rail, secondary column, inspector), page widths, responsive rules |
 | `references/patterns/page-layouts.md` | What goes inside a page: overview, detail page, list–detail split, main + aside, wizard, empty and result pages, single-card pages, editor, board, card grid; scroll and sticky rules |
-| `references/content.md` | Any visible text |
+| `references/content.md` | Any visible text; rendering Markdown written by agents or users |
 | `references/adoption.md` | Installing into a project, knobs, guards, upgrading, non-React, native apps |
 | `references/downstream.md` | What the system owns vs a project's skin; the `consumers.json` list; pushing a change down; bringing a project's idea back |
 | `references/checklist.md` | Before handing over UI work |

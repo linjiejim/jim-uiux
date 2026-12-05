@@ -14,6 +14,27 @@
   - 工具类应用（后台、编辑器、桌面应用）只滚主区域（默认 `inside`），外壳像一个固定的窗口。
   - 内容型网站（课程、文档、长文）整页滚动（`document`），侧栏和手机顶栏吸住。手机上地址栏能收起、点状态栏回到顶部，页内查找和锚点跳转都和普通网页一样。
 - 需要整个宽度的页面（全屏的演示、3D 场景、播放页）：`hidden` 把侧栏整个收起，页面自己的栏里放一个展开按钮；手机上可以去掉顶栏（`mobileBar={false}`），由页面的栏打开抽屉。
+- 手机底部标签栏（`tabs`）：地点固定、在手机上天天用的产品（同时有 App 的，网页和 App 一致），md 以下用底部标签栏代替顶栏和抽屉。
+  - 2–5 个地点，图标 + 一个短词；当前项全对比文字 + 字重 500，其余次要文字色，不加强调色。数字挂在图标右上角，和侧栏里的数字一致。
+  - 没有顶栏，品牌和 `actions` 在手机上不出现；侧栏里有、标签栏没有的入口（分组下的条目、账户）要在页面里另有去处。
+  - 高 56 加底部安全区，这个高度是外壳根元素上的 `--shell-bottom`，主区域底部让出这么多。外壳里贴底浮着的东西（右下角的按钮）放在它上面：`bottom-[calc(var(--shell-bottom)+1rem)]`。传送到 `body` 的浮层（Toast、弹框、抽屉）拿不到这个变量，它们本来就盖在标签栏上面。
+  - 屏幕键盘弹起时标签栏让开，把地方留给输入框。kit 不跟踪键盘，项目自己做：焦点在输入框里、可见区域比窗口矮了 120 以上，就在 `<html>` 上标 `data-keyboard`，再用外壳的两个属性收起标签栏。iOS Safari 和安卓 Chrome（默认）弹键盘时只缩可见区域，这样判断得到；页面设了 `interactive-widget=resizes-content` 的话，安卓会把整个窗口缩小，判断不到，标签栏就留在键盘上面。
+
+    ```ts
+    const vv = window.visualViewport
+    const editable = (el: Element | null) =>
+      el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+    const update = () =>
+      document.documentElement.toggleAttribute("data-keyboard", !!vv && editable(document.activeElement) && window.innerHeight - vv.height > 120)
+    vv?.addEventListener("resize", update)
+    addEventListener("focusin", update)
+    addEventListener("focusout", () => requestAnimationFrame(update))
+    ```
+
+    ```css
+    html[data-keyboard] [data-shell-tabs] { display: none; }
+    html[data-keyboard] [data-has-tabs] { --shell-bottom: 0px; }
+    ```
 
 ## 工作台外壳
 

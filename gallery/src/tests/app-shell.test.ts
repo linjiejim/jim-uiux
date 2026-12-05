@@ -75,6 +75,32 @@ describe("app shell", () => {
     expect(isPlainLinkClick({ ...click, button: 1, target: onLink as unknown as EventTarget })).toBe(false)
   })
 
+  it("tabs: phones get a bottom tab bar instead of the top bar, and the main area keeps room for it", () => {
+    const tabs = [
+      { key: "home", label: "首页", icon: null, href: "#/home", active: true },
+      { key: "inbox", label: "收件箱", icon: null, href: "#/inbox", badge: h("span", { "data-badge": "" }, "3") },
+    ]
+    const html = shell({ tabs })
+    expect(html).not.toContain('aria-label="打开菜单"')
+    expect(root(html)).toContain('data-has-tabs="true"')
+    expect(root(html)).toContain("[--shell-top:0px]")
+    expect(root(html)).toContain("[--shell-bottom:calc(3.5rem+env(safe-area-inset-bottom,0px))] md:[--shell-bottom:0px]")
+    expect(html).toContain("pb-(--shell-bottom)")
+    expect(html).toMatch(/<nav data-shell-tabs="" aria-label="主导航" class="fixed inset-x-0 bottom-0 [^"]*md:hidden"/)
+    expect(html).toMatch(/<a href="#\/home" aria-current="page"/)
+    expect(html).toMatch(/<a href="#\/inbox"(?![^>]*aria-current)/)
+    // the label comes before the badge, so the link reads 「收件箱 3」
+    expect(html.indexOf("收件箱")).toBeLessThan(html.indexOf("data-badge"))
+  })
+
+  it("without tabs nothing is kept at the foot", () => {
+    const html = shell()
+    expect(root(html)).toContain("[--shell-bottom:0px]")
+    expect(root(html)).not.toContain("data-has-tabs")
+    expect(html).not.toContain("data-shell-tabs")
+    expect(shell({ tabs: [] })).toContain('aria-label="打开菜单"')
+  })
+
   it("Page fill keeps filling its box, and under a document-scrolling shell takes the viewport below what is pinned", () => {
     const html = renderToString(h(Page, { fill: true }, "表格"))
     expect(html).toContain("h-full")

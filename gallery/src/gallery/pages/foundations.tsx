@@ -1,8 +1,10 @@
 import * as React from "react"
 import { wcagContrast, parse } from "culori"
+import { Archive, ArrowUp, Star } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { MotionRow, useFreshAbove, useListMotion } from "@/registry/jim/hooks/use-list-motion"
 import { CATEGORICAL, catClass } from "@/registry/jim/lib/categorical"
-import { Button } from "@/registry/jim/ui/button"
+import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Segmented } from "@/registry/jim/ui/segmented"
 import { Switch } from "@/registry/jim/ui/switch"
 import { DocPage, Example, Rules, Spec } from "../doc"
@@ -525,6 +527,112 @@ function MotionDemo() {
   )
 }
 
+const FEED = [
+  t("设计评审改到周四下午", "Design review moved to Thursday afternoon"),
+  t("官网首页的新文案已提交", "New home page copy is in"),
+  t("支付回调偶发超时", "Payment callback times out now and then"),
+  t("季度报告初稿", "First draft of the quarterly report"),
+  t("新同事下周一入职", "A new teammate starts on Monday"),
+  t("图标库升级到 1.66", "Icon library upgraded to 1.66"),
+  t("客户想加一个导出按钮", "A customer asks for an export button"),
+  t("测试环境的证书快到期了", "The staging certificate expires soon"),
+  t("周会纪要", "Weekly meeting notes"),
+  t("移动端底部导航的反馈", "Feedback on the phone tab bar"),
+  t("数据看板的口径说明", "How the dashboard counts"),
+  t("服务器迁移计划", "Server migration plan"),
+]
+
+type FeedItem = { id: number; title: string; starred: boolean }
+
+/**
+ * An icon that pops when its state flips: keyed by the state, so each flip mounts it again and
+ * replays the pop; a row that just appeared doesn't pop. Key it by its item where one component
+ * shows item after item (a drawer that pages), so moving to the next item doesn't pop either.
+ */
+function Pop({ on, children }: { on: boolean; children: React.ReactNode }) {
+  const [last, setLast] = React.useState(on)
+  const [flipped, setFlipped] = React.useState(false)
+  if (last !== on) {
+    setLast(on)
+    setFlipped(true)
+  }
+  return (
+    <span key={String(on)} className={cn("inline-flex", flipped && "animate-pop")}>
+      {children}
+    </span>
+  )
+}
+
+function ListMotionDemo() {
+  const next = React.useRef(10)
+  const make = (): FeedItem => {
+    const id = next.current++
+    return { id, title: FEED[id % FEED.length]!, starred: false }
+  }
+  const [items, setItems] = React.useState<FeedItem[]>(() => FEED.slice(0, 10).map((title, id) => ({ id, title, starred: id === 1 || id === 4 })))
+  const [scope, setScope] = React.useState<"all" | "starred">("all")
+  const shown = scope === "all" ? items : items.filter((i) => i.starred)
+  const rows = useListMotion(shown, (i) => String(i.id), scope)
+  const fresh = useFreshAbove(rows)
+  const update = (id: number, change: (i: FeedItem) => FeedItem | null) =>
+    setItems((list) => list.flatMap((i) => (i.id === id ? (change(i) ?? []) : [i])))
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Segmented
+          aria-label={t("范围", "Scope")}
+          value={scope}
+          onValueChange={setScope}
+          options={[
+            { value: "all", label: t("全部", "All") },
+            { value: "starred", label: t("收藏", "Starred") },
+          ]}
+        />
+        <Button onClick={() => setItems((list) => [make(), ...list])}>{t("来一条", "One arrives")}</Button>
+        <Button onClick={() => setItems((list) => [...Array.from({ length: 8 }, make), ...list])}>{t("一次来 8 条", "Eight at once")}</Button>
+      </div>
+      <div className="relative">
+        {fresh.count > 0 && (
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={fresh.jump}
+            className="absolute top-3 left-1/2 z-[1] -translate-x-1/2 animate-drop-in rounded-full shadow-overlay"
+          >
+            <ArrowUp />
+            {t(`${fresh.count} 条新`, `${fresh.count} new`)}
+          </Button>
+        )}
+        <div className="h-72 overflow-y-auto rounded-lg border bg-background">
+          <div ref={fresh.sentinel} aria-hidden />
+          {rows.map((r) => (
+            <MotionRow key={r.key} motion={r.motion}>
+              <div className="flex items-center gap-1 border-b py-1 pr-2 pl-4">
+                <span className="min-w-0 flex-1 truncate text-body">{r.item.title}</span>
+                <IconButton
+                  label={r.item.starred ? t("取消收藏", "Unstar") : t("收藏", "Star")}
+                  aria-pressed={r.item.starred}
+                  size="icon-sm"
+                  onClick={() => update(r.item.id, (i) => ({ ...i, starred: !i.starred }))}
+                  className={r.item.starred ? "text-foreground" : "text-muted-foreground"}
+                >
+                  <Pop on={r.item.starred}>
+                    <Star className={cn(r.item.starred && "fill-current")} />
+                  </Pop>
+                </IconButton>
+                <IconButton label={t("归档", "Archive")} size="icon-sm" onClick={() => update(r.item.id, () => null)} className="text-muted-foreground">
+                  <Archive />
+                </IconButton>
+              </div>
+            </MotionRow>
+          ))}
+          {!rows.length && <p className="p-4 text-small text-muted-foreground">{t("没有收藏的条目", "Nothing starred")}</p>}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function CurveDemo() {
   const [end, setEnd] = React.useState(false)
   const rows: [string, string, string][] = [
@@ -606,14 +714,37 @@ export function MotionPage() {
           ]}
         />
       </Example>
+      <Example
+        title={t("列表里的进出", "Rows coming and going")}
+        note={t(
+          "归档一条、在「收藏」里取消收藏、来一条新的；往下滚一点再来一条。",
+          "Archive a row, unstar one under Starred, let one arrive; scroll down a little and let another arrive.",
+        )}
+        info={
+          <div className="flex flex-col gap-2">
+            <span>
+              {t(
+                "来了一行就展开进来（slow 240ms），走了一行就原地收起（base 200ms），旁边的行滑过去补位，不跳。换范围、第一次加载、一次来走超过 6 行，都当成新列表直接换，不动。正往下读时来了新的，不把正在读的顶走，顶上浮出「↑ N 条新」，点了回到顶部。收藏的星翻转时弹一下。减少动效时只淡入淡出。",
+                "A row that arrives unfolds in (slow 240ms), one that leaves folds away where it was (base 200ms), and the rows around it slide over instead of jumping. Another scope, the first load, or more than 6 rows at once is a new list: it just shows. When rows arrive while you read further down, the list doesn't push what you're reading away: a “↑ N new” pill appears and takes you back up. The star pops when it flips. With reduced motion, rows only fade.",
+              )}
+            </span>
+            <code className="font-mono text-caption">registry/jim/hooks/use-list-motion.tsx</code>
+          </div>
+        }
+        canvas="sunken"
+      >
+        <ListMotionDemo />
+      </Example>
       <Example title={t("用法", "Usage")} canvas="none">
         <Rules
           dos={[
-            t("列表新增项淡入；删除项淡出后再收起", "New list items fade in; removed ones fade out, then collapse"),
+            t("只在东西来了、走了、变了的时候动", "Move only when something comes, goes or changes"),
+            t("列表里来了一行展开进来，走了一行原地收起", "A row that arrives unfolds in; one that leaves folds away where it was"),
             t("数字变化直接跳到新值", "Numbers jump straight to the new value"),
             t("进行中才转圈，完成即停", "Spin only while working; stop when done"),
           ]}
           donts={[
+            t("换筛选、翻页时整个列表一起动", "The whole list moving when the filter or page changes"),
             t("视差、滚动劫持", "Parallax, scroll hijacking"),
             t("入场时整页依次飞入", "Pages flying in piece by piece"),
             t("装饰性循环、粒子、彩带", "Decorative loops, particles, confetti"),

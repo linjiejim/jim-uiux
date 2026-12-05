@@ -5,12 +5,16 @@ import "./gallery/i18n"
 import "@fontsource-variable/inter/opsz.css"
 import "./index.css"
 import { App } from "./gallery/app"
+import { PhoneTabsFrame } from "./gallery/pages/layouts"
 import { initStudio } from "./gallery/studio/store"
 
 initStudio()
 
+// ?frame=phone-tabs: a demo that needs a phone-wide window of its own, shown in an iframe on its page
+const frame = new URLSearchParams(window.location.search).get("frame")
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {frame === "phone-tabs" ? <PhoneTabsFrame /> : <App />}
   </StrictMode>,
 )
