@@ -1,8 +1,9 @@
 import * as React from "react"
-import { ArrowLeft, FileQuestion, MoreHorizontal, Pencil, Sprout } from "lucide-react"
+import { ArrowLeft, FileQuestion, FolderKanban, House, Inbox, MoreHorizontal, Pencil, Settings, Sprout } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CHART_SERIES, catVar } from "@/registry/jim/lib/categorical"
 import { formatDate } from "@/registry/jim/lib/format"
+import { AppShell, NavGroup, NavItem, type ShellTab } from "@/registry/jim/ui/app-shell"
 import { Badge, StatusDot } from "@/registry/jim/ui/badge"
 import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Card, CardGrid } from "@/registry/jim/ui/card"
@@ -10,13 +11,13 @@ import { DetailList } from "@/registry/jim/ui/drawer"
 import { Field, FieldGroup } from "@/registry/jim/ui/field"
 import { Info } from "@/registry/jim/ui/info"
 import { Input } from "@/registry/jim/ui/input"
-import { PageColumns, PageHeader, Section } from "@/registry/jim/ui/page"
+import { Page, PageColumns, PageHeader, Section } from "@/registry/jim/ui/page"
 import { Stat, StatGrid } from "@/registry/jim/ui/stat"
 import { StateView } from "@/registry/jim/ui/state"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/jim/ui/tabs"
 import { DocPage, Example, Spec } from "../doc"
 import { fmtMoney, projects, statusMeta } from "../data"
-import { t } from "../i18n"
+import { lang, t } from "../i18n"
 
 /* ---------- wireframe pieces: token colours only, so they follow the skin ---------- */
 
@@ -455,6 +456,25 @@ export function LayoutsPage() {
         </CardGrid>
       </Example>
 
+      <Example
+        title={t("手机底部标签栏", "Phone tab bar")}
+        note={t("AppShell 的 tabs：手机上没有顶栏和抽屉，底部一条标签栏。", "AppShell tabs: on phones, no top bar and no drawer, but a tab bar at the bottom.")}
+        info={
+          <div className="flex flex-col gap-2">
+            <span>
+              {t(
+                "2–5 个地点，像 App 的标签栏。高 56 加底部安全区，这个高度是 --shell-bottom，主区域底部让出这么多；md 以上回到侧栏。数字挂在图标右上角。键盘弹起时让开要项目自己做（layout.md 有写法）。",
+                "2–5 places, like an app's tab bar. 56 tall plus the bottom safe area; that height is --shell-bottom, and the main area keeps that much room at its foot. From md up it's the sidebar again. Counts sit at the icon's top right. Stepping aside for the on-screen keyboard is up to the project (layout.md has a recipe).",
+              )}
+            </span>
+            <code className="font-mono text-caption">registry/jim/ui/app-shell.tsx · references/patterns/layout.md</code>
+          </div>
+        }
+        canvas="sunken"
+      >
+        <PhoneTabsDemo />
+      </Example>
+
       <Example title={t("每一页都一样", "On every page")} canvas="none">
         <Spec
           rows={[
@@ -492,6 +512,78 @@ export function LayoutsPage() {
 }
 
 /* ---------- live demos ---------- */
+
+/** The tab bar follows the window's breakpoints, so it shows in a phone-wide frame: the real AppShell (`?frame=phone-tabs`, main.tsx). */
+function PhoneTabsDemo() {
+  return (
+    <div className="flex justify-center">
+      <iframe
+        title={t("手机上的应用外壳：底部标签栏", "The app shell on a phone, with a bottom tab bar")}
+        src={`?frame=phone-tabs&lang=${lang}`}
+        loading="lazy"
+        className="h-[640px] w-[375px] max-w-full rounded-2xl border bg-background"
+      />
+    </div>
+  )
+}
+
+const shellPlaces = () => [
+  { key: "home", label: t("首页", "Home"), icon: <House /> },
+  { key: "inbox", label: t("收件箱", "Inbox"), icon: <Inbox />, count: 3 },
+  { key: "projects", label: t("项目", "Projects"), icon: <FolderKanban /> },
+  { key: "settings", label: t("设置", "Settings"), icon: <Settings /> },
+]
+
+/** What the frame above shows: an AppShell with `tabs`; the tabs and the sidebar route through onClick. */
+export function PhoneTabsFrame() {
+  const places = shellPlaces()
+  const [here, setHere] = React.useState("inbox")
+  const go = (key: string) => (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault()
+    setHere(key)
+  }
+  const tabs: ShellTab[] = places.map((p) => ({
+    key: p.key,
+    label: p.label,
+    icon: p.icon,
+    href: `#${p.key}`,
+    active: p.key === here,
+    onClick: go(p.key),
+    badge: p.count ? (
+      <Badge tone="warning" className="tabular h-4 min-w-4 justify-center rounded-full px-1">
+        {p.count}
+      </Badge>
+    ) : undefined,
+  }))
+  const place = places.find((p) => p.key === here)!
+  return (
+    <AppShell
+      tabs={tabs}
+      brand={<span className="text-body font-semibold">{t("苗圃", "Seedbed")}</span>}
+      sidebar={
+        <NavGroup>
+          {places.map((p) => (
+            <NavItem key={p.key} icon={p.icon} label={p.label} href={`#${p.key}`} active={p.key === here} onClick={go(p.key)} />
+          ))}
+        </NavGroup>
+      }
+    >
+      <Page width="narrow">
+        <PageHeader title={place.label} />
+        <ul className="flex flex-col">
+          {projects.slice(0, 14).map((p) => (
+            <li key={p.id} className="border-b">
+              <a href={`#${here}/${p.id}`} onClick={(e) => e.preventDefault()} className="flex items-center gap-3 py-3">
+                <span className="min-w-0 flex-1 truncate text-body">{p.name}</span>
+                <StatusDot tone={statusMeta[p.status].tone}>{statusMeta[p.status].label}</StatusDot>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Page>
+    </AppShell>
+  )
+}
 
 const months = [62, 74, 58, 81, 77, 92, 88]
 // May–Nov, in the page's language

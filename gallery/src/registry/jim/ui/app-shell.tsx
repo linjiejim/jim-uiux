@@ -31,7 +31,27 @@ import { Tooltip } from "@/registry/jim/ui/tooltip"
  * `onMobileOpenChange`. `actions` puts small icon controls beside the brand.
  * The root carries data-sidebar="open|collapsed|hidden", data-scroll and the
  * group/shell class, for pages that adapt to the room they get.
+ *
+ * Phone tabs: with `tabs`, below md there is no top bar and no drawer but a
+ * bottom tab bar, like an app's (nav[data-shell-tabs]). Its height, safe area
+ * included, is --shell-bottom on the root (0 at md+ and without tabs): the main
+ * area keeps that much room at its foot, and anything floating at the bottom
+ * inside the shell sits above it. The root gets data-has-tabs. The bar doesn't
+ * step aside for the on-screen keyboard by itself: the kit doesn't track the
+ * keyboard, patterns/layout.md has the recipe (html[data-keyboard]).
  */
+export interface ShellTab {
+  key: string
+  label: string
+  icon: React.ReactNode
+  href: string
+  active?: boolean
+  /** A count or dot over the icon. */
+  badge?: React.ReactNode
+  /** Gets the click, so the app's router can take it (preventDefault + navigate), like NavItem. */
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void
+}
+
 const KEY = "sidebar:collapsed"
 
 /** A plain left click on a link, not one that opens a new tab or window: the drawer closes for it. */
@@ -62,6 +82,7 @@ export function AppShell({
   onMobileOpenChange,
   onCollapse,
   scroll = "inside",
+  tabs,
 }: {
   sidebar: React.ReactNode
   brand: React.ReactNode
@@ -81,7 +102,10 @@ export function AppShell({
   onCollapse?: () => void
   /** Who scrolls: the document (pages that read like pages) or the main area inside a fixed frame (app-like). */
   scroll?: "document" | "inside"
+  /** Phones get these as a bottom tab bar instead of the top bar and the drawer (2–5 places). */
+  tabs?: ShellTab[]
 }) {
+  const phoneTabs = !!tabs?.length
   const doc = scroll === "document"
   const [railChoice, setCollapsed] = React.useState(() => typeof localStorage !== "undefined" && localStorage.getItem(KEY) === "1")
   const collapsed = railChoice && !onCollapse
@@ -114,9 +138,15 @@ export function AppShell({
   }
   return (
     <div
-      className={cn("group/shell flex", doc ? "min-h-dvh" : "h-dvh overflow-hidden", mobileBar ? "[--shell-top:3rem] md:[--shell-top:0px]" : "[--shell-top:0px]")}
+      className={cn(
+        "group/shell flex",
+        doc ? "min-h-dvh" : "h-dvh overflow-hidden",
+        mobileBar && !phoneTabs ? "[--shell-top:3rem] md:[--shell-top:0px]" : "[--shell-top:0px]",
+        phoneTabs ? "[--shell-bottom:calc(3.5rem+env(safe-area-inset-bottom,0px))] md:[--shell-bottom:0px]" : "[--shell-bottom:0px]",
+      )}
       data-sidebar={hidden ? "hidden" : collapsed ? "collapsed" : "open"}
       data-scroll={scroll}
+      data-has-tabs={phoneTabs || undefined}
     >
       <ShellCtx.Provider value={{ collapsed, closeMobile: () => {} }}>
         {!hidden && (
@@ -141,7 +171,7 @@ export function AppShell({
       </ShellCtx.Provider>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {mobileBar && (
+        {mobileBar && !phoneTabs && (
           <div className={cn("flex h-12 shrink-0 items-center gap-2 border-b px-2 md:hidden", doc && "sticky top-0 z-(--z-sticky) bg-background")}>
             <IconButton label={s().openMenu} onClick={() => setMobileOpen(true)}>
               <Menu />
@@ -150,8 +180,40 @@ export function AppShell({
             {actions}
           </div>
         )}
-        <div className={doc ? "flex-1" : "min-h-0 flex-1 overflow-y-auto"}>{children}</div>
+        <div className={cn(doc ? "flex-1" : "min-h-0 flex-1 overflow-y-auto", phoneTabs && "pb-(--shell-bottom)")}>{children}</div>
       </div>
+
+      {phoneTabs && (
+        <nav
+          data-shell-tabs=""
+          aria-label={s().mainNav}
+          className="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur md:hidden"
+        >
+          <ul className="grid h-14 auto-cols-fr grid-flow-col">
+            {tabs!.map((t) => (
+              <li key={t.key}>
+                {/* The label comes first in the DOM, so it is read first (“Inbox 3”); column-reverse shows it under the icon. */}
+                <a
+                  href={t.href}
+                  aria-current={t.active ? "page" : undefined}
+                  onClick={t.onClick}
+                  className={cn(
+                    "flex h-full flex-col-reverse items-center justify-center gap-0.5 text-caption text-muted-foreground transition-colors [&_svg]:size-5",
+                    "focus-visible:outline-offset-[calc(var(--focus-width)*-1)]",
+                    t.active && "font-medium text-foreground",
+                  )}
+                >
+                  <span className="max-w-full truncate px-1">{t.label}</span>
+                  <span className="relative">
+                    {t.icon}
+                    {t.badge && <span className="absolute -top-1.5 left-full -ml-2">{t.badge}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <DialogPrimitive.Root open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogPrimitive.Portal>
