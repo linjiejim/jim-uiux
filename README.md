@@ -87,6 +87,10 @@ The docs are written in Chinese; component APIs and code are in English.
 
 ### Screenshots in pull requests
 
+Every pull request with a visual change shows before/after: it's the step
+before opening the PR in "Changing the system" ([`SKILL.md`](SKILL.md)), and the
+[PR template](.github/pull_request_template.md) has a 「前后对比」 section for it.
+
 ```bash
 node scripts/pr-assets.mjs 14 light.png dark.png demo.mp4   # 14 is the PR number; before opening it, use draft
 ```
