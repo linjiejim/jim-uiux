@@ -179,14 +179,15 @@
 | Token | 值 | 用途 |
 | --- | --- | --- |
 | `--duration-fast` | 120ms | 悬停、按下、开关；菜单、选择器、Popover 的进出 |
-| `--duration-base` | 200ms | 弹框进入 |
-| `--duration-slow` | 240ms | 抽屉、底部弹层进入 |
+| `--duration-base` | 200ms | 弹框进入；列表里一行走了 |
+| `--duration-slow` | 240ms | 抽屉、底部弹层进入；列表里一行来了、开关图标弹一下 |
 | `--duration-exit` | 160ms | 弹框、抽屉、底部弹层退出 |
 | `--ease-out` | cubic-bezier(.22, 1, .36, 1) | 进入 |
 | `--ease-in` | cubic-bezier(.4, 0, 1, 1) | 退出 |
 | `--ease-drawer` | cubic-bezier(.32, .72, 0, 1) | 抽屉、底部弹层 |
 
-- 动画类：`animate-fade-in/out`、`pop-in/out`（弹框）、`drop-in/out`（菜单）、`slide-in-right` / `slide-out-right`（抽屉）、`slide-in-up` / `slide-out-down`（底部弹层）、`slide-in-left`（手机上的侧栏）。
+- 动画类：`animate-fade-in/out`、`pop-in/out`（弹框）、`drop-in/out`（菜单）、`slide-in-right` / `slide-out-right`（抽屉）、`slide-in-up` / `slide-out-down`（底部弹层）、`slide-in-left`（手机上的侧栏）、`row-in` / `row-out`（列表里一行来了、走了，配 `MotionRow`）、`pop`（开关图标翻转时弹一下）、`rise`（自己刚发出的一条从下面升上来）。规则见 `patterns/feedback.md`「列表里的进出」。
+- `row-in` / `row-out` 靠 `grid-template-rows` 在 0 和内容高度之间展开、收起，这不是位移，`--motion` 管不到：主题在「减少动态效果」下把这两个类换成淡入淡出。`pop` 正常时不透明、只缩放，减少动效时变成淡入。
 - 位移和缩放乘 `--motion`，它在「减少动态效果」下变为 0，于是每一种进出都只剩淡入淡出（`gallery/src/tests/motion.test.ts` 守着这条）。弹框、菜单正常时也淡入；抽屉、底部弹层正常时实心滑动，不变透明。
 - 退出动画停在终点（`forwards`）：面板卸载晚一帧也不会闪回。
 - 没写曲线和时长的 `transition-*` 默认就是 `--duration-fast` + `--ease-out`，不是 Tailwind 的 150ms。
