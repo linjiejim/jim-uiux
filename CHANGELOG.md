@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.0 · 2026-12-05
+
+手机底部标签栏、列表里一行来了走了的动效、抽屉里吸顶的一行，以及显示 Markdown 时中文加粗的写法，都收自一个私有项目（理由见 `references/decisions.md`「1.12.0」）。不传新参数时和原来一样。
+
+- `AppShell` 新 `tabs`：手机上（md 以下）不要顶栏和抽屉，换成底部一条标签栏，像 App 一样；2–5 个地点，图标右上角可以挂数字，`onClick` 能交给路由。标签栏的高度（含底部安全区）是 `--shell-bottom`，主区域底部让出这么多，根元素带 `data-has-tabs`。键盘弹起时让开的做法写在 `patterns/layout.md`。
+- 新 hook `useListMotion` + `MotionRow`：实时列表里来了一行就展开进来，走了一行就原地收起，旁边的行滑过去补位；换筛选、翻页、第一次加载、一次来走超过 6 行都不动。`useFreshAbove`：往下读时上面来了新的，数出几条，给「↑ N 条新」胶囊用，点了回到顶部。规则在 `patterns/feedback.md`「列表里的进出」。
+- 新动画 token：`animate-row-in` / `animate-row-out`（一行展开、收起，减少动效时只淡入淡出）、`animate-pop`（开关图标翻转时弹一下）、`animate-rise`（自己刚发出的一条从下面升上来）。
+- `Drawer` 新 `--drawer-bg`：面板自己的底色（浮起时 popover，停靠时 background）。抽屉里列表上面那一排切换吸顶时用它涂底，写法在 `components.md`「Drawer」。
+- `content.md` 新「显示 Markdown」：渲染 agent 和用户写的中文时加 `remark-cjk-friendly`，不然 `**为什么：**适合` 这样的加粗不生效，星号原样露在页面上。
+- `strings` 新 `mainNav`（「主导航」）。用 `configureStrings()` 传自己文案的项目要补上这一句。
+- gallery：「动效」页加了列表进出的演示（归档、来一条、一次来 8 条、换范围、「↑ N 条新」）；「页面布局」页用一个手机宽的框演示底部标签栏；「弹层」页的抽屉多了一个带吸顶标签的列表。
+
 ## 1.11.0 · 2026-12-02
 
 `AppShell` 收下游的几项：整页滚动、全宽页面、抽屉里的链接、外部链接（理由见 `references/decisions.md`「1.11.0」）。不传新参数时和原来一样。

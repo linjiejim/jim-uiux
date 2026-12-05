@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "all",
-  "description": "jim-uiux 1.11.0: theme, every component, hooks and libs",
+  "description": "jim-uiux 1.12.0: theme, every component, hooks and libs",
   "registryDependencies": [
     "@jim/utils",
     "@jim/theme",
@@ -52,6 +52,7 @@
     "@jim/use-delayed-flag",
     "@jim/use-guarded-open",
     "@jim/use-last-defined",
+    "@jim/use-list-motion",
     "@jim/use-return-focus",
     "@jim/appearance",
     "@jim/categorical",

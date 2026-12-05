@@ -84,7 +84,7 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 
 ### 候选清单（2026-11-16 盘点，2026-12-02 补充）
 
-收了或否了就从这里删掉，结论写进 `decisions.md`（1.4.0 收了 `Info`、`Kbd`、`CopyButton`、`Callout` 和 IconButton 的提示文字；1.5.0 收了 `ResizeHandle`、`Progress`；1.8.0 收了 `Slider`、`SwatchPicker`（分类色选择）、`Stat`；1.10.0 收了 `InlineRename`（retrace、turnery 和另一个项目，输入法组字的判断来自 turnery），`overlays.md` 的重命名一行同时改了）。「kit 里已有」指 kit 组件内部已经私下实现了一份，收回来主要是导出、统一规格。
+收了或否了就从这里删掉，结论写进 `decisions.md`（1.4.0 收了 `Info`、`Kbd`、`CopyButton`、`Callout` 和 IconButton 的提示文字；1.5.0 收了 `ResizeHandle`、`Progress`；1.8.0 收了 `Slider`、`SwatchPicker`（分类色选择）、`Stat`；1.10.0 收了 `InlineRename`（retrace、turnery 和另一个项目，输入法组字的判断来自 turnery），`overlays.md` 的重命名一行同时改了；1.12.0 收了一个私有项目的 `AppShell` 手机底部标签栏（`tabs`）、抽屉的 `--drawer-bg`（抽屉里吸顶的一行）、列表进出的动效（`useListMotion`、`MotionRow`、`useFreshAbove` 和四个动画 token），`content.md` 同时写了中文加粗要加 `remark-cjk-friendly`）。「kit 里已有」指 kit 组件内部已经私下实现了一份，收回来主要是导出、统一规格。
 
 | 候选 | 来源 | 判断 |
 | --- | --- | --- |

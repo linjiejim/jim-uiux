@@ -939,6 +939,20 @@
       ]
     },
     {
+      "name": "use-list-motion",
+      "type": "registry:hook",
+      "description": "List motion: a row that arrives unfolds in, one that leaves folds out where it was, so the rows around it slide instead of jumping.",
+      "registryDependencies": [
+        "@jim/utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/jim/hooks/use-list-motion.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-return-focus",
       "type": "registry:hook",
       "description": "Focus return for overlays opened from code (a row's Enter, a menu item, useConfirm): closing gives focus back.",
@@ -1054,7 +1068,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.11.0: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.12.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",
@@ -1105,6 +1119,7 @@
         "@jim/use-delayed-flag",
         "@jim/use-guarded-open",
         "@jim/use-last-defined",
+        "@jim/use-list-motion",
         "@jim/use-return-focus",
         "@jim/appearance",
         "@jim/categorical",

@@ -39,6 +39,7 @@
 | 状态标签 | `Badge`；表格里更紧凑的写法用 `StatusDot` |
 | 空、无匹配、无权限、出错 | `StateView` |
 | 加载中的占位 | `Skeleton`（静态）；短操作用 `Spinner` |
+| 实时列表里一行来了、走了（归档、标为已读、新消息） | `useListMotion` + `MotionRow`；往下读时上面来了新的，用 `useFreshAbove` 出「↑ N 条新」 |
 | 知道总量的进度（上传、导出、批处理） | `Progress`；不知道总量用 `Spinner` |
 | 拖动调整面板的宽或高 | `ResizeHandle` |
 | 数据表格 | `DataTable` |
@@ -50,7 +51,7 @@
 | 多个文件上传 | `useUploadQueue` + `UploadQueuePanel` |
 | 用户选的颜色、图表系列 | `lib/categorical.ts`：`catClass`、`categoricalFor`、`CHART_SERIES` |
 | 设置页 | `SettingsSection`、`SettingRow`、`SaveBar` |
-| 应用外壳 | `AppShell`、`NavGroup`、`NavItem` |
+| 应用外壳 | `AppShell`、`NavGroup`、`NavItem`；手机上像 App 一样的底部标签栏用 `AppShell tabs` |
 
 ## Button
 
@@ -139,6 +140,7 @@
 - 头部：标题、一行元信息、≤ 2 个图标按钮、✕。
 - 内容用 `DetailList`：标签用次要文字色，值保持全对比、可以选中。给每项传 `edit`（控件），`editing` 为真时原位变成可编辑：行高和文字起点不变；`error`、`required` 跟 Field 一样。查看、编辑、新建共用这一套布局。
 - 一次只开一个抽屉（同时开两个会在控制台警告）。抽屉上面可以再开 ConfirmDialog。
+- 抽屉里放一个列表、上面一行切换（`Tabs`、筛选胶囊）时，那一行吸顶，列表从它下面滚过去：`DrawerBody className="pt-0"`，吸顶的一行 `sticky top-0 z-(--z-sticky) -mx-5 bg-(--drawer-bg) px-5`。`--drawer-bg` 是面板自己的底色（浮起时 `popover`，停靠时 `background`），不要写死 `bg-popover`，否则停靠的 inspector 里那一行和面板颜色不一样。用 `Tabs` 时只把 `TabsList` 放进吸顶那一行，`TabsContent` 放在它下面。
 - 打开时聚焦面板本身，不聚焦第一个按钮，避免一打开就弹出按钮的悬停提示；标了 `autoFocus` 的输入框（编辑、新建）保留焦点。
 - `mode="dock"`：工作台的 inspector。不模态、没有遮罩；把 `<Drawer mode="dock">` 放在主区所在的 flex 行最后。
   - 视口 ≥ 1440（`DOCK_MIN`）停靠成一栏：主区让出宽度，点主区不关闭，打开时不抢焦点。更窄时浮起，点外面关闭。手机上全宽。
@@ -232,6 +234,16 @@
 - `Spinner`：只用于短等待（按钮里、字段旁），或者不知道总量的进度。
 - `Progress`：真实的、知道总量的进度。高 4，圆角，强调色。`value` / `max`（默认 100；分数传 `max={1}`，条数传总数）。要有名字：`aria-label`，或用 `aria-labelledby` 指向旁边的文字；数字也用文字写出来（「312 / 1,204」「上传中 40%」）。不画按时间走的假进度。
 
+## useListMotion / MotionRow / useFreshAbove
+
+实时列表里一行来了、走了的动效（`hooks/use-list-motion.tsx`，规则见 `patterns/feedback.md`「列表里的进出」）：
+
+- `useListMotion(items, keyOf, scope, max = 6)`：返回要画的行 `{ item, key, motion }`，`motion` 是 `enter`（刚来，展开进来）、`stay`、`leave`（刚走，原地收起）。走了的行留在它原来跟着的那一行后面，等退出动画放完（主题的 `--duration-base`）才拿掉，期间是 `inert`。
+- 不动的情况：`scope` 变了（换标签、筛选、搜索、翻页，传一个代表「这是哪个列表」的字符串）、第一次加载、一次来或走超过 `max` 行。每次渲染重新拼出来的数组没关系，只看 key 有没有变。
+- `MotionRow motion={r.motion}`：每一行套一层，`key` 用 `r.key`。它是单行的 grid，靠 `grid-template-rows` 展开、收起（`animate-row-in` / `animate-row-out`）；减少动效时只淡入淡出。行之间的分隔线放在行里面，跟着一起收起。
+- `useFreshAbove(rows)`：读者离开顶部时上面来了几行，`{ count, sentinel, jump }`。`sentinel` 是 ref，挂在列表最上面的一个空元素上；回到顶部时清零；`jump` 滚回顶部（减少动效时不平滑滚动）。胶囊由页面自己画：`count > 0` 时浮在列表顶上，「↑ 3 条新」，点了调 `jump`。
+- 自己发的一条不算「新来的」：把它的 `motion` 改成 `stay`，或者用 `animate-rise` 让它从输入框升上来。
+
 ## ResizeHandle
 
 - 面板边缘上的拖动区，用来调整停靠栏、侧栏、分栏的宽或高。`side` 是它所在的那条边（右侧面板的把手在 `left`），面板要 `position: relative`。
@@ -311,6 +323,7 @@
 - 全宽页面：`hidden` 把侧栏整个收起（md 以上不留 56 的图标栏，抽屉照常）；`onCollapse` 让侧栏自己的按钮也是整个收起，两处按钮的意思一致。`mobileBar={false}` 去掉手机顶栏，页面自己的栏里放按钮，用 `mobileOpen` / `onMobileOpenChange` 打开抽屉。
 - 抽屉里点任何链接都立刻关上，不管是 `NavItem` 还是项目自己的路由链接；新标签打开（⌘ / Ctrl / Shift / 中键）不关。
 - `NavItem` 的 `target="_blank"` 用于离开站点的链接（自动带 `rel="noreferrer"`）；`onClick` 拿到点击事件，可以 `preventDefault` 后由路由跳转，链接照样能在新标签打开。
+- `tabs`（`ShellTab[]`：`key`、`label`、`icon`、`href`、`active`、`badge`、`onClick`）：md 以下不要顶栏和抽屉，改成底部一条标签栏（`nav[data-shell-tabs]`，名字是 `strings` 的 `mainNav`），2–5 个地点。高 56 加底部安全区，这个高度写在根元素的 `--shell-bottom` 上（md 以上、没有 `tabs` 时是 0），主区域底部让出这么多；根元素带 `data-has-tabs`。`badge` 是挂在图标右上角的数字或点，读屏读作「收件箱 3」。`onClick` 和 `NavItem` 的一样，由路由接管。什么时候用、键盘弹起时怎么办见 `patterns/layout.md`。
 - `Page fill`：在只滚主区域的外壳里铺满主区域；在整页滚动的外壳里是视口高度减去 `--shell-top`（手机顶栏的 48）。
 
 - `PageColumns`：主栏 + 320 的侧栏，侧栏吸顶。分不分栏看它自己的宽度（container query），不看窗口：≥ 896 才分两栏，主栏至少留 544（宽松留白时 528），侧栏、rail 占掉多少都一样；更窄时侧栏落到主栏下面。`asideLabel` 给侧栏起名字（读屏用）。

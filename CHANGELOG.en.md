@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.0 · 2026-12-05
+
+A phone tab bar, motion for rows coming and going in a list, a sticky row inside a drawer, and how to render bold Chinese in Markdown, all taken in from a private project (see `references/decisions.md`, 1.12.0). Without the new props nothing changes.
+
+- New `AppShell` `tabs`: on phones (below md) no top bar and no drawer, but a tab bar at the bottom, like an app's; 2–5 places, a count can sit at an icon's top right, and `onClick` hands the click to the router. The bar's height, bottom safe area included, is `--shell-bottom`: the main area keeps that much room at its foot, and the root carries `data-has-tabs`. `patterns/layout.md` shows how to move it aside while the on-screen keyboard is up.
+- New hook `useListMotion` + `MotionRow`: in a live list, a row that arrives unfolds in and one that leaves folds away where it was, and the rows around it slide over; another filter or page, the first load, or more than 6 rows at once doesn't move. `useFreshAbove`: counts the rows that arrived above while the reader is further down, for a “↑ N new” pill that goes back to the top. The rules are in `patterns/feedback.md`, “Rows coming and going”.
+- New animation tokens: `animate-row-in` / `animate-row-out` (a row unfolding and folding; only a fade under reduced motion), `animate-pop` (a toggled icon answering the click), `animate-rise` (the message you just sent rising into place).
+- New `Drawer` `--drawer-bg`: the panel's own surface (popover while it floats, background while docked). Paint the sticky row of tabs over a list in a drawer with it; `components.md`, Drawer, shows how.
+- `content.md` adds “Rendering Markdown”: add `remark-cjk-friendly` when rendering Chinese written by agents or users, or bold like `**为什么：**适合` doesn't take and the asterisks show.
+- New `strings` `mainNav` (“Main navigation”). Projects that pass their own copy to `configureStrings()` need to add it.
+- Gallery: Motion has a demo of rows coming and going (archive, one arrives, eight at once, another scope, “↑ N new”); Layouts shows the tab bar in a phone-wide frame; Overlays adds a drawer with a list under sticky tabs.
+
 ## 1.11.0 · 2026-12-02
 
 `AppShell` takes in what downstream added: document scrolling, full-width pages, links in the drawer, outside links (see `references/decisions.md`, 1.11.0). Without the new props it is unchanged.
