@@ -65,6 +65,8 @@ push 到 `main` 会把 gallery 和 registry 发布到 GitHub Pages，`/version.j
 
 ### PR 里的截图和录屏
 
+有视觉改动的 PR 都要附前后对比：这是 [`SKILL.md`](SKILL.md)「Changing the system」开 PR 前的一步，[PR 模板](.github/pull_request_template.md)里有「前后对比」一节。
+
 ```bash
 node scripts/pr-assets.mjs 14 light.png dark.png demo.mp4   # 14 是 PR 号；还没开 PR 就写 draft
 ```

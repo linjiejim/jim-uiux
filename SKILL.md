@@ -95,9 +95,17 @@ The system evolves. Change a default in one place: theme → component → galle
 example → the reference doc → `references/decisions.md` (why) →
 `CHANGELOG.md` and `CHANGELOG.en.md`, item for item (bump the version in `gallery/package.json`) →
 `pnpm --dir gallery registry:build` → `pnpm --dir gallery test` and `typecheck` →
-open a pull request (Jim reviews every change); merging to main runs
+before/after → open a pull request (Jim reviews every change); merging to main runs
 `.github/workflows/deploy.yml`, which deploys the gallery and registry to
 GitHub Pages (`/version.json` shows what is live).
+
+Before/after: for every visual change, screenshot the gallery pages it touches
+on main and on the branch, at the widths that matter (desktop, a 375 phone),
+light and dark where surfaces or colours change, plus a short mp4 for motion.
+`node scripts/pr-assets.mjs <PR number|draft> <files…>` uploads them and prints
+markdown for the PR body's 「前后对比」 (README, "Screenshots in pull requests").
+Uploads are public for good: gallery sample data only, no private project
+names, real data, keys or local paths.
 
 Then carry it downstream (`references/downstream.md`). `consumers.json` lists
 the projects built on this system. `pnpm --dir gallery consumers --affected <ref>`
