@@ -13,9 +13,10 @@ import { Input, Textarea } from "@/registry/jim/ui/input"
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/registry/jim/ui/popover"
 import { ResizeHandle } from "@/registry/jim/ui/resize-handle"
 import { getAppearance, resolveAppearance, setAppearance } from "@/registry/jim/lib/appearance"
-import { Badge } from "@/registry/jim/ui/badge"
+import { Badge, StatusDot } from "@/registry/jim/ui/badge"
 import { CommandGroup, CommandItem, CommandPalette } from "@/registry/jim/ui/command-palette"
 import { Segmented } from "@/registry/jim/ui/segmented"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/jim/ui/tabs"
 import { notify } from "@/registry/jim/ui/toast"
 import { fmtDate, fmtMoney, projects, statusMeta } from "../data"
 import { DocPage, Example, Row, Rules } from "../doc"
@@ -84,6 +85,7 @@ export function OverlaysPage() {
       >
         <Row>
           <DetailDrawer />
+          <ListDrawer />
           <Button asChild variant="link">
             <a href="#/workbench">{t("停靠式：看工作台", "Docked: see the workbench")}</a>
           </Button>
@@ -556,6 +558,53 @@ function DetailDrawer() {
               },
             ]}
           />
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/** A list inside a drawer: the tabs over it stick to the top, painted with the drawer's own surface (--drawer-bg). */
+function ListDrawer() {
+  const [tab, setTab] = React.useState("all")
+  const groups = [
+    { value: "all", label: t("全部", "All"), items: projects },
+    { value: "active", label: t("进行中", "In progress"), items: projects.filter((p) => p.status === "active") },
+    { value: "blocked", label: t("受阻", "Blocked"), items: projects.filter((p) => p.status === "blocked") },
+  ]
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button>{t("抽屉里的列表", "A list in a drawer")}</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader title={t("全部项目", "All projects")} description={t(`${projects.length} 个项目`, `${projects.length} projects`)} />
+        <DrawerBody className="pt-0">
+          <Tabs value={tab} onValueChange={setTab}>
+            {/* only the row of tabs sticks; the panels scroll under it */}
+            <div className="sticky top-0 z-(--z-sticky) -mx-5 bg-(--drawer-bg) px-5 pt-1">
+              <TabsList aria-label={t("按状态", "By status")}>
+                {groups.map((g) => (
+                  <TabsTrigger key={g.value} value={g.value}>
+                    {g.label}
+                    <span className="tabular font-normal text-faint-foreground">{g.items.length}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </div>
+            {groups.map((g) => (
+              <TabsContent key={g.value} value={g.value}>
+                <ul className="flex flex-col">
+                  {g.items.map((p) => (
+                    <li key={p.id} className="flex items-center gap-3 border-b py-2.5">
+                      <span className="min-w-0 flex-1 truncate text-body">{p.name}</span>
+                      <StatusDot tone={statusMeta[p.status].tone}>{statusMeta[p.status].label}</StatusDot>
+                    </li>
+                  ))}
+                </ul>
+              </TabsContent>
+            ))}
+          </Tabs>
         </DrawerBody>
       </DrawerContent>
     </Drawer>
