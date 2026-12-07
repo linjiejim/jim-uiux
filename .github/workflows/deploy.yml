@@ -47,6 +47,9 @@ jobs:
             exit 1
           fi
       - run: pnpm build
+        env:
+          # Cloudflare Web Analytics, "domain=token" (vite.config.ts → cfWebAnalytics); unset in forks
+          CF_WEB_ANALYTICS: ${{ vars.CF_WEB_ANALYTICS }}
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
