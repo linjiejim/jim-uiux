@@ -74,6 +74,30 @@
 - 握手有超时：10 秒内没连上宿主就显示「加载失败」+「重试」，不一直转圈。
 - 字号、圆角、阴影、深色模式都跟宿主的主题走，不写任意值；深色由根元素的类切换，不跟系统外观。
 
+## 锚点与边界
+
+- Tooltip、Popover、菜单和选择器保留 Radix portal。视口边缘留 8px，空间不够时由 Radix 换边、沿边移动。长标识符可以折行，菜单和面板只在可用高度里滚动。给浮层自定义最大高度时也取可用高度和目标高度中较小的一个。
+- 提示可以跨过弹框边缘。需要在同一块工作区里比较内容、避免盖住旁边面板时，把那块区域的元素传给 `collisionBoundary`。用回调 ref 让首次挂载和换节点后都能拿到元素。示例见 gallery「弹层 → 项目成员」。
+- 不要把提示塞进过小的区域。提示只放短句，Tab 不进入提示，滚动锚点所在的容器时默认收起。触屏要读的说明用 `Info`，有操作用带名称的 `PopoverContent`。
+- 一次 Esc 只关最内层。关提示时焦点留在原控件，关子菜单回到父菜单项，关弹框回到打开它的地方。
+
+```tsx
+const [panel, setPanel] = useState<HTMLDivElement | null>(null)
+return (
+  <Dialog>
+    <DialogTrigger asChild><Button>查看资料</Button></DialogTrigger>
+    <DialogContent ref={setPanel}>
+      <DialogHeader title="项目资料" />
+      <DialogBody>
+        <IconButton label="复制编号" tooltipBoundary={panel} onClick={copyId}>
+          <Copy />
+        </IconButton>
+      </DialogBody>
+    </DialogContent>
+  </Dialog>
+)
+```
+
 ## 关闭
 
 - Esc、点遮罩、点 ✕ 都能关闭。触屏上下拉底部弹层也能关闭。

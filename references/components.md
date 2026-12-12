@@ -85,7 +85,8 @@
 - `Combobox`：选项多于 8 个时用。受控（`value`）、不受控（`defaultValue`）都支持。顶部有搜索框，匹配选项文字、说明和值；没有匹配时显示「没有匹配的选项」。
 - 都不提供「全部」选项。需要「不限」时由调用方传 `undefined`；筛选场景用 `FilterSelect`。
 - 传了 `value` 就是受控，传 `undefined` 也算：显示占位文字，不会留着上一次选的值。`RadioGroup`、`SwatchPicker` 一样。
-- 弹出层和选择器保持 8px 的避让边距（`collisionPadding`），最高 320。
+- 离视口边缘留 8px。选项区最高 320，空间更小时只滚动选项，搜索框留在顶部。
+- 单选和多选都可以按 ↑ / ↓ 打开。触发器控制的是带名字的搜索面板（`dialog`），面板里的搜索框控制选项列表（`listbox`）。放进 `Field` 或传 `aria-label`。
 
 ### 多选（`Combobox multiple`）
 
@@ -93,7 +94,7 @@
 - 已选的项是标签，只占一行，放不下时收成「+N」（同 Ant `maxTagCount="responsive"`），框高不变。标签 24 高，最宽 160，超出截断；✕ 触屏点击区 44，不进 Tab 顺序（键盘在列表里取消勾选，或按 Backspace）。读屏从触发器上读到全部已选项。
 - 菜单开着可以连续选，勾选不关菜单；勾选时顺序不动，下次打开时已选的排在最前（同 Carbon `top-after-reopen`）。
 - 键盘：触发器上 Enter、空格、↓ 打开；搜索框里 ↑ ↓ 移动，Home / End 到头尾，Enter 勾选或取消，Esc 关闭并回到触发器；搜索框为空时 Backspace 删掉最后一个。输入法选字时的 Enter、Esc 不算。
-- `onSearch(query)`：从服务器搜，停顿 250ms 再查，打开时先查一次空字符串。旧结果留着（变淡），300ms 后才转圈；还没有结果时不显示「没有匹配的选项」。失败显示「搜索失败」+「重试」，不留上一次的结果。这时 `options` 只用来给已选的值配标签。
+- `onSearch(query)`：从服务器搜，停顿 250ms 再查，打开时先查一次空字符串。旧结果变淡，等待期间点击或回车都不会选中它们，300ms 后才转圈；还没有结果时不显示「没有匹配的选项」。失败显示「搜索失败」+「重试」，不留上一次的结果。这时 `options` 只用来给已选的值配标签。
 - `onCreate(label)`：输入的名字和哪项都不一样时，列表末尾多一项「创建「…」」；返回新选项，自动勾上。失败时列表里说「创建失败」。
 - 放在 `Field` 里时，字段标签就是它和列表的名字；说明、错误照常接上。不在 `Field` 里时传 `aria-label`。
 - 筛选栏里的多选用 `FacetFilter`，不用它。
@@ -180,6 +181,7 @@
 
 - 宽 400。标题是一个问题（「删除项目『官网改版』？」），正文一行说后果，确认按钮重复动词（「删除项目」）。
 - 默认聚焦「取消」。危险操作用 `tone="danger"`，确认按钮是红色。
+- 说明过长时只滚动正文，操作按钮保持可见。从「取消」按 Shift+Tab 可以聚焦滚动区。
 - `onConfirm` 可以是异步函数：执行中按钮转圈、「取消」禁用；确认按钮保持焦点（`aria-disabled`，重复点击无效）；失败时弹框不关，把原因显示在弹框里。
 - 命令式写法：`const ok = await confirm({...})`。注意要把 `element` 渲染出来。
 
@@ -188,21 +190,24 @@
 - 基于 vaul。拖拽把手 36×5，顶部圆角 24，最高 92dvh，最宽 640（居中）。
 - 高度默认跟随内容；列表类内容用 `snapPoints={[0.6, 1]}`。
 - 下拉或点遮罩关闭。`dirty` 时禁止拖拽关闭，点关闭会先确认。
+- 模态底部弹层默认聚焦面板，不主动唤起软键盘。Tab 和 Shift+Tab 留在里面。显式的 `autoFocus` 或 `onOpenAutoFocus` 优先。减少动态时只淡入淡出。
 - 底部按钮平分一行，并留出安全区。
 - 最多叠两层。原生 App 用系统自带的 sheet。
 
 ## Popover / DropdownMenu / ContextMenu / Tooltip
 
-- `Popover` 默认宽 288，内边距 12，阴影用 `shadow-popover`。
+- `Popover` 默认宽 288，内边距 12，阴影用 `shadow-popover`。用 `aria-label` 或 `aria-labelledby` 给面板命名。宽高受可用空间限制，长内容在面板里滚动。
   - 要出现在触发按钮以外的地方（画布、3D 视图里的一个点，文字里的一个词）：加 `PopoverAnchor`，`virtualRef` 传一个带 `getBoundingClientRect` 的对象。点换了就传新对象，Radix 才会重新定位。打开它的东西仍要有键盘入口。
 - `DropdownMenu`：
   - ≤ 7 项，用分隔线分组。常用的在上，危险项在最后，用 `tone="danger"`。
   - 每项高度用 `--control-md`；图标 16px，用次要文字色。
-  - 子菜单（`DropdownMenuSub` / `SubTrigger` / `SubContent`）只开一层，放一组同类选项（移到哪个项目、按什么排序）；再多就用 Combobox 或弹框。子菜单的第一项和打开它的那一行对齐；键盘 → 打开、← 收起。
+  - 子菜单（`DropdownMenuSub` / `SubTrigger` / `SubContent`）只开一层，放一组同类选项（移到哪个项目、按什么排序）；再多就用 Combobox 或弹框。子菜单的第一项和打开它的那一行对齐；键盘 → 打开，← 或 Esc 收起并回到原菜单项，再按 Esc 关闭主菜单。右键菜单同样处理。
+  - 两侧空间都不够时，子菜单会盖住父菜单的一部分，保持菜单项可读。
 - `ContextMenu`：右键菜单，和 DropdownMenu 共用样式（`menuClass`），也有子菜单。
   - 只是快捷方式：同一组项、同样顺序也在 ⋯ 菜单里，因为触屏要长按才出来，键盘用户只能靠 ⋯。项只写一次，函数接受 `MenuParts`，分别传 `dropdownMenuParts` 和 `contextMenuParts`。
   - 用在桌面工具和密集列表里。菜单开着时，被右键的行保持高亮（`data-[state=open]:bg-accent`）。
 - `Tooltip`：延迟 500ms，反色，12px。只放补充信息；触屏上不保证能看到，所以不能放唯一的说明。
+  - 默认以视口为界，允许跨过弹框边缘。需要留在指定区域时传 `collisionBoundary={panel}`（`IconButton` 用 `tooltipBoundary`），见 `patterns/overlays.md`。不要把 portal 移进有裁剪的容器。
   - 在应用根部放一个 `TooltipProvider`，图标按钮之间移动时下一个提示立即出现。没有 provider 的地方 Tooltip 自带一个，不会报错。
 - `Info`：ⓘ 按钮（20px，触屏点击区 44px）加一个 Popover，放标题、字段、指标的补充说明。鼠标指上去 90ms 后打开，移开 180ms 后关闭，中间可以移进面板；点一下（触屏点按、键盘回车）固定住，点别处或 Esc 关闭。只放文字，不放操作，焦点留在 ⓘ 上。`PageHeader`、`Field` 的 `info` 用的就是它。
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.1 · 2026-12-12
+
+- Long identifiers wrap in tooltips. Menus and pickers scroll in the space available on small screens, keeping search visible. Pass `collisionBoundary` to `Tooltip` or `tooltipBoundary` to `IconButton` to keep a hint inside a panel. By default it can still extend past the panel.
+- Escape returns from a submenu to its parent item. Press it again to close the menu. Tab stays inside an open bottom sheet, which now fades when reduced motion is on.
+- Long confirmation messages scroll independently so the actions stay visible. Copy buttons still copy when wrapped in a tooltip.
+- Screen readers can identify search panels. Arrow keys open single selection too. While a new member search is pending, clicking or pressing Enter no longer picks a previous result.
+- In the gallery, Project members copies a sample invite link. Rename closes on save and remembers the new name.
+
 ## 1.12.0 · 2026-12-05
 
 A phone tab bar, motion for rows coming and going in a list, a sticky row inside a drawer, and how to render bold Chinese in Markdown, all taken in from a private project (see `references/decisions.md`, 1.12.0). Without the new props nothing changes.

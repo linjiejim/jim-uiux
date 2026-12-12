@@ -28,7 +28,7 @@ export function ThemeKnobs() {
           {!isDefault(state) && <span aria-label={t("已自定义", "Customized")} className="ml-auto size-1.5 rounded-full bg-primary" />}
         </Button>
       </PopoverTrigger>
-      <PopoverContent side="top" className="w-80">
+      <PopoverContent aria-label={t("主题与旋钮", "Theme")} side="top" className="w-80">
         <div className="flex flex-col gap-4">
           <Knob label={t("外观", "Appearance")}>
             <Segmented<Appearance>
