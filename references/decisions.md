@@ -268,3 +268,9 @@ jim-uiux 自己从 1.7.0 起，每个版本合进 main 并部署后自动发一�
 - 日期选择器、富文本编辑器的规格。
 - 桌面高密度档（行高 32，Greenhouse 在用）是否作为 `dense` 加进指南；现在 Greenhouse 作为项目例外保留。
 - 嵌入页 kit（宿主 + iframe 的主题预设、启动层、桥接）是否做成 registry 条目；现在只有规则。
+
+## 2026-12-12 · 1.12.1 弹层边界和键盘
+
+- 在固定弹框里复测，短提示跨过面板仍然可见，放回滚动区反而可能被裁掉。保留 [Radix Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) 的 portal 和碰撞处理，按需传边界。长编号和短视口用 [Floating UI 的可用尺寸](https://floating-ui.com/docs/size) 限制内容，不改层级和主题。
+- [组合框模式](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)要求弹出类型和实际角色一致。触发器打开带搜索框的对话框，搜索框才控制列表。旧查询的选项在等待时保留位置，但禁止误选。
+- [菜单模式](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)规定 Esc 回到打开当前菜单的位置。Radix 默认会关闭整棵菜单，只在子菜单用受控状态接管 Esc。底部弹层按[模态框模式](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)把焦点移入面板，避免 Tab 走到遮罩后。

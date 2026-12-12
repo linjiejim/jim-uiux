@@ -313,7 +313,7 @@ export function InlineRename({
           // the error points at the input; focus stays there
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-(--z-overlay) max-w-72 rounded-md bg-popover px-2.5 py-1.5 shadow-popover outline-none data-[state=open]:animate-drop-in"
+          className="z-(--z-overlay) max-w-[min(18rem,var(--radix-popover-content-available-width))] wrap-anywhere rounded-md bg-popover px-2.5 py-1.5 shadow-popover outline-none data-[state=open]:animate-drop-in"
         >
           <p id={`${id}-error`} role="alert" className="flex items-start gap-1 text-caption text-destructive">
             <CircleAlert className="mt-0.5 size-3.5" />

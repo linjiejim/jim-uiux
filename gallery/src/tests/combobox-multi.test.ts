@@ -49,7 +49,7 @@ describe("combobox multiple", () => {
 
   it("renders on the server: chips, their ✕, and the picked labels for screen readers", () => {
     const html = renderToString(createElement(Combobox, { multiple: true, options: opts, defaultValue: ["sh", "gz"] }))
-    expect(html).toContain('aria-haspopup="listbox"')
+    expect(html).toContain('aria-haspopup="dialog"')
     expect(html).toContain("移除「上海」")
     expect(html).toContain("上海和广州")
     expect(html).not.toContain("请选择")

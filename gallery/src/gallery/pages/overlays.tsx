@@ -2,6 +2,8 @@ import * as React from "react"
 import { Archive, Copy, FileText, Moon, Pencil, Plus, Settings, Trash2 } from "lucide-react"
 import { BottomSheet, BottomSheetBody, BottomSheetContent, BottomSheetFooter, BottomSheetHeader, BottomSheetTrigger, BottomSheetClose } from "@/registry/jim/ui/bottom-sheet"
 import { Button, IconButton } from "@/registry/jim/ui/button"
+import { CopyButton } from "@/registry/jim/ui/copy-button"
+import { Tooltip } from "@/registry/jim/ui/tooltip"
 import { ConfirmDialog } from "@/registry/jim/ui/confirm-dialog"
 import { Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTrigger } from "@/registry/jim/ui/dialog"
 import { DetailList, Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerPager, DrawerTrigger, useListPaging } from "@/registry/jim/ui/drawer"
@@ -50,6 +52,12 @@ export function OverlaysPage() {
               {t(
                 "fixed：弹框里要切标签、筛列表或分步填写时加。md、lg 高度固定（560、640，最多 85dvh），框不随内容跳；sm 仍随内容，xl 一直固定。",
                 "fixed: for tabs, filtered lists or steps inside a dialog. md and lg get a set height (560, 640, up to 85dvh) so the box doesn't jump; sm still fits its content, xl is always fixed.",
+              )}
+            </p>
+            <p className="mt-2">
+              {t(
+                "提示默认避开屏幕边缘。「项目成员」里复制按钮的提示还会避开弹框边缘，滚动区不会裁掉它。",
+                "Tooltips avoid the viewport edges. In Project members the copy hint also stays inside the dialog, clear of the scrolling list.",
               )}
             </p>
           </>
@@ -247,21 +255,27 @@ function SplitDemo() {
 }
 
 function RenamePopover() {
+  const [open, setOpen] = React.useState(false)
+  const [name, setName] = React.useState(project.name)
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button>{t("重命名", "Rename")}</Button>
       </PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent aria-label={t("重命名", "Rename")}>
         <form
           className="flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault()
+            const next = String(new FormData(e.currentTarget).get("name") ?? "").trim()
+            if (!next) return
+            setName(next)
+            setOpen(false)
             notify.success(t("已更新名称", "Name updated"))
           }}
         >
           <Field label={t("名称", "Name")}>
-            <Input defaultValue={project.name} autoFocus />
+            <Input name="name" defaultValue={name} required autoFocus />
           </Field>
           <Button type="submit" variant="primary" size="sm" className="self-end">
             {t("保存", "Save")}
@@ -316,7 +330,7 @@ function PinCanvas() {
           ))}
         </button>
       </PopoverTrigger>
-      <PopoverContent side="right">
+      <PopoverContent side="right" aria-label={t("添加备注", "Add note")}>
         <form
           className="flex flex-col gap-3"
           onSubmit={(e) => {
@@ -436,13 +450,14 @@ const MEMBERS = Array.from(new Set(projects.map((p) => p.owner))).concat(
 )
 
 function FixedDialog() {
+  const [panel, setPanel] = React.useState<HTMLDivElement | null>(null)
   const [tab, setTab] = React.useState("members")
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button>{t("项目成员（md fixed）", "Project members (md fixed)")}</Button>
       </DialogTrigger>
-      <DialogContent fixed>
+      <DialogContent ref={setPanel} fixed>
         <DialogHeader title={t("项目成员", "Project members")} />
         <div className="shrink-0 px-5 pb-2">
           <Segmented
@@ -478,7 +493,9 @@ function FixedDialog() {
           <DialogClose asChild>
             <Button>{t("关闭", "Close")}</Button>
           </DialogClose>
-          <Button variant="primary">{t("邀请成员", "Invite members")}</Button>
+          <Tooltip collisionBoundary={panel} content={t("有链接的人可以申请加入项目", "Anyone with the link can request to join the project")}>
+            <CopyButton label={t("复制邀请链接", "Copy invite link")} value="https://example.com/invite/demo" variant="primary" />
+          </Tooltip>
         </DialogFooter>
       </DialogContent>
     </Dialog>
