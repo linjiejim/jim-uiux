@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.13.0 · 2026-12-16
+
+Focus rings are drawn where they fit, and a control you clicked no longer keeps a ring.
+
+- New utility `focus-inset`: draws the focus ring inside the control. Use it in containers that clip and in rows or columns of controls less than 5px apart; `*:focus-inset` does a whole group. The rule is in `tokens.md`.
+- New `trackFocusModality()` (`@jim/focus-modality`): call it once at start. After a mouse or touch press the focus ring stays out until a key is pressed. Before, the first click in a window, or focus a component moved by script, left a ring on the clicked button that looked like a selection.
+- Rings are no longer clipped or drawn over their neighbours on sidebar nav items, segmented options, the first tab, table rows and page buttons, row actions, phone list rows, a drawer's previous / next, and filter chips and their options. Filter options now show a ring on focus, not only a fill.
+- `SwatchPicker`: on the chosen swatch the focus ring sits outside the choice ring instead of on top of it; swatches are 12 apart (`sm` 10) instead of 10 (8).
+- Menu items, select options, text fields, the command palette and resize handles show focus in Windows forced-colors mode (`outline-hidden` instead of `outline-none`).
+- New guards: focus drawn with `ring-*` or a written-out offset or width, Tailwind's default shadows (`shadow-sm` …), colour names in SVG attributes (`fill="white"`), alpha on secondary text (`text-faint-foreground/60`), and `fontSize={n}` under 12 in JSX.
+- New e2e `focus.e2e.ts`: measures, in more-contrast mode, whether focus rings are clipped or reach into a neighbour, and that a press leaves no ring.
+- `tokens.md`: `destructive` also marks required fields (the `*` after a label).
+- When upgrading: add `trackFocusModality()` to your entry file. After reinstalling `@jim/guards`, focus drawn with `focus-visible:ring-2`, written-out `outline-offset`, `shadow-sm` and SVG `fill="white"` fail the guards: draw focus with the global outline or `focus-inset`, use `shadow-popover`, take colours from the tokens, or mark a real exception with `design-allow: <why>`.
+
 ## 1.12.1 · 2026-12-12
 
 - Long identifiers wrap in tooltips. Menus and pickers scroll in the space available on small screens, keeping search visible. Pass `collisionBoundary` to `Tooltip` or `tooltipBoundary` to `IconButton` to keep a hint inside a panel. By default it can still extend past the panel.

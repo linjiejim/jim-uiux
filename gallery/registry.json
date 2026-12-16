@@ -997,6 +997,17 @@
       ]
     },
     {
+      "name": "focus-modality",
+      "type": "registry:lib",
+      "description": "Which kind of input moved focus last, on <html data-modality=\"pointer|keyboard\">. The theme keeps",
+      "files": [
+        {
+          "path": "src/registry/jim/lib/focus-modality.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "format",
       "type": "registry:lib",
       "description": "Dates, money and numbers the way references/content.md writes them, in the strings' locale.",
@@ -1068,7 +1079,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.12.1: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.13.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",
@@ -1124,6 +1135,7 @@
         "@jim/appearance",
         "@jim/categorical",
         "@jim/changelog",
+        "@jim/focus-modality",
         "@jim/format",
         "@jim/strings"
       ]

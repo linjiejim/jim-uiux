@@ -33,7 +33,7 @@
 | `primary` / `primary-foreground` | 唯一的强调色 | #1a1a1a / #fff | #ececec / #191919 |
 | `primary-hover` | 主按钮悬停 | | |
 | `ring` | 焦点环，默认等于 primary | | |
-| `destructive` | 危险、失败 | #cf222e | #ff6b61 |
+| `destructive` | 危险、失败、必填标记 | #cf222e | #ff6b61 |
 | `success` | 成功、在线 | #1a7f37 | #4cc26b |
 | `warning` | 需要处理 | #8a5c00 | #e0a83a |
 | `info` | 进行中、提示 | #0969da | #5aa2ff |
@@ -173,6 +173,18 @@
 | `--focus-offset` | 2px | 焦点环和控件之间的空隙 |
 | `--focus-halo` | `ring` 的 15%（增强对比度下是实色） | 文本框聚焦：边框变 `ring`，外面一圈光晕 |
 | `--disabled-opacity` | 0.5 | 开关、勾选、单选、滑杆、色块；按钮和输入框不降透明度，改成中性色 |
+
+焦点环画在哪：
+
+- 默认画在控件外面，离控件 `--focus-offset`。
+- 两种情况画在控件里面，写 `focus-inset`：控件在会裁切的容器里（`overflow`、`truncate`）；一排或一列控件之间不到 5px（`--focus-width` + `--focus-offset`，增强对比度下）。列表的行、分段控件、间距 `gap-0.5` 的工具栏都是。整组一起在容器上写 `*:focus-inset`。
+- 焦点只用 outline 画，不用 `ring-*`：box-shadow 不跟 `--focus-width` 变粗，后面的兄弟元素会盖住它，Windows 的强制颜色模式还会把它去掉。文本框的光晕（`--focus-halo`）除外。
+- 焦点靠底色、边框表示的控件（菜单项、文本框）写 `outline-hidden`，不写 `outline-none`：强制颜色模式下系统会把焦点画出来。
+
+焦点环什么时候亮：
+
+- 键盘移过来的焦点亮。鼠标或触屏按下拿到的焦点不亮，直到按下一个键。
+- 入口调用一次 `trackFocusModality()`（`@jim/focus-modality`），它在 `<html>` 上记 `data-modality`，主题按它处理。只靠浏览器自己的 `:focus-visible` 不够：窗口里第一次点击、按下时组件用脚本挪焦点，浏览器都会亮。
 
 ## 动效
 

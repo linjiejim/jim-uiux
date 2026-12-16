@@ -42,7 +42,7 @@ export function SwatchPicker<T extends string>(props: {
       aria-invalid={field["aria-invalid"]}
       aria-required={field["aria-required"]}
       data-slot="swatch-picker"
-      className={cn("flex flex-wrap items-center", size === "sm" ? "gap-2" : "gap-2.5", "pointer-coarse:gap-3", className)}
+      className={cn("flex flex-wrap items-center", size === "sm" ? "gap-2.5" : "gap-3", "pointer-coarse:gap-3", className)}
     >
       {options.map((o) => (
         <Tooltip key={o.value} content={o.label}>
@@ -60,6 +60,8 @@ export function SwatchPicker<T extends string>(props: {
               size === "sm" ? "before:absolute before:-inset-1.5 pointer-coarse:before:-inset-3" : "before:absolute before:-inset-1.5 pointer-coarse:before:-inset-2.5",
               // aria-checked, not data-state: the Tooltip trigger writes its own data-state onto the swatch
               "aria-checked:ring-2 aria-checked:ring-foreground aria-checked:ring-offset-2 aria-checked:ring-offset-background",
+              // focus usually rests on the chosen swatch: its ring goes outside the choice ring, not on top of it
+              "aria-checked:focus-visible:outline-offset-[calc(var(--focus-offset)+4px)]",
               "disabled:cursor-not-allowed disabled:opacity-(--disabled-opacity)",
             )}
           />

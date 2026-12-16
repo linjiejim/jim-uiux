@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.13.0 · 2026-12-16
+
+焦点环画在放得下的地方，鼠标点过的控件不再留一圈环（理由见 `references/decisions.md`「1.13.0」）。
+
+- 新工具类 `focus-inset`：焦点环画在控件里面。会裁切的容器里、间距不到 5px 的一排或一列里用它，整组写 `*:focus-inset`。规则在 `tokens.md`「焦点与禁用」。
+- 新 `trackFocusModality()`（`@jim/focus-modality`）：入口调用一次，鼠标或触屏按下后不亮焦点环，按下一个键再亮。以前窗口里第一次点击、组件用脚本挪焦点时，点过的按钮会留着环，看着像选中了。
+- 这些地方的焦点环不再被裁掉或压到旁边：侧栏导航项、分段控件、标签栏的第一个标签、表格的行和翻页按钮、行操作、手机版列表行、抽屉的上一条 / 下一条、筛选条 chip 里的按钮和下拉选项。筛选下拉的选项聚焦时除了底色，也有焦点环了。
+- `SwatchPicker`：选中的色块聚焦时，焦点环画在选中环外面，不再和它重叠；色块间距从 10（`sm` 8）加到 12（`sm` 10）。
+- 菜单项、选择项、文本框、命令面板、拖动把手在 Windows 强制颜色模式下也看得到焦点（`outline-none` 换成 `outline-hidden`）。
+- 守卫新增：焦点用 `ring-*` 画或写死偏移和宽度、Tailwind 默认阴影（`shadow-sm` 等）、SVG 属性里写颜色名（`fill="white"`）、次要文字加透明度（`text-faint-foreground/60`）、JSX 里小于 12 的 `fontSize={n}`。
+- e2e 新 `focus.e2e.ts`：增强对比度下量焦点环有没有被裁、有没有伸进邻居，以及鼠标按下后环不亮。
+- `tokens.md`：`destructive` 的用途写上必填标记（字段标签后面的 `*`）。
+- 升级时注意：入口加一行 `trackFocusModality()`。重新装 `@jim/guards` 后，项目里 `focus-visible:ring-2` 这类焦点写法、写死的 `outline-offset`、`shadow-sm`、SVG 的 `fill="white"` 会让守卫失败：焦点改用全局 outline 或 `focus-inset`，阴影用 `shadow-popover`，颜色用 token；确实要例外的行写 `design-allow: <原因>`。
+
 ## 1.12.1 · 2026-12-12
 
 - 提示里的长编号可以折行，窄屏上的菜单和选择器会在剩余空间里滚动，搜索框保持可见。需要让提示留在弹框里时，给 `Tooltip` 传 `collisionBoundary`，给 `IconButton` 传 `tooltipBoundary`。默认仍可跨过弹框边缘。
