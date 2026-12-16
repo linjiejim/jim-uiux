@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-modality",
+  "description": "Which kind of input moved focus last, on <html data-modality=\"pointer|keyboard\">. The theme keeps",
+  "files": [
+    {
+      "path": "src/registry/jim/lib/focus-modality.ts",
+      "content": "\"use client\"\n\n/**\n * Which kind of input moved focus last, on <html data-modality=\"pointer|keyboard\">. The theme keeps\n * the focus ring out while it is \"pointer\": a mouse or touch press never leaves a ring behind, even\n * where the browser's own :focus-visible would light one (the first click in a window, focus a\n * component moves by script while the press is under way). The next key brings the ring back.\n *\n * Call once when the app starts (main.tsx). Calling it again does nothing; the returned function\n * stops tracking (tests).\n */\nexport function trackFocusModality(root: HTMLElement = document.documentElement) {\n  if (tracked.has(root)) return tracked.get(root)!\n  const set = (m: \"pointer\" | \"keyboard\") => {\n    if (root.dataset.modality !== m) root.dataset.modality = m\n  }\n  const onPointer = () => set(\"pointer\")\n  // A shortcut (⌘Z, Ctrl+S) or a modifier on its own doesn't move focus: it keeps the mode it found.\n  const onKey = (e: KeyboardEvent) => {\n    if (e.metaKey || e.ctrlKey || e.altKey || MODIFIERS.has(e.key)) return\n    set(\"keyboard\")\n  }\n  const doc = root.ownerDocument\n  doc.addEventListener(\"pointerdown\", onPointer, true)\n  doc.addEventListener(\"keydown\", onKey, true)\n  const stop = () => {\n    doc.removeEventListener(\"pointerdown\", onPointer, true)\n    doc.removeEventListener(\"keydown\", onKey, true)\n    delete root.dataset.modality\n    tracked.delete(root)\n  }\n  tracked.set(root, stop)\n  return stop\n}\n\nconst MODIFIERS = new Set([\"Shift\", \"Meta\", \"Control\", \"Alt\", \"CapsLock\", \"Fn\"])\nconst tracked = new Map<HTMLElement, () => void>()\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

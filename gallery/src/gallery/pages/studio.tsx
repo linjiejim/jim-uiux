@@ -269,7 +269,7 @@ function CustomAccent({ value }: { value: string }) {
   return (
     <div className="-mt-2 flex items-center gap-2 rounded-md bg-sunken p-3">
       <label
-        className="relative size-(--control-md) shrink-0 overflow-hidden rounded-md border border-input has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+        className="relative size-(--control-md) shrink-0 overflow-hidden rounded-md border border-input has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-offset-(--focus-offset) has-[:focus-visible]:outline-ring"
         style={{ background: value }}
       >
         <span className="sr-only">{t("选择颜色", "Pick a color")}</span>

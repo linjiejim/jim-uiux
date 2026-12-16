@@ -199,7 +199,7 @@ export function AppShell({
                   onClick={t.onClick}
                   className={cn(
                     "flex h-full flex-col-reverse items-center justify-center gap-0.5 text-caption text-muted-foreground transition-colors [&_svg]:size-5",
-                    "focus-visible:outline-offset-[calc(var(--focus-width)*-1)]",
+                    "focus-inset",
                     t.active && "font-medium text-foreground",
                   )}
                 >
@@ -272,7 +272,8 @@ export function NavItem({
 }) {
   const { collapsed, closeMobile } = React.useContext(ShellCtx)
   const cls = cn(
-    "flex h-(--nav-item-h) w-full items-center gap-2 rounded-md px-2 text-body text-muted-foreground",
+    // rows 1px apart in a scrolling sidebar: the ring goes inside
+    "flex h-(--nav-item-h) w-full items-center gap-2 rounded-md px-2 text-body text-muted-foreground focus-inset",
     "transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground [&_svg]:size-4",
     active && "bg-pressed font-medium text-foreground hover:bg-pressed",
     collapsed && "justify-center px-0",
