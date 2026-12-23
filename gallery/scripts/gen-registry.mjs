@@ -22,6 +22,11 @@ const descriptions = {
   "preset-sage": "Preset: green-grey neutrals (pairs with teal)",
   "preset-mauve": "Preset: violet-grey neutrals (pairs with violet, pink)",
   "preset-accents": "Accent presets: <html data-accent=\"blue|indigo|violet|pink|teal\">",
+  "skin-press": "Skin: warm paper, ink blue, serif titles, square corners. <html data-theme=\"press\">",
+  "skin-console": "Skin: cool dark surfaces, cyan, monospaced titles. <html class=\"dark\" data-theme=\"console\" data-density=\"compact\">",
+  "skin-candy": "Skin: lavender, violet, big radius, soft shadows. <html data-theme=\"candy\">",
+  "skin-outline": "Skin: 2px ink lines and hard offset shadows on cream. <html data-theme=\"outline\">",
+  "skin-legible": "Skin: larger type, 7:1 greys, visible control edges. <html data-theme=\"legible\" data-density=\"large\">",
   utils: "cn() with tailwind-merge taught the semantic type scale",
   guards: "Vitest guards: no raw colours, type floor, no native dialogs, contrast matrix (every preset, accent and more-contrast scope)",
   "release-notes-script": "scripts/release-notes.mjs: a CHANGELOG section for a release body or updater, drafted from Conventional Commits",
@@ -61,14 +66,17 @@ items.push({
   dependencies: ["@fontsource-variable/inter"].map(pin),
   files: [{ path: "src/registry/jim/theme/jim-theme.css", type: "registry:file", target: "src/styles/jim-theme.css" }],
 })
-for (const p of fs.readdirSync(path.join(src, "theme/presets"))) {
-  const n = nameOf(p)
-  items.push({
-    name: `preset-${n}`,
-    type: "registry:file",
-    description: descriptions[`preset-${n}`],
-    files: [{ path: `src/registry/jim/theme/presets/${p}`, type: "registry:file", target: `src/styles/presets/${p}` }],
-  })
+// presets change one thing (the greys, the accent), skins the whole look; both are optional files
+for (const [dir, prefix] of [["presets", "preset"], ["skins", "skin"]]) {
+  for (const p of fs.readdirSync(path.join(src, "theme", dir)).sort()) {
+    const name = `${prefix}-${nameOf(p)}`
+    items.push({
+      name,
+      type: "registry:file",
+      description: descriptions[name],
+      files: [{ path: `src/registry/jim/theme/${dir}/${p}`, type: "registry:file", target: `src/styles/${dir}/${p}` }],
+    })
+  }
 }
 
 for (const [dir, type] of Object.entries(kinds)) {
@@ -109,7 +117,7 @@ items.push({
   name: "all",
   type: "registry:item",
   description: `jim-uiux ${version}: theme, every component, hooks and libs`,
-  registryDependencies: items.filter((i) => !i.name.startsWith("preset-") && !["guards", "release-notes-script"].includes(i.name)).map((i) => `@jim/${i.name}`),
+  registryDependencies: items.filter((i) => !/^(preset|skin)-/.test(i.name) && !["guards", "release-notes-script"].includes(i.name)).map((i) => `@jim/${i.name}`),
 })
 
 const registry = {

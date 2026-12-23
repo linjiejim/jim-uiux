@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skin-outline",
+  "description": "Skin: 2px ink lines and hard offset shadows on cream. <html data-theme=\"outline\">",
+  "files": [
+    {
+      "path": "src/registry/jim/theme/skins/outline.css",
+      "content": "/*\n * Skin: Outline — thick ink lines, hard offset shadows, cream canvas, a loud blue.\n * <html data-theme=\"outline\">\n * For a product with a voice: an event, a small studio, a community tool.\n */\n[data-theme=\"outline\"] {\n  --background: #fffdf5;\n  --sunken: #f7f1de;\n  --muted: #ece5cd;\n  --card: #ffffff;\n  --popover: #ffffff;\n  --inverse: #141414;\n  --inverse-foreground: #fffdf5;\n  --foreground: #141414;\n  --muted-foreground: #48443a;\n  --faint-foreground: #5f5a4c;\n  --border: #141414;\n  --input: #141414;\n  --primary: #2f45e8;\n  --primary-foreground: #ffffff;\n\n  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */\n  --success: #187e36;\n\n  --shadow-popover: 0 0 0 2px #141414, 4px 4px 0 2px #141414;\n  --shadow-overlay: 0 0 0 2px #141414, 8px 8px 0 2px #141414;\n  --shadow-control: 2px 2px 0 #141414;\n  --shadow-card: 4px 4px 0 #141414;\n\n  --line-width: 2px;\n  --radius: 4px;\n  --weight-label: 600;\n  --weight-heading: 700;\n  --tracking-heading: -0.01em;\n  --icon-stroke: 2.25;\n}\n\n.dark[data-theme=\"outline\"],\n[data-theme=\"outline\"] .dark {\n  --background: #17161a;\n  --sunken: #1f1e23;\n  --muted: #2c2b31;\n  --card: #1f1e23;\n  --popover: #26252b;\n  --inverse: #f4f1e6;\n  --inverse-foreground: #17161a;\n  --foreground: #f4f1e6;\n  --muted-foreground: #bdb9ac;\n  --faint-foreground: #a09c90;\n  --border: #8d897d;\n  --input: #c9c5b8;\n  --primary: #97a3ff;\n  --primary-foreground: #14141c;\n\n  /* dark: the theme's own */\n  --success: #4cc26b;\n\n  --shadow-popover: 0 0 0 2px #c9c5b8, 4px 4px 0 2px #000000;\n  --shadow-overlay: 0 0 0 2px #c9c5b8, 8px 8px 0 2px #000000;\n  --shadow-control: 2px 2px 0 #000000;\n  --shadow-card: 4px 4px 0 #000000;\n}\n",
+      "type": "registry:file",
+      "target": "src/styles/skins/outline.css"
+    }
+  ],
+  "type": "registry:file"
+}

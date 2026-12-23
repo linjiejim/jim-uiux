@@ -1,0 +1,62 @@
+/*
+ * Skin: Outline — thick ink lines, hard offset shadows, cream canvas, a loud blue.
+ * <html data-theme="outline">
+ * For a product with a voice: an event, a small studio, a community tool.
+ */
+[data-theme="outline"] {
+  --background: #fffdf5;
+  --sunken: #f7f1de;
+  --muted: #ece5cd;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --inverse: #141414;
+  --inverse-foreground: #fffdf5;
+  --foreground: #141414;
+  --muted-foreground: #48443a;
+  --faint-foreground: #5f5a4c;
+  --border: #141414;
+  --input: #141414;
+  --primary: #2f45e8;
+  --primary-foreground: #ffffff;
+
+  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */
+  --success: #187e36;
+
+  --shadow-popover: 0 0 0 2px #141414, 4px 4px 0 2px #141414;
+  --shadow-overlay: 0 0 0 2px #141414, 8px 8px 0 2px #141414;
+  --shadow-control: 2px 2px 0 #141414;
+  --shadow-card: 4px 4px 0 #141414;
+
+  --line-width: 2px;
+  --radius: 4px;
+  --weight-label: 600;
+  --weight-heading: 700;
+  --tracking-heading: -0.01em;
+  --icon-stroke: 2.25;
+}
+
+.dark[data-theme="outline"],
+[data-theme="outline"] .dark {
+  --background: #17161a;
+  --sunken: #1f1e23;
+  --muted: #2c2b31;
+  --card: #1f1e23;
+  --popover: #26252b;
+  --inverse: #f4f1e6;
+  --inverse-foreground: #17161a;
+  --foreground: #f4f1e6;
+  --muted-foreground: #bdb9ac;
+  --faint-foreground: #a09c90;
+  --border: #8d897d;
+  --input: #c9c5b8;
+  --primary: #97a3ff;
+  --primary-foreground: #14141c;
+
+  /* dark: the theme's own */
+  --success: #4cc26b;
+
+  --shadow-popover: 0 0 0 2px #c9c5b8, 4px 4px 0 2px #000000;
+  --shadow-overlay: 0 0 0 2px #c9c5b8, 8px 8px 0 2px #000000;
+  --shadow-control: 2px 2px 0 #000000;
+  --shadow-card: 4px 4px 0 #000000;
+}

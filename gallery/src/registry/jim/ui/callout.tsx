@@ -1,6 +1,6 @@
 import * as React from "react"
-import { CircleAlert, Info, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { CircleAlert, Info, TriangleAlert } from "@/registry/jim/lib/icons"
 
 /**
  * A note that stays on the page until its cause is gone: a value shown only

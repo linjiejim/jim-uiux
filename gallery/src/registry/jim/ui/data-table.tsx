@@ -16,8 +16,8 @@ import {
   type SortingState,
   type Table,
 } from "@tanstack/react-table"
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { useDelayedFlag } from "@/registry/jim/hooks/use-delayed-flag"
 import { Button, IconButton } from "@/registry/jim/ui/button"

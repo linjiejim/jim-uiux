@@ -15,7 +15,8 @@ things that stay in one repo so they can't drift apart:
   components, with the theme knobs live, and a
   [theme studio](https://design.linjiejim.com/#/studio): tune neutrals, accent,
   contrast, radius, density and spacing on the real components, see every
-  contrast check pass, and export the skin as CSS.
+  contrast check pass, and export the skin as CSS. Five finished
+  [skins](https://design.linjiejim.com/#/skins) are there to install as they are.
 
 Plus vitest guards that fail a project's build on raw colours, text under 12px,
 weights above 600, native dialogs, emoji icons, hard-coded z-index / durations /

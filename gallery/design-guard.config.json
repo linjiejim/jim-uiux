@@ -1,6 +1,6 @@
 {
   "sourceDirs": ["src"],
   "themeFiles": ["src/registry/jim/theme/jim-theme.css"],
-  "presetFiles": ["src/registry/jim/theme/presets"],
+  "presetFiles": ["src/registry/jim/theme/presets", "src/registry/jim/theme/skins"],
   "uiDirs": ["src/registry/jim/ui"]
 }

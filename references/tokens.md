@@ -215,7 +215,7 @@
 | 强调色 | 预设 `presets/accents.css`：`<html data-accent="blue|indigo|violet|pink|teal">`；或者覆盖 `--primary`、`--primary-foreground`（需要时再加 `--primary-hover`），浅色和深色各一份 |
 | 中性色调 | 预设 `presets/warm.css`（暖灰，Notion 风）、`slate.css`（冷灰）、`sage.css`（灰绿）、`mauve.css`（灰紫），用 `<html data-theme="…">` 启用；可以和任何强调色预设组合 |
 | 圆角 | `<html data-radius="sharp|round">`：4 或 12，整套圆角按比例一起缩放；其他值写 `--radius` |
-| 密度 | `<html data-density="compact">`：控件和行高 |
+| 密度 | `<html data-density="compact|large">`：控件和行高；`large` 给年长用户、公共服务和离得远的屏幕 |
 | 留白 | `<html data-spacing="compact|relaxed">`：页边距、区块、字段、卡片之间（上文「间距」） |
 | 对比度 | 皮肤里的取值（主题工作室的「层次」）；系统「增强对比度」或 `data-contrast="more"` 自动加深 |
 | 字体 | 覆盖 `--font-sans`；如果要单独的标题字体，覆盖 `--font-display` |
@@ -232,6 +232,7 @@ gallery 的 `#/studio`（线上 https://design.linjiejim.com/#/studio）：在�
 - 自定义强调色：保持色相和尽量多的饱和度，只移动明度，直到对画布和浮层 ≥ 3:1、上面的白字 ≥ 4.5:1；颜色很浅（黄、浅粉）时改用深色字。和危险、成功、警告的色相差不到 25° 时，会提示「分不清」。
 - 导出：`:root` 和 `.dark` 两块，只给语义名赋值；密度和留白是 `<html>` 上的属性，不写进 CSS（触屏 44px 的下限靠它们）。「复制链接」能把这一套设置原样分享。
 - 它是设计时的工具：产品里不给用户换皮肤（`principles.md`「不做的事」）。
+- 工作室只调颜色、圆角、密度、留白、字体。线宽、阴影、字重这些形状变量在皮肤文件里写，见下文「换一整套皮肤」。
 
 新建预设的步骤：
 
@@ -244,10 +245,41 @@ gallery 的 `#/studio`（线上 https://design.linjiejim.com/#/studio）：在�
 项目有自己的品牌时，可以不调旋钮，把取值整套换掉。交互层、语义名和底线不变，分工见 `downstream.md`。
 
 1. 在项目里写一个主题文件（比如 `src/styles/<项目>-theme.css`），在 `jim-theme.css` 之后引入；浅色写在 `:root`，深色写在 `.dark`。颜色可以先在主题工作室里调好再导出，导出的文件就是这个格式。
-2. 只给已有的语义名赋值：颜色、`--radius`、`--font-sans` / `--font-display` / `--font-mono`、阴影、`--duration-*` / `--ease-*`。不改名字的含义；项目自己的名字（领域色）另起，加进 `@theme inline`。
+2. 只给已有的语义名赋值：颜色、`--radius`、`--font-sans` / `--font-display` / `--font-mono`、阴影、形状变量（见下表）、`--duration-*` / `--ease-*`。不改名字的含义；项目自己的名字（领域色）另起，加进 `@theme inline`。不写针对组件的选择器：组件升级会改结构，写了就会坏。
 3. 项目原来的 token 名可以留着，把语义名指过去：`--background: var(--page)`。
 4. 把这个文件加进 `design-guard.config.json` 的 `themeFiles`，跑守卫：对比度矩阵会按项目的皮肤算，浅色、深色都要过。
 5. 项目 `DESIGN.md` 的「旋钮」写「皮肤：自己的」，注明文件位置，再列出和默认不同的取向（比如浮起的按钮有阴影、进场动效 360ms）。
+
+### 形状变量
+
+颜色之外，皮肤靠这几个变量变样。默认值就是原来的样子：细线、没有阴影。
+
+| 变量 | 默认 | 管什么 |
+| --- | --- | --- |
+| `--line-width` | 1px | 所有边框和分隔线。Tailwind 的 `border`、`border-t`、`divide-y` 都跟着它，组件里不写 `border-[1px]` |
+| `--radius-pill` | 无限大 | 轨道和滑块：开关、滑杆、进度条。状态圆点、单选框始终是圆的 |
+| `--shadow-control` | 无 | 实心和描边按钮。没有阴影写 `0 0 #0000`，不写 `none`：它会和别的阴影拼在一起 |
+| `--shadow-card` | 无 | `Card`、`Stat` |
+| `--weight-label` | 500 | `font-medium`：按钮、标签、表头 |
+| `--weight-heading` | 600 | `font-semibold`：标题、大数字 |
+| `--tracking-heading` | normal | h1–h4 的字距 |
+
+### 五个案例
+
+gallery 的 `#/skins`（线上 https://design.linjiejim.com/#/skins）。当起点用：`npx shadcn add @jim/skin-press`，在 `jim-theme.css` 后面引入，`<html>` 上写对应的属性，然后改值。和中性色预设一样用 `data-theme`，两者选一个；强调色预设可以叠在上面。
+
+| 皮肤 | 样子 | 适合 | `<html>` 属性 |
+| --- | --- | --- | --- |
+| `press` 纸刊 | 暖纸色、衬线标题、直角 | 文档、杂志、博客后台 | `data-theme="press" data-spacing="relaxed"` |
+| `console` 控制台 | 深色冷底、等宽标题、行距紧 | 监控、日志、整天开着的工具 | `class="dark" data-theme="console" data-density="compact" data-spacing="compact"` |
+| `candy` 软糖 | 淡紫底、大圆角、软阴影 | 打卡、学习、社区 | `data-theme="candy"` |
+| `outline` 粗描边 | 两像素黑线、硬阴影 | 活动、小工作室 | `data-theme="outline"` |
+| `legible` 高可读 | 字大一档、线粗一档、控件边 ≥ 3:1 | 公共服务、年长的用户 | `data-theme="legible" data-density="large"` |
+
+写皮肤最容易漏两件事，测试都会抓：
+
+- 浅色块在 `.dark` 之后引入，深色里不同的值（颜色、阴影）也要在皮肤的深色块里写一遍，不写就漏成浅色的值。
+- 画布带了色调，默认的危险、成功、信息色在自己的浅底上会差一点不到 4.5:1，要各加深一档（`press`、`console`、`candy`、`outline` 都遇到了）。
 
 ## 深色模式
 

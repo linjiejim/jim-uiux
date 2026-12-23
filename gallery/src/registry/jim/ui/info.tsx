@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Info as InfoIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Info as InfoIcon } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/jim/ui/popover"
 

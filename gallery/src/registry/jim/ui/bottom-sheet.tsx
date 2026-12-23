@@ -96,7 +96,7 @@ export function BottomSheetContent({ className, children, onOpenAutoFocus, onEsc
         }}
         {...props}
       >
-        <div aria-hidden className="mx-auto mb-1 mt-2 h-[5px] w-9 shrink-0 rounded-full bg-input" />
+        <div aria-hidden className="mx-auto mb-1 mt-2 h-[5px] w-9 shrink-0 rounded-pill bg-input" />
         {children}
       </Vaul.Content>
     </Vaul.Portal>

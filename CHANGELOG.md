@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.14.0 · 2026-12-24
+
+皮肤能换的东西变多了：线宽、阴影、字重也成了变量，并附五个做好的主题案例（理由见 `references/decisions.md`「1.14.0」）。默认外观和原来一样。
+
+- 新形状变量：`--line-width`（所有边框和分隔线）、`--radius-pill`（开关、滑杆、进度条）、`--shadow-control`、`--shadow-card`、`--weight-label`、`--weight-heading`、`--tracking-heading`。说明在 `tokens.md`「形状变量」。
+- 五个主题案例：`@jim/skin-press`（纸刊）、`skin-console`（控制台）、`skin-candy`（软糖）、`skin-outline`（粗描边）、`skin-legible`（高可读）。装一个 CSS 文件，`<html>` 写上 `data-theme`，组件不用改；每套都过浅色、深色、增强对比度和所有强调色预设的守卫。
+- gallery 新页「主题案例」：同一个页面换着穿，附安装写法和各自改了哪些值。
+- 新密度 `data-density="large"`：控件 36 / 44 / 52，行高 56。
+- 组件内部的图标集中到新文件 `lib/icons.ts`（`@jim/icons`）：换图标库只改这一处。
+- 升级时注意：重新装组件时连 `theme` 和 `utils` 一起装，新组件用到 `shadow-control`、`shadow-card`、`rounded-pill` 这几个新类。改过 `font-medium` / `font-semibold` 字重的项目，改成写 `--weight-label` / `--weight-heading`。
+
 ## 1.13.0 · 2026-12-16
 
 焦点环画在放得下的地方，鼠标点过的控件不再留一圈环（理由见 `references/decisions.md`「1.13.0」）。

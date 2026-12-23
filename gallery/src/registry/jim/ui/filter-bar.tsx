@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Check, ChevronDown, Search, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Check, ChevronDown, Search, X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Button } from "@/registry/jim/ui/button"
 import { controlClass } from "@/registry/jim/ui/input"

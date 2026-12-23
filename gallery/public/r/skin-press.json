@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skin-press",
+  "description": "Skin: warm paper, ink blue, serif titles, square corners. <html data-theme=\"press\">",
+  "files": [
+    {
+      "path": "src/registry/jim/theme/skins/press.css",
+      "content": "/*\n * Skin: Press — warm paper, ink blue, serif titles, square corners. <html data-theme=\"press\">\n * For reading: docs, a magazine, a blog's admin. Pairs with data-spacing=\"relaxed\".\n */\n[data-theme=\"press\"] {\n  --background: #fbf7ee;\n  --sunken: #f4eee1;\n  --muted: #ebe4d3;\n  --popover: #fffcf5;\n  --inverse: #2b2620;\n  --inverse-foreground: #f7f2e7;\n  --foreground: #231f1a;\n  --muted-foreground: #574f42;\n  --faint-foreground: #6a6150;\n  --border: #ddd3bf;\n  --input: #b5a88e;\n  --primary: #23406b;\n  --primary-foreground: #ffffff;\n\n  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */\n  --destructive: #ce202d;\n  --success: #127b33;\n  --info: #0066d7;\n  --cat-red: #c62c2d;\n  --cat-green: #17774c;\n  --cat-teal: #007667;\n  --cat-blue: #1969bd;\n\n  --shadow-popover: 0 0 0 1px #cbbfa6, 0 6px 18px rgb(66 48 20 / 0.1);\n  --shadow-overlay: 0 0 0 1px #cbbfa6, 0 18px 44px rgb(66 48 20 / 0.18);\n\n  --radius: 0px;\n  --radius-pill: 0px;\n  --weight-heading: 700;\n  --tracking-heading: 0.01em;\n  --icon-stroke: 1.5;\n  --font-display: Georgia, \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", SimSun, serif;\n}\n\n.dark[data-theme=\"press\"],\n[data-theme=\"press\"] .dark {\n  --background: #1c1916;\n  --sunken: #231f1b;\n  --muted: #2e2923;\n  --popover: #29241f;\n  --inverse: #ece5d8;\n  --inverse-foreground: #1c1916;\n  --foreground: #ece5d8;\n  --muted-foreground: #b3a998;\n  --faint-foreground: #9a907f;\n  --border: #393229;\n  --input: #5a5043;\n  --primary: #a9c1e8;\n  --primary-foreground: #17130f;\n\n  /* dark: the theme's own */\n  --destructive: #ff6b61;\n  --success: #4cc26b;\n  --info: #5aa2ff;\n  --cat-red: #ff9590;\n  --cat-green: #5ed59a;\n  --cat-teal: #3cd3ba;\n  --cat-blue: #7db9ff;\n\n  --shadow-popover: 0 0 0 1px #4a4136, 0 8px 24px rgb(0 0 0 / 0.4);\n  --shadow-overlay: 0 0 0 1px #4a4136, 0 24px 48px rgb(0 0 0 / 0.55);\n}\n",
+      "type": "registry:file",
+      "target": "src/styles/skins/press.css"
+    }
+  ],
+  "type": "registry:file"
+}

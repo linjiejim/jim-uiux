@@ -27,7 +27,7 @@ things that float. The same intent always gets the same component.
 1. **Find out where you are.**
    - Project already has jim-uiux (look for `jim-theme.css`, `design-guard.config.json`, `docs/DESIGN.md`) → use its components; read `docs/DESIGN.md` for its knobs and exceptions.
    - Project has its own design system → its tokens and components win. Use this skill for the gaps: patterns, behaviour, copy, sizes it doesn't define. Don't import a second system. To adopt the kit's components later, keep its skin and bridge its tokens to the semantic names (`references/downstream.md`).
-   - New React project → install the kit (`references/adoption.md`), pick knobs (or tune a skin in the gallery's theme studio, `/#/studio`, and take its CSS), write `docs/DESIGN.md`.
+   - New React project → install the kit (`references/adoption.md`), pick knobs (or tune a skin in the gallery's theme studio, `/#/studio`, and take its CSS; or start from an example skin, `/#/skins`), write `docs/DESIGN.md`.
    - Not React (Vue/Nuxt, plain CSS) → take `jim-theme.css`, the guards and these docs; rebuild components to the same specs.
    - A project that newly installs the kit or aligns its own system to these rules gets one entry in this repo's `consumers.json` (fields: `references/downstream.md`), so later changes can find it.
 2. **Before building a screen**, name the page layout (`references/patterns/page-layouts.md`: overview, list, detail page, split view, main + aside, wizard, empty/result, single card, editor, board, card grid) and the pattern (list/CRUD, settings, form…), and read their files in `references/patterns/`. Pick components from `references/components.md`. Don't ask Jim pixel questions; ask only about direction, ≤ 3 questions, each with a recommendation.
@@ -64,7 +64,7 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | File | Read when |
 | --- | --- |
 | `references/principles.md` | Making any judgement call; explaining why |
-| `references/tokens.md` | Colours, categorical colours, more contrast, type, in-app text size, spacing tokens, radius, shadow, motion, knobs, presets, the theme studio, dark mode |
+| `references/tokens.md` | Colours, categorical colours, more contrast, type, in-app text size, spacing tokens, radius, shadow, motion, knobs, presets, shape tokens, the five example skins, the theme studio, dark mode |
 | `references/components.md` | Picking or using a component; its sizes and behaviour |
 | `references/patterns/overlays.md` | Dialog vs drawer vs sheet vs popover; inspector, command palette; sizes; closing; stacking; embedded pages |
 | `references/patterns/feedback.md` | Toast, undo vs confirm, errors, loading, the five data states, rows coming and going in a live list, infinite scroll, upload queue |

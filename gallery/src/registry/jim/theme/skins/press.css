@@ -1,0 +1,67 @@
+/*
+ * Skin: Press — warm paper, ink blue, serif titles, square corners. <html data-theme="press">
+ * For reading: docs, a magazine, a blog's admin. Pairs with data-spacing="relaxed".
+ */
+[data-theme="press"] {
+  --background: #fbf7ee;
+  --sunken: #f4eee1;
+  --muted: #ebe4d3;
+  --popover: #fffcf5;
+  --inverse: #2b2620;
+  --inverse-foreground: #f7f2e7;
+  --foreground: #231f1a;
+  --muted-foreground: #574f42;
+  --faint-foreground: #6a6150;
+  --border: #ddd3bf;
+  --input: #b5a88e;
+  --primary: #23406b;
+  --primary-foreground: #ffffff;
+
+  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */
+  --destructive: #ce202d;
+  --success: #127b33;
+  --info: #0066d7;
+  --cat-red: #c62c2d;
+  --cat-green: #17774c;
+  --cat-teal: #007667;
+  --cat-blue: #1969bd;
+
+  --shadow-popover: 0 0 0 1px #cbbfa6, 0 6px 18px rgb(66 48 20 / 0.1);
+  --shadow-overlay: 0 0 0 1px #cbbfa6, 0 18px 44px rgb(66 48 20 / 0.18);
+
+  --radius: 0px;
+  --radius-pill: 0px;
+  --weight-heading: 700;
+  --tracking-heading: 0.01em;
+  --icon-stroke: 1.5;
+  --font-display: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+}
+
+.dark[data-theme="press"],
+[data-theme="press"] .dark {
+  --background: #1c1916;
+  --sunken: #231f1b;
+  --muted: #2e2923;
+  --popover: #29241f;
+  --inverse: #ece5d8;
+  --inverse-foreground: #1c1916;
+  --foreground: #ece5d8;
+  --muted-foreground: #b3a998;
+  --faint-foreground: #9a907f;
+  --border: #393229;
+  --input: #5a5043;
+  --primary: #a9c1e8;
+  --primary-foreground: #17130f;
+
+  /* dark: the theme's own */
+  --destructive: #ff6b61;
+  --success: #4cc26b;
+  --info: #5aa2ff;
+  --cat-red: #ff9590;
+  --cat-green: #5ed59a;
+  --cat-teal: #3cd3ba;
+  --cat-blue: #7db9ff;
+
+  --shadow-popover: 0 0 0 1px #4a4136, 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-overlay: 0 0 0 1px #4a4136, 0 24px 48px rgb(0 0 0 / 0.55);
+}

@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, ChevronUp, CircleAlert, CircleCheck, Copy, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ChevronDown, ChevronUp, CircleAlert, CircleCheck, Copy, X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Progress } from "@/registry/jim/ui/progress"
