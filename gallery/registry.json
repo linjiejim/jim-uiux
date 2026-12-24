@@ -747,6 +747,24 @@
       ]
     },
     {
+      "name": "side-sheet",
+      "type": "registry:ui",
+      "description": "Side sheet: the narrow-window form of a panel that docks beside the page.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "@jim/use-return-focus",
+        "@jim/utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/jim/ui/side-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "description": "Static placeholder shaped like the content that is coming.",
@@ -1135,7 +1153,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.14.0: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.15.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",
@@ -1171,6 +1189,7 @@
         "@jim/segmented",
         "@jim/select",
         "@jim/settings",
+        "@jim/side-sheet",
         "@jim/skeleton",
         "@jim/slider",
         "@jim/spinner",

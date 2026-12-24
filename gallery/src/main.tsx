@@ -5,7 +5,7 @@ import "./gallery/i18n"
 import "@fontsource-variable/inter/opsz.css"
 import "./index.css"
 import { App } from "./gallery/app"
-import { PhoneTabsFrame } from "./gallery/pages/layouts"
+import { PhoneTabsFrame, SidePanelFrame } from "./gallery/pages/layouts"
 import { SkinFrame, dressForSkin } from "./gallery/pages/skins"
 import { initStudio } from "./gallery/studio/store"
 import { trackFocusModality } from "@/registry/jim/lib/focus-modality"
@@ -21,6 +21,6 @@ trackFocusModality()
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {frame === "phone-tabs" ? <PhoneTabsFrame /> : frame === "skin" ? <SkinFrame /> : <App />}
+    {frame === "phone-tabs" ? <PhoneTabsFrame /> : frame === "side-panel" ? <SidePanelFrame /> : frame === "skin" ? <SkinFrame /> : <App />}
   </StrictMode>,
 )

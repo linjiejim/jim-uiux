@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.15.0 · 2026-12-24
+
+A panel beside the page: panels you use while reading (notes, comments, an assistant) get a rule and a component, taken back from jim-learn's course kit (see `references/decisions.md`, 1.15.0). Nothing changes unless you use the new props.
+
+- New layout rule, a panel beside the page (`patterns/layout.md`): from 1280 the panel docks as a column on the right, 360–520 wide; under 1440 the shell's sidebar folds to its icon rail to make room; narrower, the panel opens in an overlay.
+- New component `SideSheet` (`@jim/side-sheet`): the narrow-window form of a docked panel. From the right at sm and up (400 wide), from the bottom on phones (92% of the visible height), where it shortens with the on-screen keyboard so a field at its foot stays visible. It has no header or buttons of its own: the panel inside is the one shown docked. Closing gives focus back to what opened it.
+- New `useSidePanel(open)`: says whether the panel docks or goes in the sheet, and gives the two values `AppShell` needs. The breakpoints are `PANEL_DOCK_MIN` (1280) and `PANEL_ROOMY_MIN` (1440).
+- `AppShell` gets `rail` and `onRailExpand`: hold the sidebar on its 56px icon rail from outside, without touching the choice the user saved. If they unfold it meanwhile, that is saved and the caller is told to let go.
+- New gallery example on Layouts, a panel beside the page: one page at 1440, 1300, 800 and 375 wide, live.
+- `annotations.md`: on narrow windows the comment panel opens in a `SideSheet` instead of a `BottomSheet` (still a bottom sheet on phones, a column on the right on tablets).
+- New e2e `side-panel.e2e.ts`: the panel's form at four widths, the sidebar making room and getting it back, and where focus goes when the sheet closes.
+
 ## 1.14.0 · 2026-12-24
 
 A skin can change more: line width, shadows and weights are variables too, and five finished skins ship as examples (see `references/decisions.md`, 1.14.0). The default look is unchanged.
