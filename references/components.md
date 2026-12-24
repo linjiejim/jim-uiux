@@ -26,6 +26,7 @@
 | 全局搜索、跳转、命令 | `CommandPalette` + `useCommandPalette`（⌘K） |
 | 不可逆操作前的确认 | `ConfirmDialog` / `useConfirm` |
 | 触屏上的选项和操作 | `BottomSheet` |
+| 和正文对照着看的面板（笔记、批注、助手），窗口放不下一栏时 | `SideSheet`；停靠还是进盖层问 `useSidePanel` |
 | 挂在触发点上的小面板 | `Popover`；锚到画布、3D 视图里的一个点时加 `PopoverAnchor` |
 | 一组命令 | `DropdownMenu`；一组同类选项放进一层子菜单 |
 | 右键菜单（⋯ 菜单的快捷方式） | `ContextMenu`，项和 ⋯ 菜单共用（`MenuParts`） |
@@ -51,7 +52,7 @@
 | 多个文件上传 | `useUploadQueue` + `UploadQueuePanel` |
 | 用户选的颜色、图表系列 | `lib/categorical.ts`：`catClass`、`categoricalFor`、`CHART_SERIES` |
 | 设置页 | `SettingsSection`、`SettingRow`、`SaveBar` |
-| 应用外壳 | `AppShell`、`NavGroup`、`NavItem`；手机上像 App 一样的底部标签栏用 `AppShell tabs` |
+| 应用外壳 | `AppShell`、`NavGroup`、`NavItem`；手机上像 App 一样的底部标签栏用 `AppShell tabs`；旁边停靠面板时让出侧栏用 `AppShell rail` |
 
 ## Button
 
@@ -194,6 +195,37 @@
 - 底部按钮平分一行，并留出安全区。
 - 最多叠两层。原生 App 用系统自带的 sheet。
 
+## SideSheet
+
+停靠面板的窄屏形态。和正文对照着看的面板（笔记、批注、助手）在宽窗口里是正文旁边的一栏，窗口放不下时同一个面板放进 `SideSheet`。规则见 `patterns/layout.md`「正文旁边的面板」，演示在 gallery「页面布局」。
+
+- sm 以上从右边滑出，宽 400（同 Drawer sm）、全高；手机上从底部升起，全宽，高是可见高度的 92%，顶部圆角 24。两种形态是同一棵树，用 CSS 切换，窗口变宽变窄时面板里的状态（草稿、滚动位置）不丢。
+- 模态、有遮罩。点遮罩、Esc、面板自己的关闭按钮都能关；关闭后焦点回到打开它的地方（没有 Trigger 也一样）。
+- 没有自己的标题、内容区和底栏：里面放的就是停靠时那个面板，标题和关闭按钮都是面板自己的。`label` 是给读屏的名字，必填。
+- 打开时焦点落在面板上，不落在输入框里（否则手机一打开就弹键盘）。
+- 手机上屏幕键盘弹起时，面板跟着可见区域缩短、上移（`--sheet-vh`、`--sheet-lift`，读 `visualViewport`），底部的输入框留在键盘上面。
+- `useSidePanel(open)` 返回 `{ wide, docked, sheet, rail, onRailExpand }`：`docked` 时把面板渲染成外壳后面的一栏，`sheet` 交给 `SideSheet` 的 `open`，`rail` 和 `onRailExpand` 原样交给 `AppShell`。`wide` 是「这个宽度会停靠」，不管开没开：停靠的面板下次进来可以照旧开着，盖层不自己打开。断点是 `PANEL_DOCK_MIN`（1280）和 `PANEL_ROOMY_MIN`（1440）。
+- 不用它的地方：列表对象的查看和编辑用 `Drawer`（未保存确认、翻页）；触屏上的一组操作用 `BottomSheet`（下拉关闭、分档）；工作台的详情栏用 `Drawer mode="dock"`。
+
+```tsx
+const [open, setOpen] = useState(false)
+const panel = useSidePanel(open)
+const notes = <Notes onClose={() => setOpen(false)} /> // 状态放在面板外面，换形态时不丢
+
+<div className="flex">
+  <div className="min-w-0 flex-1">
+    <AppShell scroll="document" rail={panel.rail} onRailExpand={panel.onRailExpand} …>{page}</AppShell>
+  </div>
+  {panel.docked && (
+    <aside aria-label="笔记" style={{ width }} className="sticky top-0 h-dvh shrink-0 self-start border-l bg-background">
+      <ResizeHandle side="left" value={width} {...INSPECTOR_WIDTH} defaultValue={INSPECTOR_WIDTH.default} onValueChange={setWidth} onValueCommit={save} />
+      {notes}
+    </aside>
+  )}
+  <SideSheet open={panel.sheet} onOpenChange={setOpen} label="笔记">{notes}</SideSheet>
+</div>
+```
+
 ## Popover / DropdownMenu / ContextMenu / Tooltip
 
 - `Popover` 默认宽 288，内边距 12，阴影用 `shadow-popover`。用 `aria-label` 或 `aria-labelledby` 给面板命名。宽高受可用空间限制，长内容在面板里滚动。
@@ -326,6 +358,7 @@
 - `AppShell` 的 `scroll`：`"inside"`（默认）只滚主区域，工具类应用用；`"document"` 整页滚动，侧栏和手机顶栏吸住，内容型网站（课程、文档、长文）用。根元素带 `data-scroll`、`data-sidebar="open|collapsed|hidden"` 和 `group/shell`，页面可以按它们调整。
 - `actions`：品牌旁边的小图标按钮（外观、语言），手机顶栏右端也有一份；侧栏收起时不显示。
 - 全宽页面：`hidden` 把侧栏整个收起（md 以上不留 56 的图标栏，抽屉照常）；`onCollapse` 让侧栏自己的按钮也是整个收起，两处按钮的意思一致。`mobileBar={false}` 去掉手机顶栏，页面自己的栏里放按钮，用 `mobileOpen` / `onMobileOpenChange` 打开抽屉。
+- `rail` + `onRailExpand`：从外面把侧栏按在 56 的图标栏上，给旁边停靠的面板让地方（`patterns/layout.md`「正文旁边的面板」）。不改用户自己记住的选择，松手（`rail={false}`）就回到他原来的样子。按着的时候用户点「展开侧边栏」，这次展开会记住，并调用 `onRailExpand`，调用方这时松手，侧栏不和用户抢。有 `onCollapse` 或 `hidden` 时不起作用（那里没有图标栏）。通常不用自己算，`useSidePanel` 给的就是这两个值。
 - 抽屉里点任何链接都立刻关上，不管是 `NavItem` 还是项目自己的路由链接；新标签打开（⌘ / Ctrl / Shift / 中键）不关。
 - `NavItem` 的 `target="_blank"` 用于离开站点的链接（自动带 `rel="noreferrer"`）；`onClick` 拿到点击事件，可以 `preventDefault` 后由路由跳转，链接照样能在新标签打开。
 - `tabs`（`ShellTab[]`：`key`、`label`、`icon`、`href`、`active`、`badge`、`onClick`）：md 以下不要顶栏和抽屉，改成底部一条标签栏（`nav[data-shell-tabs]`，名字是 `strings` 的 `mainNav`），2–5 个地点。高 56 加底部安全区，这个高度写在根元素的 `--shell-bottom` 上（md 以上、没有 `tabs` 时是 0），主区域底部让出这么多；根元素带 `data-has-tabs`。`badge` 是挂在图标右上角的数字或点，读屏读作「收件箱 3」。`onClick` 和 `NavItem` 的一样，由路由接管。什么时候用、键盘弹起时怎么办见 `patterns/layout.md`。

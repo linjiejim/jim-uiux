@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowLeft, FileQuestion, FolderKanban, House, Inbox, MoreHorizontal, Pencil, Settings, Sprout } from "lucide-react"
+import { ArrowLeft, FileQuestion, FolderKanban, House, Inbox, MoreHorizontal, NotebookPen, Pencil, Settings, Sprout, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CHART_SERIES, catVar } from "@/registry/jim/lib/categorical"
 import { formatDate } from "@/registry/jim/lib/format"
@@ -7,11 +7,14 @@ import { AppShell, NavGroup, NavItem, type ShellTab } from "@/registry/jim/ui/ap
 import { Badge, StatusDot } from "@/registry/jim/ui/badge"
 import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Card, CardGrid } from "@/registry/jim/ui/card"
-import { DetailList } from "@/registry/jim/ui/drawer"
+import { DetailList, INSPECTOR_WIDTH } from "@/registry/jim/ui/drawer"
 import { Field, FieldGroup } from "@/registry/jim/ui/field"
 import { Info } from "@/registry/jim/ui/info"
 import { Input } from "@/registry/jim/ui/input"
 import { Page, PageColumns, PageHeader, Section } from "@/registry/jim/ui/page"
+import { ResizeHandle } from "@/registry/jim/ui/resize-handle"
+import { Segmented } from "@/registry/jim/ui/segmented"
+import { PANEL_DOCK_MIN, SideSheet, useSidePanel } from "@/registry/jim/ui/side-sheet"
 import { Stat, StatGrid } from "@/registry/jim/ui/stat"
 import { StateView } from "@/registry/jim/ui/state"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/jim/ui/tabs"
@@ -475,6 +478,28 @@ export function LayoutsPage() {
         <PhoneTabsDemo />
       </Example>
 
+      <Example
+        title={t("正文旁边的面板", "A panel beside the page")}
+        note={t(
+          "和正文对照着看的面板（笔记、批注、助手）：放得下就停靠成一栏，放不下就进 SideSheet。换个宽度看。",
+          "A panel read next to the page (notes, comments, an assistant): a docked column where it fits, a SideSheet where it doesn't. Try the widths.",
+        )}
+        info={
+          <div className="flex flex-col gap-2">
+            <span>
+              {t(
+                "1280 起停靠，宽 360–520，拖左边缘调整；不到 1440 时外壳的侧栏收成图标栏让出地方（AppShell 的 rail），读者自己展开就还给他。更窄时是盖层：sm 以上从右边滑出，手机上从底部升起、跟着键盘走。面板是同一个，标题和关闭按钮都是它自己的。",
+                "It docks from 1280, 360–520 wide, dragged from its left edge. Under 1440 the shell's sidebar folds to its icon rail to make room (AppShell rail); unfold it and it's yours again. Narrower, it's an overlay: from the right at sm and up, from the bottom on phones, where it follows the keyboard. It's the same panel either way, with its own title and close button.",
+              )}
+            </span>
+            <code className="font-mono text-caption">registry/jim/ui/side-sheet.tsx · references/patterns/layout.md</code>
+          </div>
+        }
+        canvas="sunken"
+      >
+        <SidePanelDemo />
+      </Example>
+
       <Example title={t("每一页都一样", "On every page")} canvas="none">
         <Spec
           rows={[
@@ -582,6 +607,192 @@ export function PhoneTabsFrame() {
         </ul>
       </Page>
     </AppShell>
+  )
+}
+
+/* ---------- a panel beside the page ---------- */
+
+const PANEL_WIDTHS = ["1440", "1300", "800", "375"] as const
+const FRAME_HEIGHT = 640
+
+/** The panel's form follows the window's width, so it shows in a frame of that width (`?frame=side-panel`, main.tsx), scaled down to fit. */
+function SidePanelDemo() {
+  const [at, setAt] = React.useState<(typeof PANEL_WIDTHS)[number]>("1300")
+  const box = React.useRef<HTMLDivElement>(null)
+  const [room, setRoom] = React.useState(0)
+  React.useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([entry]) => setRoom(entry.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const width = Number(at)
+  // + 2: the frame's border, outside its window
+  const scale = room ? Math.min(1, room / (width + 2)) : 1
+  return (
+    <div className="flex flex-col gap-4">
+      <Segmented
+        aria-label={t("窗口宽度", "Window width")}
+        value={at}
+        onValueChange={setAt}
+        className="self-start"
+        options={[
+          { value: "1440", label: t("宽屏 1440", "Wide 1440") },
+          { value: "1300", label: "1300" },
+          { value: "800", label: t("平板 800", "Tablet 800") },
+          { value: "375", label: t("手机 375", "Phone 375") },
+        ]}
+      />
+      <div ref={box} className="flex justify-center overflow-hidden" style={{ height: FRAME_HEIGHT + 2 }}>
+        {room > 0 && (
+          <iframe
+            // a new window per width: a docked panel starts open, a sheet never opens by itself
+            key={at}
+            title={t("正文旁边的面板", "A panel beside the page")}
+            src={`?frame=side-panel&lang=${lang}`}
+            // box-content: the window inside is exactly `width` wide, the border sits outside it
+            className="box-content shrink-0 origin-top rounded-lg border bg-background"
+            style={{ width, height: FRAME_HEIGHT / scale, transform: `scale(${scale})` }}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+const HANDBOOK = () => [
+  t(
+    "新成员第一周只做三件事：把环境跑起来，读完这份手册，跟一位老成员过一遍正在做的项目。别急着领任务。",
+    "A new member's first week has three jobs: get the setup running, read this handbook, and walk through a live project with someone who knows it. Tasks can wait.",
+  ),
+  t(
+    "每周五下午四点前，在项目页写一段周报：这周做完了什么，卡在哪里，下周打算做什么。三句话就够，写给没参加例会的人看。",
+    "Every Friday before four, write a short update on the project page: what got done, what is stuck, what comes next. Three sentences will do; write for someone who missed the meeting.",
+  ),
+  t(
+    "改别人的东西之前先说一声。说的方式是在任务下留言，不是私聊：留言别人以后查得到，私聊查不到。",
+    "Before you change someone else's work, say so. Say it in a comment on the task, not in a private message: a comment can be found later, a message can't.",
+  ),
+  t(
+    "遇到拿不准的决定，先写下你倾向的做法和理由，再去问。带着答案问，对方半分钟就能回；空着手问，要来回好几轮。",
+    "When a decision isn't clear, write down what you would do and why, then ask. A question that comes with an answer takes half a minute to settle; one that comes empty takes several rounds.",
+  ),
+  t(
+    "任务做完的标准是别人能用上，不是你这边跑通了。交出去之前，自己从头走一遍对方会走的那条路。",
+    "A task is done when someone else can use the result, not when it runs for you. Before you hand it over, walk the path they will walk, from the start.",
+  ),
+  t(
+    "请假、换班、临时走不开，都写在团队日历上。日历是唯一算数的地方，口头说过的不算。",
+    "Leave, swapped shifts and days you can't make it all go on the team calendar. The calendar is the one place that counts; what was said aloud doesn't.",
+  ),
+]
+
+const HANDBOOK_NOTES = () => [
+  {
+    id: "n1",
+    quote: t("每周五下午四点前，在项目页写一段周报", "Every Friday before four, write a short update on the project page"),
+    text: t("放假那一周要不要写？问一下。", "Does this apply in a holiday week? Ask."),
+  },
+  {
+    id: "n2",
+    quote: t("带着答案问，对方半分钟就能回", "A question that comes with an answer takes half a minute to settle"),
+    text: t("下次提需求也这样写。", "Write requests this way too."),
+  },
+]
+
+/** What the frame above shows: a page that reads like a page, and a notes panel that docks beside it or opens in a SideSheet. */
+export function SidePanelFrame() {
+  const places = shellPlaces()
+  const name = t("笔记", "Notes")
+  // open to begin with only where it docks
+  const [open, setOpen] = React.useState(() => window.matchMedia(`(min-width: ${PANEL_DOCK_MIN}px)`).matches)
+  const panel = useSidePanel(open)
+  const [width, setWidth] = React.useState<number>(INSPECTOR_WIDTH.default)
+  const [notes, setNotes] = React.useState(HANDBOOK_NOTES)
+  const [draft, setDraft] = React.useState("")
+  const add = (e: React.FormEvent) => {
+    e.preventDefault()
+    const text = draft.trim()
+    if (!text) return
+    setNotes((all) => [...all, { id: `n${all.length + 1}`, quote: "", text }])
+    setDraft("")
+  }
+  // one panel for both forms: its state lives out here, so it survives the move between them
+  const body = (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex h-12 shrink-0 items-center gap-2 border-b pl-4 pr-2">
+        <h2 className="min-w-0 flex-1 truncate text-heading font-semibold">{name}</h2>
+        <IconButton label={t("关闭笔记", "Close notes")} size="icon-sm" tooltip={false} onClick={() => setOpen(false)} className="text-muted-foreground">
+          <X />
+        </IconButton>
+      </div>
+      <ul className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+        {notes.map((n) => (
+          <li key={n.id} className="flex flex-col gap-1.5">
+            {n.quote && <blockquote className="border-l-2 pl-3 text-small text-muted-foreground">{n.quote}</blockquote>}
+            <p className="text-body">{n.text}</p>
+          </li>
+        ))}
+      </ul>
+      <form onSubmit={add} className="flex shrink-0 gap-2 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <Input
+          aria-label={t("写一条笔记", "Write a note")}
+          placeholder={t("写一条笔记", "Write a note")}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          className="min-w-0 flex-1"
+        />
+        <Button type="submit" variant="primary" disabled={!draft.trim()}>
+          {t("记下", "Add")}
+        </Button>
+      </form>
+    </div>
+  )
+  return (
+    <div className="flex">
+      <div className="min-w-0 flex-1">
+        <AppShell
+          scroll="document"
+          rail={panel.rail}
+          onRailExpand={panel.onRailExpand}
+          brand={<span className="text-body font-semibold">{t("苗圃", "Seedbed")}</span>}
+          sidebar={
+            <NavGroup>
+              {places.map((p) => (
+                <NavItem key={p.key} icon={p.icon} label={p.label} href={`#${p.key}`} active={p.key === "projects"} onClick={(e) => e.preventDefault()} />
+              ))}
+            </NavGroup>
+          }
+        >
+          <Page width="narrow">
+            <PageHeader
+              title={t("新成员手册", "New member handbook")}
+              actions={
+                <Button aria-pressed={open} onClick={() => setOpen((o) => !o)}>
+                  <NotebookPen />
+                  {name}
+                </Button>
+              }
+            />
+            <div className="flex flex-col gap-4 text-reading">
+              {HANDBOOK().map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </Page>
+        </AppShell>
+      </div>
+      {panel.docked && (
+        <aside aria-label={name} style={{ width }} className="sticky top-0 h-dvh shrink-0 self-start border-l bg-background">
+          <ResizeHandle side="left" value={width} min={INSPECTOR_WIDTH.min} max={INSPECTOR_WIDTH.max} defaultValue={INSPECTOR_WIDTH.default} onValueChange={setWidth} />
+          {body}
+        </aside>
+      )}
+      <SideSheet open={panel.sheet} onOpenChange={setOpen} label={name}>
+        {body}
+      </SideSheet>
+    </div>
   )
 }
 

@@ -29,6 +29,12 @@ import { Tooltip } from "@/registry/jim/ui/tooltip"
  * things side by side. `mobileBar={false}` drops the phone bar for a page with
  * a bar of its own; open the drawer from there with `mobileOpen` /
  * `onMobileOpenChange`. `actions` puts small icon controls beside the brand.
+ *
+ * Making room: `rail` holds the sidebar on its 56px rail while something else
+ * needs the width (a panel docked beside the page in a window under 1440,
+ * patterns/layout.md). It doesn't touch what the user chose: let go, and their
+ * own choice is back. If they unfold the sidebar meanwhile, `onRailExpand` is
+ * called and the caller lets go; the sidebar never fights the hand on it.
  * The root carries data-sidebar="open|collapsed|hidden", data-scroll and the
  * group/shell class, for pages that adapt to the room they get.
  *
@@ -81,6 +87,8 @@ export function AppShell({
   mobileOpen: mobileOpenProp,
   onMobileOpenChange,
   onCollapse,
+  rail = false,
+  onRailExpand,
   scroll = "inside",
   tabs,
 }: {
@@ -100,6 +108,10 @@ export function AppShell({
   onMobileOpenChange?: (open: boolean) => void
   /** The sidebar's own button folds it away (the caller sets `hidden`) instead of to the icon rail, which isn't used then. */
   onCollapse?: () => void
+  /** Hold the sidebar on its icon rail, whatever the user last chose (not remembered): a docked panel needs the room. No effect with `onCollapse` or `hidden`. */
+  rail?: boolean
+  /** The user unfolded the sidebar while `rail` held it: stop holding (`rail={false}`), the room is theirs. */
+  onRailExpand?: () => void
   /** Who scrolls: the document (pages that read like pages) or the main area inside a fixed frame (app-like). */
   scroll?: "document" | "inside"
   /** Phones get these as a bottom tab bar instead of the top bar and the drawer (2–5 places). */
@@ -108,7 +120,8 @@ export function AppShell({
   const phoneTabs = !!tabs?.length
   const doc = scroll === "document"
   const [railChoice, setCollapsed] = React.useState(() => typeof localStorage !== "undefined" && localStorage.getItem(KEY) === "1")
-  const collapsed = railChoice && !onCollapse
+  const held = rail && !onCollapse
+  const collapsed = (railChoice && !onCollapse) || held
   const [mobileOpenState, setMobileOpenState] = React.useState(false)
   const mobileOpen = mobileOpenProp ?? mobileOpenState
   const onChange = React.useRef(onMobileOpenChange)
@@ -136,6 +149,12 @@ export function AppShell({
       return !c
     })
   }
+  // unfolding a held sidebar is a choice too: it stays unfolded once the caller lets go
+  const unfoldHeld = () => {
+    localStorage.setItem(KEY, "0")
+    setCollapsed(false)
+    onRailExpand?.()
+  }
   return (
     <div
       className={cn(
@@ -160,7 +179,7 @@ export function AppShell({
             <div className={cn("flex h-12 shrink-0 items-center gap-2 px-3", collapsed && "justify-center px-0")}>
               {!collapsed && <div className="min-w-0 flex-1 truncate">{brand}</div>}
               {!collapsed && actions}
-              <IconButton label={collapsed ? s().expandSidebar : s().collapseSidebar} size="icon-sm" onClick={onCollapse ?? toggle} className="text-muted-foreground">
+              <IconButton label={collapsed ? s().expandSidebar : s().collapseSidebar} size="icon-sm" onClick={onCollapse ?? (held ? unfoldHeld : toggle)} className="text-muted-foreground">
                 <PanelLeft />
               </IconButton>
             </div>

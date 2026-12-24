@@ -42,7 +42,7 @@ things that float. The same intent always gets the same component.
 - The four layout distances (page edge, between sections, between fields, cards) come from `--space-page` / `-section` / `-field` / `-card` (the kit's Page, Section, PageColumns, FieldGroup, Card and StatGrid use them), so the spacing knob reaches every page built from them.
 - Touch targets ≥ 44px on touch devices (the kit does this through `pointer: coarse`).
 - One primary button per region. Labels are verb + object (「新建项目」), never 「确定」「提交」.
-- Overlays come from the kit: Dialog / Drawer / ConfirmDialog / BottomSheet / Popover / DropdownMenu / ContextMenu. A right-click menu is only a shortcut: the same items sit in the ⋯ menu. Never `alert()`, `confirm()`, or a hand-written `fixed inset-0`.
+- Overlays come from the kit: Dialog / Drawer / ConfirmDialog / BottomSheet / SideSheet / Popover / DropdownMenu / ContextMenu. A right-click menu is only a shortcut: the same items sit in the ⋯ menu. Never `alert()`, `confirm()`, or a hand-written `fixed inset-0`.
 - One drawer at a time; a list object is viewed, edited and created in that drawer, in place (same layout, values become editable). Dialog is for short tasks outside a list; dialog over dialog only for a confirm. A dialog whose content changes (tabs, a list) is `fixed`: the box never resizes.
 - User-chosen colours (tags, project colours, chart series) come from the nine categorical pairs, stored by name; they are data, never a second accent.
 - Keep anchored overlays portalled. Fit them to the viewport, wrap long identifiers and scroll the results. Only constrain a hint to a panel when needed (`Tooltip collisionBoundary` or `IconButton tooltipBoundary`). Esc dismisses the innermost layer and returns focus to its opener. See `references/patterns/overlays.md`.
@@ -76,7 +76,7 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | `references/patterns/annotations.md` | Select text → comment → thread side panel |
 | `references/patterns/settings.md` | Settings and preferences pages |
 | `references/patterns/updates.md` | New version ready (restart / reload), "what's new" after an update, writing CHANGELOG.md, release notes in CI |
-| `references/patterns/layout.md` | App shell (phone tab bar included), workbench shell (rail, secondary column, inspector), page widths, responsive rules |
+| `references/patterns/layout.md` | App shell (phone tab bar included), a panel beside the page (notes, comments, an assistant: docked or in a side sheet), workbench shell (rail, secondary column, inspector), page widths, responsive rules |
 | `references/patterns/page-layouts.md` | What goes inside a page: overview, detail page, list–detail split, main + aside, wizard, empty and result pages, single-card pages, editor, board, card grid; scroll and sticky rules |
 | `references/content.md` | Any visible text; rendering Markdown written by agents or users |
 | `references/adoption.md` | Installing into a project, knobs, guards, upgrading, non-React, native apps |

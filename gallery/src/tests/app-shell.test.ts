@@ -1,4 +1,4 @@
-/** AppShell: who scrolls, the full-width options, actions, links in the drawer, NavItem links; server render. */
+/** AppShell: who scrolls, the full-width options, the held rail, actions, links in the drawer, NavItem links; server render. */
 import { createElement as h } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -40,6 +40,25 @@ describe("app shell", () => {
     expect(root(html)).toContain('data-sidebar="hidden"')
     // the phone bar and its menu button stay: the drawer still opens there
     expect(html).toContain('aria-label="打开菜单"')
+  })
+
+  it("rail holds the sidebar on its icon rail, and the button offers to unfold it", () => {
+    const html = shell({ rail: true })
+    expect(root(html)).toContain('data-sidebar="collapsed"')
+    expect(html).toMatch(/<aside[^>]* w-14/)
+    expect(html).toContain('aria-label="展开侧边栏"')
+    // let go: back to what the user chose (unfolded, on a fresh profile)
+    expect(root(shell({ rail: false }))).toContain('data-sidebar="open"')
+    expect(shell()).toContain('aria-label="收起侧边栏"')
+  })
+
+  it("rail does nothing where the sidebar has no icon rail: with onCollapse, and when hidden", () => {
+    const whole = shell({ rail: true, onCollapse: () => {} })
+    expect(root(whole)).toContain('data-sidebar="open"')
+    expect(whole).toMatch(/<aside[^>]* w-60/)
+    const gone = shell({ rail: true, hidden: true })
+    expect(root(gone)).toContain('data-sidebar="hidden"')
+    expect(gone).not.toContain("<aside")
   })
 
   it("mobileBar={false} drops the phone bar, and nothing is pinned above the page", () => {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "all",
-  "description": "jim-uiux 1.14.0: theme, every component, hooks and libs",
+  "description": "jim-uiux 1.15.0: theme, every component, hooks and libs",
   "registryDependencies": [
     "@jim/utils",
     "@jim/theme",
@@ -37,6 +37,7 @@
     "@jim/segmented",
     "@jim/select",
     "@jim/settings",
+    "@jim/side-sheet",
     "@jim/skeleton",
     "@jim/slider",
     "@jim/spinner",
