@@ -1,0 +1,64 @@
+/*
+ * Skin: Legible — larger type, darker greys, visible control edges, a thicker focus ring.
+ * <html data-theme="legible" data-density="large">
+ * For public services, older readers, screens read at arm's length. Every grey used for text
+ * is 7:1 or better on the canvas; control edges are over 3:1 without "more contrast".
+ */
+[data-theme="legible"] {
+  --background: #ffffff;
+  --sunken: #f3f5f7;
+  --muted: #e7ebef;
+  --popover: #ffffff;
+  --inverse: #0b0c0c;
+  --inverse-foreground: #ffffff;
+  --foreground: #0b0c0c;
+  --muted-foreground: #39424a;
+  --faint-foreground: #49535b;
+  --border: #aeb7be;
+  --input: #56626b;
+  --primary: #0b4f9e;
+  --primary-foreground: #ffffff;
+
+  --line-width: 2px;
+  --radius: 6px;
+  --weight-label: 600;
+  --weight-heading: 700;
+  --icon-stroke: 2.25;
+  --focus-width: 3px;
+
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-small: 15px;
+  --text-small--line-height: 22px;
+  --text-body: 17px;
+  --text-body--line-height: 26px;
+  --text-reading: 19px;
+  --text-reading--line-height: 30px;
+  --text-heading: 19px;
+  --text-heading--line-height: 28px;
+  --text-title: 22px;
+  --text-title--line-height: 32px;
+  --text-title-lg: 27px;
+  --text-title-lg--line-height: 38px;
+  --text-display: 34px;
+  --text-display--line-height: 46px;
+  --text-hero: 46px;
+  --text-hero--line-height: 60px;
+}
+
+.dark[data-theme="legible"],
+[data-theme="legible"] .dark {
+  --background: #0f1114;
+  --sunken: #171a1f;
+  --muted: #262b31;
+  --popover: #1c2026;
+  --inverse: #f7f8f8;
+  --inverse-foreground: #0f1114;
+  --foreground: #f7f8f8;
+  --muted-foreground: #c9d0d6;
+  --faint-foreground: #b6bec5;
+  --border: #4d5861;
+  --input: #8d98a1;
+  --primary: #8cc4ff;
+  --primary-foreground: #0b1a2b;
+}

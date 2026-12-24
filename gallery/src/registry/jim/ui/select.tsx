@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { Select as SelectPrimitive } from "radix-ui"
-import { Check, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Check, ChevronDown } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { useFieldControl } from "@/registry/jim/ui/field"
 import { controlClass } from "@/registry/jim/ui/input"

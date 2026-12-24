@@ -94,15 +94,75 @@
       ]
     },
     {
+      "name": "skin-candy",
+      "type": "registry:file",
+      "description": "Skin: lavender, violet, big radius, soft shadows. <html data-theme=\"candy\">",
+      "files": [
+        {
+          "path": "src/registry/jim/theme/skins/candy.css",
+          "type": "registry:file",
+          "target": "src/styles/skins/candy.css"
+        }
+      ]
+    },
+    {
+      "name": "skin-console",
+      "type": "registry:file",
+      "description": "Skin: cool dark surfaces, cyan, monospaced titles. <html class=\"dark\" data-theme=\"console\" data-density=\"compact\">",
+      "files": [
+        {
+          "path": "src/registry/jim/theme/skins/console.css",
+          "type": "registry:file",
+          "target": "src/styles/skins/console.css"
+        }
+      ]
+    },
+    {
+      "name": "skin-legible",
+      "type": "registry:file",
+      "description": "Skin: larger type, 7:1 greys, visible control edges. <html data-theme=\"legible\" data-density=\"large\">",
+      "files": [
+        {
+          "path": "src/registry/jim/theme/skins/legible.css",
+          "type": "registry:file",
+          "target": "src/styles/skins/legible.css"
+        }
+      ]
+    },
+    {
+      "name": "skin-outline",
+      "type": "registry:file",
+      "description": "Skin: 2px ink lines and hard offset shadows on cream. <html data-theme=\"outline\">",
+      "files": [
+        {
+          "path": "src/registry/jim/theme/skins/outline.css",
+          "type": "registry:file",
+          "target": "src/styles/skins/outline.css"
+        }
+      ]
+    },
+    {
+      "name": "skin-press",
+      "type": "registry:file",
+      "description": "Skin: warm paper, ink blue, serif titles, square corners. <html data-theme=\"press\">",
+      "files": [
+        {
+          "path": "src/registry/jim/theme/skins/press.css",
+          "type": "registry:file",
+          "target": "src/styles/skins/press.css"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:ui",
       "description": "App shell: sidebar 240 (collapsible to 56, remembered, never changed by",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/button",
+        "@jim/icons",
         "@jim/strings",
         "@jim/tooltip",
         "@jim/utils"
@@ -175,10 +235,8 @@
       "name": "callout",
       "type": "registry:ui",
       "description": "A note that stays on the page until its cause is gone: a value shown only",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/utils"
       ],
       "files": [
@@ -207,11 +265,11 @@
       "type": "registry:ui",
       "description": "16px box, 44px hit area on touch. Multi-choice and row selection.",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/field",
+        "@jim/icons",
         "@jim/utils"
       ],
       "files": [
@@ -227,12 +285,12 @@
       "description": "Searchable single or multiple selection, with optional remote search for multiple values.",
       "dependencies": [
         "cmdk@^1.1.1",
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/button",
         "@jim/field",
+        "@jim/icons",
         "@jim/input",
         "@jim/spinner",
         "@jim/strings",
@@ -253,10 +311,10 @@
       "description": "Command palette: ⌘K / Ctrl+K anywhere, the one top-anchored dialog.",
       "dependencies": [
         "cmdk@^1.1.1",
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/kbd",
         "@jim/strings",
         "@jim/utils"
@@ -295,11 +353,11 @@
       "type": "registry:ui",
       "description": "Right-click menus, for desktop tools and dense lists. Same look and rules",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/dropdown-menu",
+        "@jim/icons",
         "@jim/utils"
       ],
       "files": [
@@ -313,11 +371,9 @@
       "name": "copy-button",
       "type": "registry:ui",
       "description": "Copies a value. The button itself answers: 「已复制」 (or 「复制失败」) for",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
         "@jim/button",
+        "@jim/icons",
         "@jim/strings",
         "@jim/tooltip"
       ],
@@ -333,12 +389,12 @@
       "type": "registry:ui",
       "description": "Numbers and amounts: \"right\" (tabular figures are applied). */",
       "dependencies": [
-        "@tanstack/react-table@^8.21.3",
-        "lucide-react@^1.66.0"
+        "@tanstack/react-table@^8.21.3"
       ],
       "registryDependencies": [
         "@jim/button",
         "@jim/checkbox",
+        "@jim/icons",
         "@jim/select",
         "@jim/skeleton",
         "@jim/state",
@@ -358,12 +414,12 @@
       "type": "registry:ui",
       "description": "Dialog = a short task that needs focus and isn't a list object: rename a",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/button",
         "@jim/confirm-dialog",
+        "@jim/icons",
         "@jim/strings",
         "@jim/use-guarded-open",
         "@jim/use-return-focus",
@@ -381,13 +437,13 @@
       "type": "registry:ui",
       "description": "Side drawer from the right: view, edit (in place, see DetailList) and",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/button",
         "@jim/confirm-dialog",
         "@jim/field",
+        "@jim/icons",
         "@jim/kbd",
         "@jim/resize-handle",
         "@jim/strings",
@@ -407,10 +463,10 @@
       "type": "registry:ui",
       "description": "Row actions, \"more\" menus, account menus. Order: frequent first,",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/utils"
       ],
       "files": [
@@ -424,10 +480,8 @@
       "name": "facet-filter",
       "type": "registry:ui",
       "description": "Faceted filter: several dimensions at once (type, tag, owner, has-AI…).",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/popover",
         "@jim/strings",
         "@jim/utils"
@@ -443,10 +497,8 @@
       "name": "field",
       "type": "registry:ui",
       "description": "Inputs inside a Field pick up id, aria-describedby, aria-invalid, required. */",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/info",
         "@jim/utils"
       ],
@@ -461,11 +513,9 @@
       "name": "filter-bar",
       "type": "registry:ui",
       "description": "List filtering:",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
         "@jim/button",
+        "@jim/icons",
         "@jim/input",
         "@jim/popover",
         "@jim/strings",
@@ -482,10 +532,8 @@
       "name": "info",
       "type": "registry:ui",
       "description": "ⓘ beside a title, a label or a figure, holding what the page shouldn't say",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/popover",
         "@jim/strings",
         "@jim/utils"
@@ -502,10 +550,10 @@
       "type": "registry:ui",
       "description": "Rename in place: a name in a list, a title, a tab. Click, Enter or F2 turns the text into an",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/spinner",
         "@jim/strings",
         "@jim/utils"
@@ -666,11 +714,11 @@
       "type": "registry:ui",
       "description": "Up to ~8 options. More than that, or options the user would rather type,",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "radix-ui@^1.8.1"
       ],
       "registryDependencies": [
         "@jim/field",
+        "@jim/icons",
         "@jim/input",
         "@jim/strings",
         "@jim/utils"
@@ -734,10 +782,8 @@
       "name": "spinner",
       "type": "registry:ui",
       "description": "Short waits only (a button, a field). Content loading uses Skeleton. */",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/utils"
       ],
       "files": [
@@ -766,11 +812,9 @@
       "name": "state",
       "type": "registry:ui",
       "description": "The four non-content states. Each looks different so a failure never",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
         "@jim/button",
+        "@jim/icons",
         "@jim/strings",
         "@jim/utils"
       ],
@@ -842,10 +886,10 @@
       "type": "registry:ui",
       "description": "Toasts confirm something that happened away from where the user is",
       "dependencies": [
-        "lucide-react@^1.66.0",
         "sonner@^2.0.8"
       ],
       "registryDependencies": [
+        "@jim/icons",
         "@jim/spinner",
         "@jim/strings"
       ],
@@ -877,11 +921,9 @@
       "name": "upload-queue",
       "type": "registry:ui",
       "description": "Upload queue: files go up a few at a time while the user keeps working.",
-      "dependencies": [
-        "lucide-react@^1.66.0"
-      ],
       "registryDependencies": [
         "@jim/button",
+        "@jim/icons",
         "@jim/progress",
         "@jim/spinner",
         "@jim/strings",
@@ -1022,6 +1064,20 @@
       ]
     },
     {
+      "name": "icons",
+      "type": "registry:lib",
+      "description": "The interface icons the kit's own components draw (close, check, chevrons, message levels).",
+      "dependencies": [
+        "lucide-react@^1.66.0"
+      ],
+      "files": [
+        {
+          "path": "src/registry/jim/lib/icons.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "strings",
       "type": "registry:lib",
       "description": "UI copy for the kit, Chinese by default. English ships too: configureStrings(en). Projects with",
@@ -1079,7 +1135,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.13.0: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.14.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",
@@ -1137,6 +1193,7 @@
         "@jim/changelog",
         "@jim/focus-modality",
         "@jim/format",
+        "@jim/icons",
         "@jim/strings"
       ]
     }

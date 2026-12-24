@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { ContextMenu as MenuPrimitive } from "radix-ui"
-import { Check, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Check, ChevronRight } from "@/registry/jim/lib/icons"
 import { createMenuSub, DropdownMenuShortcut, menuClass, useSubEscape, useSubTrigger, type MenuParts } from "@/registry/jim/ui/dropdown-menu"
 
 /*

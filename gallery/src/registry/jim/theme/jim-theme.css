@@ -9,11 +9,13 @@
  * Knobs a project may turn (everything else is locked):
  *   --primary / --primary-foreground   one accent, default black
  *   data-radius="sharp|round"          radius scale, default 8px
- *   data-density="compact"             control and row heights
+ *   data-density="compact|large"       control and row heights
  *   data-spacing="compact|relaxed"     layout whitespace: page edge, sections, fields, cards
  *   --font-sans / --font-display       typefaces (headings use display)
  *   --text-*                           type scale; a text-size setting multiplies these
+ *   --line-width, --shadow-control …   shape: line, pill, control and card shadows, weights
  *   presets/*.css                      neutral tints (data-theme) and accents (data-accent)
+ *   skins/*.css                        whole skins (data-theme): colour, type, shape together
  *   data-contrast="more"               more contrast; also on by itself under prefers-contrast
  * The gallery's theme studio (design.linjiejim.com/#/studio) tunes all of these at once and
  * exports a skin file that passes the contrast guard.
@@ -100,6 +102,17 @@
 
   /* radius: one knob, a fixed ratio scale */
   --radius: 8px;
+
+  /* shape: what a skin changes to look like itself without touching a component. The defaults
+     draw the flat, hairline kit. A shadow that isn't there is `0 0 #0000`, not `none`: it goes
+     into a list. */
+  --line-width: 1px; /* every border: controls, cards, dividers */
+  --radius-pill: calc(infinity * 1px); /* tracks and thumbs: switch, slider, progress. Dots and radios stay round */
+  --shadow-control: 0 0 #0000; /* filled and outlined buttons */
+  --shadow-card: 0 0 #0000; /* Card, Stat */
+  --weight-label: 500; /* font-medium: buttons, labels, table heads */
+  --weight-heading: 600; /* font-semibold: titles, big numbers */
+  --tracking-heading: normal; /* h1–h4 */
 
   /* sizes (pointer: fine). Touch overrides below. */
   --control-sm: 28px;
@@ -241,6 +254,15 @@
   --nav-item-h: 28px;
 }
 
+[data-density="large"] {
+  --control-sm: 36px;
+  --control-md: 44px;
+  --control-lg: 52px;
+  --row-h: 56px;
+  --row-head-h: 44px;
+  --nav-item-h: 40px;
+}
+
 /* spacing: how much air the layout has; density (above) is how tall controls and rows are */
 [data-spacing="compact"] {
   --space-page: 20px;
@@ -362,8 +384,18 @@
   --radius-xl: calc(var(--radius) * 2); /* dialog */
   --radius-2xl: calc(var(--radius) * 3); /* bottom sheet */
 
+  --radius-pill: var(--radius-pill);
+
+  --default-border-width: var(--line-width); /* border, border-t, divide-y … */
+
   --shadow-popover: var(--shadow-popover);
   --shadow-overlay: var(--shadow-overlay);
+  --shadow-control: var(--shadow-control);
+  --shadow-card: var(--shadow-card);
+
+  /* the two weights the kit uses; the classes keep Tailwind's names */
+  --font-weight-medium: var(--weight-label);
+  --font-weight-semibold: var(--weight-heading);
 
   /* type and fonts: values live in :root so a project's override reaches every class */
   --font-sans: var(--font-sans);
@@ -483,7 +515,7 @@
      during the press). Transparent, not none, so forced-colors mode still draws it. */
   :root[data-modality="pointer"] :focus-visible { outline-color: transparent; }
 
-  h1, h2, h3, h4 { font-family: var(--font-display); }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: var(--tracking-heading); }
 
   ::selection { background: color-mix(in oklab, var(--primary) 18%, transparent); }
 

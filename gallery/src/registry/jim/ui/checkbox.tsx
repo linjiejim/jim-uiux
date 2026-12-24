@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
-import { Check, Minus } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Check, Minus } from "@/registry/jim/lib/icons"
 import { useFieldControl } from "@/registry/jim/ui/field"
 
 /**

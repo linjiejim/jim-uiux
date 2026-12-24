@@ -21,12 +21,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary-hover disabled:bg-muted disabled:text-faint-foreground",
+        primary: "bg-primary text-primary-foreground shadow-control hover:bg-primary-hover disabled:bg-muted disabled:text-faint-foreground disabled:shadow-none",
         secondary:
-          "border border-input bg-background text-foreground hover:bg-accent active:bg-pressed disabled:border-border disabled:bg-transparent disabled:text-faint-foreground",
+          "border border-input bg-background text-foreground shadow-control hover:bg-accent active:bg-pressed disabled:border-border disabled:bg-transparent disabled:text-faint-foreground disabled:shadow-none",
         ghost: "text-foreground hover:bg-accent active:bg-pressed disabled:bg-transparent disabled:text-faint-foreground",
         destructive:
-          "bg-destructive text-background hover:bg-destructive/90 disabled:bg-muted disabled:text-faint-foreground",
+          "bg-destructive text-background shadow-control hover:bg-destructive/90 disabled:bg-muted disabled:text-faint-foreground disabled:shadow-none",
         link: "text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground disabled:text-faint-foreground",
       },
       size: {

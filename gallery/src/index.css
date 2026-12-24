@@ -5,3 +5,8 @@
 @import "./registry/jim/theme/presets/sage.css";
 @import "./registry/jim/theme/presets/mauve.css";
 @import "./registry/jim/theme/presets/accents.css";
+@import "./registry/jim/theme/skins/press.css";
+@import "./registry/jim/theme/skins/console.css";
+@import "./registry/jim/theme/skins/candy.css";
+@import "./registry/jim/theme/skins/outline.css";
+@import "./registry/jim/theme/skins/legible.css";

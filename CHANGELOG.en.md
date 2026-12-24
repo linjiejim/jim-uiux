@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.14.0 · 2026-12-24
+
+A skin can change more: line width, shadows and weights are variables too, and five finished skins ship as examples (see `references/decisions.md`, 1.14.0). The default look is unchanged.
+
+- New shape tokens: `--line-width` (every border and divider), `--radius-pill` (switch, slider, progress), `--shadow-control`, `--shadow-card`, `--weight-label`, `--weight-heading`, `--tracking-heading`. They are listed in `tokens.md`.
+- Five example skins: `@jim/skin-press`, `skin-console`, `skin-candy`, `skin-outline` and `skin-legible`. Install one CSS file and set `data-theme` on `<html>`; no component changes. Each passes the contrast guard in light, dark and more contrast, with every accent preset.
+- New gallery page, Skins: one screen wearing each of them, with how to install it and which values it changes.
+- New density `data-density="large"`: controls 36 / 44 / 52, rows 56.
+- The icons inside components now come from one new file, `lib/icons.ts` (`@jim/icons`): swap the icon set there.
+- When upgrading: reinstall `theme` and `utils` along with the components, which use the new classes `shadow-control`, `shadow-card` and `rounded-pill`. If your project changed the weight of `font-medium` / `font-semibold`, set `--weight-label` / `--weight-heading` instead.
+
 ## 1.13.0 · 2026-12-16
 
 Focus rings are drawn where they fit, and a control you clicked no longer keeps a ring.

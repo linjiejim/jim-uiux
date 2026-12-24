@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
-import { CircleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { CircleAlert } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Spinner } from "@/registry/jim/ui/spinner"
 
@@ -42,7 +42,7 @@ const box = "col-start-1 row-start-1 min-w-12 rounded-md border px-1.5"
 // on each side. A container that clips, like a `truncate` cell, leaves that much room (DataTable
 // does; your own: `-mx-2 px-2`). Pass `className="mx-0 max-w-full"` to keep the box inside instead.
 // Focus rings and the input's halo are drawn inside the box, so the box is all that needs room.
-const outset = "-mx-[calc(--spacing(1.5)+1px)] max-w-[calc(100%+2*(--spacing(1.5)+1px))]"
+const outset = "-mx-[calc(--spacing(1.5)+var(--line-width))] max-w-[calc(100%+2*(--spacing(1.5)+var(--line-width)))]"
 
 export function InlineRename({
   value,

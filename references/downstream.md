@@ -97,7 +97,6 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 | Callout 放两个操作（「发现未保存的草稿：恢复 / 丢弃」） | 一个项目 | Callout 规定最多一个操作；先观察 |
 | 分段进度条（「已签 / 待提交」两段） | 一个项目 | `Progress` 只有一段，换用后只画已完成的那段，另一段的数字写在旁边；等第二个项目也要分段再收 |
 | 嵌入页：返回键先在嵌入页内部后退；视图状态写进宿主地址 | greenhouse（`useHostBack`、`greenhouse:route`） | 补进 `overlays.md`「嵌入页」两条规则，嵌入页 kit 仍不收 |
-| kit 内部的界面图标集中到一处，可以整套换图标库 | ivan（Phosphor）、greenhouse（`ICONS`） | 换皮肤的项目需要，见下文「已知限制」 |
 | 桌面高密度档、嵌入页 kit | greenhouse | 已在 `decisions.md`「待定」 |
 | 一个 `Field` 里放一组复选框 | 一个项目（新建表单里的两组复选框） | 1.9.0 起 `Field` 里的复选框拿字段的 id，一组复选框就共用 id，点字段标签会勾上其中一个；那个项目先给每个复选框单独的 id。kit 缺口：`Field` 支持一组控件（`fieldset` + `legend`），或者出 `CheckboxGroup` |
 | 项目给自己的颜色加对比度检查 | retrace（`retrace-contrast.test.ts`：车道色、diff 底色） | `guards/contrast-lib.ts` 已经够用，缺写法说明和一个示例测试。单独成文件，重装 guards 不会覆盖 |
@@ -107,7 +106,7 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 
 ## 已知限制
 
-- kit 组件内部用到的界面图标（关闭、勾选、箭头、提示级别，约 20 个）直接引 `lucide-react`。换了图标库的项目装上组件后，两套图标会混在一起。在「图标集中到一处」落地之前，先接受，或者记进项目 `DESIGN.md` 的例外。
+- 换图标库：kit 组件内部的界面图标（关闭、勾选、箭头、提示级别，24 个）都从 `lib/icons.ts` 引，项目改这一个文件就整套换掉。重新装 `@jim/icons` 会盖掉它，升级后看一眼 diff。
 
 2026-12-02 turnery、retrace 和另一个项目从 1.7.0 升到 1.11.0 时查出来、还没修的：
 

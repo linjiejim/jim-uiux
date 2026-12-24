@@ -25,9 +25,9 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "relative -mb-px inline-flex h-(--control-lg) shrink-0 items-center gap-1.5 whitespace-nowrap text-body font-medium text-muted-foreground",
+        "relative -mb-(--line-width) inline-flex h-(--control-lg) shrink-0 items-center gap-1.5 whitespace-nowrap text-body font-medium text-muted-foreground",
         "transition-colors duration-(--duration-fast) hover:text-foreground data-[state=active]:text-foreground",
-        "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-foreground after:opacity-0",
+        "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-pill after:bg-foreground after:opacity-0",
         "after:transition-opacity after:duration-(--duration-fast) data-[state=active]:after:opacity-100",
         "[&_svg]:size-4",
         className,

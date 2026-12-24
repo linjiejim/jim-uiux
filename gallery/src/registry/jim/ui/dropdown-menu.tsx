@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { DropdownMenu as MenuPrimitive } from "radix-ui"
-import { Check, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Check, ChevronRight } from "@/registry/jim/lib/icons"
 
 /*
  * Row actions, "more" menus, account menus. Order: frequent first,

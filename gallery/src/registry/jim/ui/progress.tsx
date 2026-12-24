@@ -22,11 +22,11 @@ export function Progress({
       aria-valuemax={max}
       aria-valuenow={Math.min(max, Math.max(0, value))}
       data-slot="progress"
-      className={cn("h-1 w-full overflow-hidden rounded-full bg-muted", className)}
+      className={cn("h-1 w-full overflow-hidden rounded-pill bg-muted", className)}
       {...props}
     >
       <div
-        className="h-full rounded-full bg-primary transition-[width] duration-(--duration-base) motion-reduce:transition-none"
+        className="h-full rounded-pill bg-primary transition-[width] duration-(--duration-base) motion-reduce:transition-none"
         style={{ width: `${done * 100}%` }}
       />
     </div>

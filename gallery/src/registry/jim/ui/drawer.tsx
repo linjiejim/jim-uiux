@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { ChevronDown, ChevronLeft, ChevronUp, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ChevronDown, ChevronLeft, ChevronUp, X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { useGuardedOpen } from "@/registry/jim/hooks/use-guarded-open"
 import { IconButton } from "@/registry/jim/ui/button"
@@ -378,8 +378,8 @@ export function DetailList({ items, editing = false, className }: { items: Detai
                   </p>
                 </FieldControlProvider>
               ) : (
-                // 11px = an input's 1px border + 10px padding, so text doesn't jump when editing starts
-                <div className="break-words py-1 pl-[11px] select-text">{it.value}</div>
+                // an input's border (--line-width) + 10px padding, so text doesn't jump when editing starts
+                <div className="break-words py-1 pl-[calc(--spacing(2.5)+var(--line-width))] select-text">{it.value}</div>
               )}
             </dd>
           </React.Fragment>

@@ -22,7 +22,7 @@ export function Stat({
   className?: string
 }) {
   return (
-    <div data-slot="stat" className={cn("flex min-w-0 flex-col gap-1 rounded-lg border bg-card p-(--space-card)", className)}>
+    <div data-slot="stat" className={cn("flex min-w-0 flex-col gap-1 rounded-lg border bg-card p-(--space-card) shadow-card", className)}>
       <div className="flex min-h-5 items-center gap-1 text-small text-muted-foreground">
         <span className="truncate">{label}</span>
         {info && <Info>{info}</Info>}

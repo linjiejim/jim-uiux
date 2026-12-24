@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CircleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { CircleAlert } from "@/registry/jim/lib/icons"
 import { Info } from "@/registry/jim/ui/info"
 
 type FieldCtx = { id: string; describedBy?: string; invalid: boolean; required: boolean }

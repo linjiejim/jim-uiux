@@ -1,0 +1,61 @@
+/*
+ * Skin: Console — cool dark surfaces, cyan accent, monospaced titles, tight corners.
+ * <html class="dark" data-theme="console" data-density="compact" data-spacing="compact">
+ * For tools people keep open all day: monitoring, logs, trading. Drawn for dark first.
+ */
+[data-theme="console"] {
+  --background: #f6f8f9;
+  --sunken: #edf0f2;
+  --muted: #e1e6e9;
+  --popover: #ffffff;
+  --inverse: #172026;
+  --inverse-foreground: #eef3f5;
+  --foreground: #0f171c;
+  --muted-foreground: #45535c;
+  --faint-foreground: #54626c;
+  --border: #d3dadf;
+  --input: #9aa8b1;
+  --primary: #0b6680;
+  --primary-foreground: #ffffff;
+
+  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */
+  --destructive: #ce202d;
+  --success: #127b33;
+  --info: #0065d5;
+  --cat-red: #c62c2d;
+  --cat-green: #17774c;
+  --cat-teal: #007667;
+  --cat-blue: #1969bd;
+
+  --radius: 2px;
+  --radius-pill: 2px;
+  --weight-heading: 500;
+  --icon-stroke: 1.5;
+  --font-display: var(--font-mono);
+}
+
+.dark[data-theme="console"],
+[data-theme="console"] .dark {
+  --background: #0b0f12;
+  --sunken: #10161a;
+  --muted: #1b2429;
+  --popover: #141b20;
+  --inverse: #dfe7ea;
+  --inverse-foreground: #0b0f12;
+  --foreground: #dfe7ea;
+  --muted-foreground: #9fb0b8;
+  --faint-foreground: #83959f;
+  --border: #212c33;
+  --input: #3b4a53;
+  --primary: #4cc9e6;
+  --primary-foreground: #06222a;
+
+  /* dark: the theme's own */
+  --destructive: #ff6b61;
+  --success: #4cc26b;
+  --info: #5aa2ff;
+  --cat-red: #ff9590;
+  --cat-green: #5ed59a;
+  --cat-teal: #3cd3ba;
+  --cat-blue: #7db9ff;
+}

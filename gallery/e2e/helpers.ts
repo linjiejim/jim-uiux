@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 
 /** Every page in the sidebar plus the grid view of Lists (app.tsx routes, minus the #/filters alias). */
 export const ROUTES = [
-  "principles", "studio", "color", "type", "shape", "motion",
+  "principles", "studio", "skins", "color", "type", "shape", "motion",
   "buttons", "forms", "overlays", "feedback", "data",
   "layouts", "crud", "media", "settings", "workbench", "updates",
 ] as const

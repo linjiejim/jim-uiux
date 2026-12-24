@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { useGuardedOpen } from "@/registry/jim/hooks/use-guarded-open"
 import { IconButton } from "@/registry/jim/ui/button"

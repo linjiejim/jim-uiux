@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
+import { Check, Copy } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Button, type ButtonProps } from "@/registry/jim/ui/button"
 import { Tooltip } from "@/registry/jim/ui/tooltip"

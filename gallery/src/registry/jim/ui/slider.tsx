@@ -57,7 +57,7 @@ export function Slider({
         disabled={disabled}
         className="relative flex h-full min-w-0 flex-1 touch-none select-none items-center data-disabled:opacity-(--disabled-opacity)"
       >
-        <SliderPrimitive.Track className="relative h-1 grow overflow-hidden rounded-full bg-muted">
+        <SliderPrimitive.Track className="relative h-1 grow overflow-hidden rounded-pill bg-muted">
           <SliderPrimitive.Range className="absolute h-full bg-primary" />
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
@@ -68,7 +68,7 @@ export function Slider({
           aria-invalid={field["aria-invalid"]}
           aria-valuetext={text}
           className={cn(
-            "relative block size-4 rounded-full border border-input bg-background shadow-popover",
+            "relative block size-4 rounded-pill border border-input bg-background shadow-popover",
             "transition-[box-shadow,border-color] duration-(--duration-fast) hover:border-faint-foreground",
             "focus-visible:border-primary data-disabled:cursor-not-allowed",
             "after:absolute after:-inset-2 pointer-coarse:size-5 pointer-coarse:after:-inset-3",

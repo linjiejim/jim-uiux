@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skin-legible",
+  "description": "Skin: larger type, 7:1 greys, visible control edges. <html data-theme=\"legible\" data-density=\"large\">",
+  "files": [
+    {
+      "path": "src/registry/jim/theme/skins/legible.css",
+      "content": "/*\n * Skin: Legible — larger type, darker greys, visible control edges, a thicker focus ring.\n * <html data-theme=\"legible\" data-density=\"large\">\n * For public services, older readers, screens read at arm's length. Every grey used for text\n * is 7:1 or better on the canvas; control edges are over 3:1 without \"more contrast\".\n */\n[data-theme=\"legible\"] {\n  --background: #ffffff;\n  --sunken: #f3f5f7;\n  --muted: #e7ebef;\n  --popover: #ffffff;\n  --inverse: #0b0c0c;\n  --inverse-foreground: #ffffff;\n  --foreground: #0b0c0c;\n  --muted-foreground: #39424a;\n  --faint-foreground: #49535b;\n  --border: #aeb7be;\n  --input: #56626b;\n  --primary: #0b4f9e;\n  --primary-foreground: #ffffff;\n\n  --line-width: 2px;\n  --radius: 6px;\n  --weight-label: 600;\n  --weight-heading: 700;\n  --icon-stroke: 2.25;\n  --focus-width: 3px;\n\n  --text-caption: 14px;\n  --text-caption--line-height: 20px;\n  --text-small: 15px;\n  --text-small--line-height: 22px;\n  --text-body: 17px;\n  --text-body--line-height: 26px;\n  --text-reading: 19px;\n  --text-reading--line-height: 30px;\n  --text-heading: 19px;\n  --text-heading--line-height: 28px;\n  --text-title: 22px;\n  --text-title--line-height: 32px;\n  --text-title-lg: 27px;\n  --text-title-lg--line-height: 38px;\n  --text-display: 34px;\n  --text-display--line-height: 46px;\n  --text-hero: 46px;\n  --text-hero--line-height: 60px;\n}\n\n.dark[data-theme=\"legible\"],\n[data-theme=\"legible\"] .dark {\n  --background: #0f1114;\n  --sunken: #171a1f;\n  --muted: #262b31;\n  --popover: #1c2026;\n  --inverse: #f7f8f8;\n  --inverse-foreground: #0f1114;\n  --foreground: #f7f8f8;\n  --muted-foreground: #c9d0d6;\n  --faint-foreground: #b6bec5;\n  --border: #4d5861;\n  --input: #8d98a1;\n  --primary: #8cc4ff;\n  --primary-foreground: #0b1a2b;\n}\n",
+      "type": "registry:file",
+      "target": "src/styles/skins/legible.css"
+    }
+  ],
+  "type": "registry:file"
+}

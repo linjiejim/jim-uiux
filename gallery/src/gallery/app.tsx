@@ -13,6 +13,7 @@ import {
   MousePointerClick,
   Palette,
   Settings,
+  Shirt,
   Sparkles,
   Table2,
   TextCursorInput,
@@ -42,6 +43,7 @@ import { WorkbenchPattern } from "./pages/workbench"
 import { MediaGridPattern } from "./pages/media-grid"
 import { UpdatesPattern } from "./pages/updates"
 import { StudioPage } from "./pages/studio"
+import { SkinsPage } from "./pages/skins"
 import { LayoutsPage } from "./pages/layouts"
 import { kitReleases, RELEASES_URL } from "./changelog"
 import { lang, setLang, t } from "./i18n"
@@ -59,6 +61,7 @@ const G = { root: "", base: t("基础", "Foundations"), parts: t("组件", "Comp
 const routes: Record<string, RouteDef> = {
   principles: { label: t("原则", "Principles"), icon: <BookOpen />, page: PrinciplesPage, group: G.root },
   studio: { label: t("主题工作室", "Theme studio"), icon: <SwatchBook />, page: StudioPage, group: G.root },
+  skins: { label: t("主题案例", "Skins"), icon: <Shirt />, page: SkinsPage, group: G.root },
   color: { label: t("颜色", "Color"), icon: <Palette />, page: ColorPage, group: G.base },
   type: { label: t("文字", "Type"), icon: <Type />, page: TypePage, group: G.base },
   shape: { label: t("间距与圆角", "Space & radius"), icon: <Square />, page: ShapePage, group: G.base },

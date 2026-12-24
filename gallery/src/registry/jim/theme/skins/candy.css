@@ -1,0 +1,71 @@
+/*
+ * Skin: Candy — lavender canvas, violet accent, big radius, soft shadows, rounded titles.
+ * <html data-theme="candy">
+ * For light, everyday products: habits, learning, communities.
+ */
+[data-theme="candy"] {
+  --background: #fbf9ff;
+  --sunken: #f3effc;
+  --muted: #e9e3f8;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --inverse: #2a2142;
+  --inverse-foreground: #f6f3ff;
+  --foreground: #221b36;
+  --muted-foreground: #574e70;
+  --faint-foreground: #665d80;
+  --border: #e6dff6;
+  --input: #c6bbe3;
+  --primary: #6d3df0;
+  --primary-foreground: #ffffff;
+
+  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */
+  --success: #147c34;
+  --info: #0367d8;
+  --cat-red: #c72e2e;
+  --cat-green: #1b794e;
+  --cat-teal: #007869;
+  --cat-blue: #1d6bbf;
+
+  --shadow-popover: 0 0 0 1px rgb(80 50 160 / 0.08), 0 8px 24px rgb(80 50 160 / 0.16);
+  --shadow-overlay: 0 0 0 1px rgb(80 50 160 / 0.08), 0 24px 56px rgb(80 50 160 / 0.24);
+  --shadow-control: 0 1px 2px rgb(80 50 160 / 0.16);
+  --shadow-card: 0 1px 2px rgb(80 50 160 / 0.06), 0 8px 24px rgb(80 50 160 / 0.08);
+
+  --radius: 14px;
+  --weight-label: 600;
+  --weight-heading: 700;
+  --icon-stroke: 2;
+  --font-display: ui-rounded, "SF Pro Rounded", "Yuanti SC", var(--font-sans);
+}
+
+.dark[data-theme="candy"],
+[data-theme="candy"] .dark {
+  --background: #16121f;
+  --sunken: #1c1728;
+  --muted: #2a2339;
+  --card: #1f192c;
+  --popover: #241e33;
+  --inverse: #efeaf9;
+  --inverse-foreground: #16121f;
+  --foreground: #efeaf9;
+  --muted-foreground: #b5abcb;
+  --faint-foreground: #9c91b6;
+  --border: #302842;
+  --input: #4a3f63;
+  --primary: #a98cff;
+  --primary-foreground: #1a1030;
+
+  /* dark: the theme's own */
+  --success: #4cc26b;
+  --info: #5aa2ff;
+  --cat-red: #ff9590;
+  --cat-green: #5ed59a;
+  --cat-teal: #3cd3ba;
+  --cat-blue: #7db9ff;
+
+  --shadow-popover: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px rgb(0 0 0 / 0.55);
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.24);
+}

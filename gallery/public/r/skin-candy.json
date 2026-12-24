@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skin-candy",
+  "description": "Skin: lavender, violet, big radius, soft shadows. <html data-theme=\"candy\">",
+  "files": [
+    {
+      "path": "src/registry/jim/theme/skins/candy.css",
+      "content": "/*\n * Skin: Candy — lavender canvas, violet accent, big radius, soft shadows, rounded titles.\n * <html data-theme=\"candy\">\n * For light, everyday products: habits, learning, communities.\n */\n[data-theme=\"candy\"] {\n  --background: #fbf9ff;\n  --sunken: #f3effc;\n  --muted: #e9e3f8;\n  --card: #ffffff;\n  --popover: #ffffff;\n  --inverse: #2a2142;\n  --inverse-foreground: #f6f3ff;\n  --foreground: #221b36;\n  --muted-foreground: #574e70;\n  --faint-foreground: #665d80;\n  --border: #e6dff6;\n  --input: #c6bbe3;\n  --primary: #6d3df0;\n  --primary-foreground: #ffffff;\n\n  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */\n  --success: #147c34;\n  --info: #0367d8;\n  --cat-red: #c72e2e;\n  --cat-green: #1b794e;\n  --cat-teal: #007869;\n  --cat-blue: #1d6bbf;\n\n  --shadow-popover: 0 0 0 1px rgb(80 50 160 / 0.08), 0 8px 24px rgb(80 50 160 / 0.16);\n  --shadow-overlay: 0 0 0 1px rgb(80 50 160 / 0.08), 0 24px 56px rgb(80 50 160 / 0.24);\n  --shadow-control: 0 1px 2px rgb(80 50 160 / 0.16);\n  --shadow-card: 0 1px 2px rgb(80 50 160 / 0.06), 0 8px 24px rgb(80 50 160 / 0.08);\n\n  --radius: 14px;\n  --weight-label: 600;\n  --weight-heading: 700;\n  --icon-stroke: 2;\n  --font-display: ui-rounded, \"SF Pro Rounded\", \"Yuanti SC\", var(--font-sans);\n}\n\n.dark[data-theme=\"candy\"],\n[data-theme=\"candy\"] .dark {\n  --background: #16121f;\n  --sunken: #1c1728;\n  --muted: #2a2339;\n  --card: #1f192c;\n  --popover: #241e33;\n  --inverse: #efeaf9;\n  --inverse-foreground: #16121f;\n  --foreground: #efeaf9;\n  --muted-foreground: #b5abcb;\n  --faint-foreground: #9c91b6;\n  --border: #302842;\n  --input: #4a3f63;\n  --primary: #a98cff;\n  --primary-foreground: #1a1030;\n\n  /* dark: the theme's own */\n  --success: #4cc26b;\n  --info: #5aa2ff;\n  --cat-red: #ff9590;\n  --cat-green: #5ed59a;\n  --cat-teal: #3cd3ba;\n  --cat-blue: #7db9ff;\n\n  --shadow-popover: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.4);\n  --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px rgb(0 0 0 / 0.55);\n  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.4);\n  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.24);\n}\n",
+      "type": "registry:file",
+      "target": "src/styles/skins/candy.css"
+    }
+  ],
+  "type": "registry:file"
+}

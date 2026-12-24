@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Menu, PanelLeft } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
+import { Menu, PanelLeft } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { IconButton } from "@/registry/jim/ui/button"
 import { Tooltip } from "@/registry/jim/ui/tooltip"

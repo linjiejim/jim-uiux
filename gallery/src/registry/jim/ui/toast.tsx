@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Toaster as Sonner, toast } from "sonner"
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react"
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Spinner } from "@/registry/jim/ui/spinner"
 

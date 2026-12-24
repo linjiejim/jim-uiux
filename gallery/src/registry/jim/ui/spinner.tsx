@@ -1,5 +1,5 @@
-import { LoaderCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { LoaderCircle } from "@/registry/jim/lib/icons"
 
 /** Short waits only (a button, a field). Content loading uses Skeleton. */
 export function Spinner({ className, label }: { className?: string; label?: string }) {

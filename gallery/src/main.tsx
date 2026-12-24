@@ -6,17 +6,21 @@ import "@fontsource-variable/inter/opsz.css"
 import "./index.css"
 import { App } from "./gallery/app"
 import { PhoneTabsFrame } from "./gallery/pages/layouts"
+import { SkinFrame, dressForSkin } from "./gallery/pages/skins"
 import { initStudio } from "./gallery/studio/store"
 import { trackFocusModality } from "@/registry/jim/lib/focus-modality"
 
-initStudio()
-trackFocusModality()
+// ?frame=…: a demo that needs a window of its own (a phone's width, another skin), shown in an iframe on its page
+const query = new URLSearchParams(window.location.search)
+const frame = query.get("frame")
 
-// ?frame=phone-tabs: a demo that needs a phone-wide window of its own, shown in an iframe on its page
-const frame = new URLSearchParams(window.location.search).get("frame")
+// a skin's frame wears that skin alone, not the visitor's own studio settings
+if (frame === "skin") dressForSkin(query.get("skin") ?? "", query.get("dark") === "1")
+else initStudio()
+trackFocusModality()
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {frame === "phone-tabs" ? <PhoneTabsFrame /> : <App />}
+    {frame === "phone-tabs" ? <PhoneTabsFrame /> : frame === "skin" ? <SkinFrame /> : <App />}
   </StrictMode>,
 )

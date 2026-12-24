@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skin-console",
+  "description": "Skin: cool dark surfaces, cyan, monospaced titles. <html class=\"dark\" data-theme=\"console\" data-density=\"compact\">",
+  "files": [
+    {
+      "path": "src/registry/jim/theme/skins/console.css",
+      "content": "/*\n * Skin: Console — cool dark surfaces, cyan accent, monospaced titles, tight corners.\n * <html class=\"dark\" data-theme=\"console\" data-density=\"compact\" data-spacing=\"compact\">\n * For tools people keep open all day: monitoring, logs, trading. Drawn for dark first.\n */\n[data-theme=\"console\"] {\n  --background: #f6f8f9;\n  --sunken: #edf0f2;\n  --muted: #e1e6e9;\n  --popover: #ffffff;\n  --inverse: #172026;\n  --inverse-foreground: #eef3f5;\n  --foreground: #0f171c;\n  --muted-foreground: #45535c;\n  --faint-foreground: #54626c;\n  --border: #d3dadf;\n  --input: #9aa8b1;\n  --primary: #0b6680;\n  --primary-foreground: #ffffff;\n\n  /* the theme's own status colours fall under 4.5:1 on their tint over this canvas: a step darker */\n  --destructive: #ce202d;\n  --success: #127b33;\n  --info: #0065d5;\n  --cat-red: #c62c2d;\n  --cat-green: #17774c;\n  --cat-teal: #007667;\n  --cat-blue: #1969bd;\n\n  --radius: 2px;\n  --radius-pill: 2px;\n  --weight-heading: 500;\n  --icon-stroke: 1.5;\n  --font-display: var(--font-mono);\n}\n\n.dark[data-theme=\"console\"],\n[data-theme=\"console\"] .dark {\n  --background: #0b0f12;\n  --sunken: #10161a;\n  --muted: #1b2429;\n  --popover: #141b20;\n  --inverse: #dfe7ea;\n  --inverse-foreground: #0b0f12;\n  --foreground: #dfe7ea;\n  --muted-foreground: #9fb0b8;\n  --faint-foreground: #83959f;\n  --border: #212c33;\n  --input: #3b4a53;\n  --primary: #4cc9e6;\n  --primary-foreground: #06222a;\n\n  /* dark: the theme's own */\n  --destructive: #ff6b61;\n  --success: #4cc26b;\n  --info: #5aa2ff;\n  --cat-red: #ff9590;\n  --cat-green: #5ed59a;\n  --cat-teal: #3cd3ba;\n  --cat-blue: #7db9ff;\n}\n",
+      "type": "registry:file",
+      "target": "src/styles/skins/console.css"
+    }
+  ],
+  "type": "registry:file"
+}
