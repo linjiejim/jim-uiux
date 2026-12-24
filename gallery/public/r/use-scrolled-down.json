@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-scrolled-down",
+  "description": "True while the reader is scrolling down past the top of the page; false near the top and as soon",
+  "files": [
+    {
+      "path": "src/registry/jim/hooks/use-scrolled-down.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\n/**\n * True while the reader is scrolling down past the top of the page; false near the top and as soon\n * as they scroll up. A header that gives its row back to the text hides on it, and a TocBar takes\n * its place on the same value, so the two never show at once.\n *\n * For a page that scrolls the document. `after`: how far down before anything hides (100). Moves\n * under 8px don't count: a thumb resting on the screen isn't a change of mind.\n */\nexport function useScrolledDown(after = 100) {\n  const [down, setDown] = React.useState(false)\n  React.useEffect(() => {\n    let last = window.scrollY\n    const onScroll = () => {\n      // iOS reports a negative position while the page bounces at the top\n      const y = Math.max(0, window.scrollY)\n      if (y < after) {\n        last = y\n        setDown(false)\n      } else if (Math.abs(y - last) >= STEP) {\n        setDown(y > last)\n        last = y\n      }\n    }\n    window.addEventListener(\"scroll\", onScroll, { passive: true })\n    return () => window.removeEventListener(\"scroll\", onScroll)\n  }, [after])\n  return down\n}\n\nconst STEP = 8\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

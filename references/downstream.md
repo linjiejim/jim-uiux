@@ -100,6 +100,8 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 | 桌面高密度档、嵌入页 kit | greenhouse | 已在 `decisions.md`「待定」 |
 | 一个 `Field` 里放一组复选框 | 一个项目（新建表单里的两组复选框） | 1.9.0 起 `Field` 里的复选框拿字段的 id，一组复选框就共用 id，点字段标签会勾上其中一个；那个项目先给每个复选框单独的 id。kit 缺口：`Field` 支持一组控件（`fieldset` + `legend`），或者出 `CheckboxGroup` |
 | 项目给自己的颜色加对比度检查 | retrace（`retrace-contrast.test.ts`：车道色、diff 底色） | `guards/contrast-lib.ts` 已经够用，缺写法说明和一个示例测试。单独成文件，重装 guards 不会覆盖 |
+| 看大图（`Lightbox`：原生 `<dialog>`、按返回关图、左右滑） | 一个项目 | 规则已写进 `patterns/content-site.md`「图片」；等第二个项目要用再收组件 |
+| jim-learn 的 `.lesson`、`toc.tsx` | jim-learn（几门课共用） | 1.16.0 起有 `@jim/article`、`@jim/toc`，下次升级时换过来，课程自己的部分（MDX 里登记标题）留着 |
 | 3D 视图之上、浮层之下的两层（提示条、盖在视图上的图纸） | turnery（`--z-bench-notice` 20、`--z-bench-cover` 30） | `--z-sticky`（10）和 `--z-float`（40）之间没有层；只有一个项目，先观察 |
 
 不收：retrace 的搜索高亮、另一个项目的批量选择条（都只有一个项目）；人员选择器（依赖各项目的接口）。

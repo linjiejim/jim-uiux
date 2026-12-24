@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.16.0 · 2026-12-25
+
+Reading a long page now comes ready made: article typography, contents, in-page jumps, and page rules for blogs, docs and courses. Taken back from two downstream projects (see `references/decisions.md`, 1.16.0). No existing component changes.
+
+- New `.article` (`@jim/article`, one CSS file): styles rendered Markdown (headings, paragraphs, lists, quotes, code, tables) from the theme. Set the size with `--text-article`; unset, it is 16 / 26. It is not part of `@jim/all`: install it on its own and import it after `jim-theme.css`.
+- New components `TocAside`, `TocButton` and `TocBar` (`@jim/toc`): one contents list in three places. Beside the text where it fits; behind a button under the title where it doesn't; on phones, the article's title takes the header's place as you read down, and pressing it opens the list. `useActiveHeading` says which section is being read.
+- New `jumpTo` (`@jim/jump-to`): the click of a link within the page. It updates the address, scrolls there and moves focus along; pressing the same entry again works, and so does Back.
+- New `useScrolledDown` (`@jim/use-scrolled-down`): lets a header step aside while you read down and return when you scroll up.
+- New rules, `patterns/content-site.md`: where a content site differs from an app, covering text size and measure, listing everything at once, filters in the URL, viewing photos, and one set of line art for light and dark. The article and contents section of `page-layouts.md` is rewritten to match.
+- New gallery example on Layouts, article + contents, live at 1280, 800 and 375.
+- `strings` gains `contents` ("On this page") and `lib/icons.ts` gains `ListTree`. Projects that pass their own strings to `configureStrings()`, or use another icon set, need to add one of each.
+
 ## 1.15.0 · 2026-12-24
 
 A panel beside the page: panels you use while reading (notes, comments, an assistant) get a rule and a component, taken back from jim-learn's course kit (see `references/decisions.md`, 1.15.0). Nothing changes unless you use the new props.

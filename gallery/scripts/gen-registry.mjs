@@ -17,6 +17,7 @@ const kinds = {
 
 const descriptions = {
   theme: "Tokens: values, semantic names, Tailwind mapping, motion, base styles",
+  article: "Long-form reading: .article styles rendered Markdown (headings, lists, quotes, code, tables) from the theme's tokens",
   "preset-warm": "Preset: Notion-like warm greys",
   "preset-slate": "Preset: cool blue-grey neutrals (pairs with blue, indigo)",
   "preset-sage": "Preset: green-grey neutrals (pairs with teal)",
@@ -65,6 +66,13 @@ items.push({
   description: descriptions.theme,
   dependencies: ["@fontsource-variable/inter"].map(pin),
   files: [{ path: "src/registry/jim/theme/jim-theme.css", type: "registry:file", target: "src/styles/jim-theme.css" }],
+})
+items.push({
+  name: "article",
+  type: "registry:file",
+  description: descriptions.article,
+  registryDependencies: ["@jim/theme"],
+  files: [{ path: "src/registry/jim/theme/article.css", type: "registry:file", target: "src/styles/article.css" }],
 })
 // presets change one thing (the greys, the accent), skins the whole look; both are optional files
 for (const [dir, prefix] of [["presets", "preset"], ["skins", "skin"]]) {
@@ -117,7 +125,7 @@ items.push({
   name: "all",
   type: "registry:item",
   description: `jim-uiux ${version}: theme, every component, hooks and libs`,
-  registryDependencies: items.filter((i) => !/^(preset|skin)-/.test(i.name) && !["guards", "release-notes-script"].includes(i.name)).map((i) => `@jim/${i.name}`),
+  registryDependencies: items.filter((i) => !/^(preset|skin)-/.test(i.name) && !["article", "guards", "release-notes-script"].includes(i.name)).map((i) => `@jim/${i.name}`),
 })
 
 const registry = {

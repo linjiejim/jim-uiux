@@ -1,0 +1,130 @@
+/*
+ * Long-form reading: styles the plain HTML a Markdown pipeline produces, inside `.article`.
+ *
+ *   <article class="article">…rendered Markdown…</article>
+ *
+ * The one thing to set is the size: --text-article and its line height. Unset, they are
+ * --text-reading (16 / 26). The measure follows from it: 40 Chinese characters a line, so 640–680
+ * at 16 and 720 at 18, set on the page's column, not here. Everything else is the theme's tokens.
+ *
+ * Selectors sit in :where() inside the components layer: any utility class on an element wins.
+ * `.not-article` leaves a block (a widget, a diagram, a figure of your own) alone.
+ *
+ * Import after the theme:  @import "./jim-theme.css"; @import "./article.css";
+ */
+@layer components {
+  .article {
+    font-size: var(--text-article, var(--text-reading));
+    line-height: var(--text-article--line-height, var(--text-reading--line-height));
+    overflow-wrap: break-word;
+  }
+  .article > :first-child { margin-top: 0; }
+  .article > :last-child { margin-bottom: 0; }
+
+  .article :where(p:not(.not-article *)) { margin-block: 1.1em; }
+
+  /* An anchored heading stops below what is pinned over the page (--shell-top), not under it. */
+  .article :where(h1, h2, h3, h4):where(:not(.not-article *)) {
+    font-weight: var(--weight-heading);
+    scroll-margin-top: calc(var(--shell-top, 0px) + 24px);
+  }
+  /* A jump moves focus to the heading (lib/jump-to.ts) so Tab carries on from there; it is not a control. */
+  .article :where(h1, h2, h3, h4)[tabindex="-1"] { outline: none; }
+  .article :where(h1, h2):where(:not(.not-article *)) {
+    margin: 48px 0 12px;
+    font-size: var(--text-title-lg);
+    line-height: var(--text-title-lg--line-height);
+  }
+  .article :where(h3):where(:not(.not-article *)) {
+    margin: 32px 0 8px;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+  }
+  .article :where(h4):where(:not(.not-article *)) {
+    margin: 24px 0 8px;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+  /* A heading right under a heading belongs to it. */
+  .article :where(h2 + h3, h3 + h4) { margin-top: 16px; }
+
+  .article :where(strong) { font-weight: var(--weight-heading); }
+
+  .article :where(a:not(.not-article *)) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+  .article :where(a:not(.not-article *)):hover { text-decoration-color: currentcolor; }
+
+  .article :where(ul, ol):where(:not(.not-article *)) { margin-block: 1.1em; padding-left: 24px; }
+  .article :where(ul:not(.not-article *)) { list-style: disc; }
+  .article :where(ol:not(.not-article *)) { list-style: decimal; }
+  .article :where(li:not(.not-article *)) { margin-block: 0.4em; }
+  .article :where(li > ul, li > ol) { margin-block: 0.4em; }
+  .article :where(li:not(.not-article *))::marker { color: var(--faint-foreground); }
+
+  .article :where(blockquote:not(.not-article *)) {
+    margin-block: 24px;
+    padding-left: 20px;
+    border-left: 2px solid var(--input);
+    color: var(--muted-foreground);
+  }
+  .article :where(hr:not(.not-article *)) {
+    margin-block: 40px;
+    border: 0;
+    border-top: var(--line-width) solid var(--border);
+  }
+
+  .article :where(figure:not(.not-article *)) { margin-block: 32px; }
+  .article :where(img:not(.not-article *)) { border-radius: var(--radius-md); }
+  .article :where(figcaption:not(.not-article *)) {
+    margin-top: 12px;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+
+  .article :where(:not(pre) > code) {
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+  .article :where(pre:not(.not-article *)) {
+    margin-block: 24px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border: var(--line-width) solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--sunken);
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    line-height: 24px;
+  }
+
+  /* A wide table scrolls inside its own box, never the page: wrap it in .table-wrap. */
+  .article :where(.table-wrap) { margin-block: 24px; overflow-x: auto; }
+  .article :where(table:not(.not-article *)) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .article :where(th:not(.not-article *)) {
+    padding: 8px 12px;
+    border-bottom: var(--line-width) solid var(--input);
+    text-align: left;
+    font-weight: var(--weight-label);
+    color: var(--muted-foreground);
+  }
+  .article :where(td:not(.not-article *)) {
+    padding: 8px 12px;
+    border-bottom: var(--line-width) solid var(--border);
+    vertical-align: top;
+  }
+}

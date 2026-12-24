@@ -78,6 +78,7 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | `references/patterns/updates.md` | New version ready (restart / reload), "what's new" after an update, writing CHANGELOG.md, release notes in CI |
 | `references/patterns/layout.md` | App shell (phone tab bar included), a panel beside the page (notes, comments, an assistant: docked or in a side sheet), workbench shell (rail, secondary column, inspector), page widths, responsive rules |
 | `references/patterns/page-layouts.md` | What goes inside a page: overview, detail page, list–detail split, main + aside, wizard, empty and result pages, single-card pages, editor, board, card grid; scroll and sticky rules |
+| `references/patterns/content-site.md` | A blog, docs, course or portfolio: rendered Markdown (`.article`), contents and in-page jumps, list pages, photos |
 | `references/content.md` | Any visible text; rendering Markdown written by agents or users |
 | `references/adoption.md` | Installing into a project, knobs, guards, upgrading, non-React, native apps |
 | `references/downstream.md` | What the system owns vs a project's skin; the `consumers.json` list; pushing a change down; bringing a project's idea back |
