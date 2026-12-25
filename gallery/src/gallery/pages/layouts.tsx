@@ -13,7 +13,6 @@ import { Info } from "@/registry/jim/ui/info"
 import { Input } from "@/registry/jim/ui/input"
 import { Page, PageColumns, PageHeader, Section } from "@/registry/jim/ui/page"
 import { ResizeHandle } from "@/registry/jim/ui/resize-handle"
-import { Segmented } from "@/registry/jim/ui/segmented"
 import { PANEL_DOCK_MIN, SideSheet, useSidePanel } from "@/registry/jim/ui/side-sheet"
 import { Stat, StatGrid } from "@/registry/jim/ui/stat"
 import { StateView } from "@/registry/jim/ui/state"
@@ -21,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/jim/ui/tabs
 import { DocPage, Example, Spec } from "../doc"
 import { fmtMoney, projects, statusMeta } from "../data"
 import { lang, t } from "../i18n"
+import { WidthFrame } from "../width-frame"
 
 /* ---------- wireframe pieces: token colours only, so they follow the skin ---------- */
 
@@ -479,6 +479,37 @@ export function LayoutsPage() {
       </Example>
 
       <Example
+        title={t("长文 + 目录", "Article + contents")}
+        note={t(
+          "正文是 .article，目录是同一份列表的三种放法。换个宽度，往下滚一滚。",
+          "The text is .article; the contents are one list in three places. Try the widths, and scroll.",
+        )}
+        info={
+          <div className="flex flex-col gap-2">
+            <span>
+              {t(
+                "放得下时，目录在正文旁边吸顶，两者一组居中（TocAside）。放不下时收进标题下面的按钮（TocButton）；往下读，站点的顶栏让位给文章标题，点它就是目录（TocBar）。点目录会更新网址，标题停在顶栏下面，不会被盖住。",
+                "Where it fits, the contents stay beside the text and the two are centered as one group (TocAside). Narrower, they go behind a button under the title (TocButton); scroll down and the site's header gives way to the article's title, which opens them (TocBar). A press updates the address, and the heading stops below the header, not under it.",
+              )}
+            </span>
+            <code className="font-mono text-caption">registry/jim/ui/toc.tsx · theme/article.css · references/patterns/content-site.md</code>
+          </div>
+        }
+        canvas="sunken"
+      >
+        <WidthFrame
+          frame="article"
+          title={t("长文 + 目录", "Article + contents")}
+          initial={1280}
+          widths={[
+            { width: 1280, label: t("桌面 1280", "Desktop 1280") },
+            { width: 800, label: t("平板 800", "Tablet 800") },
+            { width: 375, label: t("手机 375", "Phone 375") },
+          ]}
+        />
+      </Example>
+
+      <Example
         title={t("正文旁边的面板", "A panel beside the page")}
         note={t(
           "和正文对照着看的面板（笔记、批注、助手）：放得下就停靠成一栏，放不下就进 SideSheet。换个宽度看。",
@@ -497,7 +528,17 @@ export function LayoutsPage() {
         }
         canvas="sunken"
       >
-        <SidePanelDemo />
+        <WidthFrame
+          frame="side-panel"
+          title={t("正文旁边的面板", "A panel beside the page")}
+          initial={1300}
+          widths={[
+            { width: 1440, label: t("宽屏 1440", "Wide 1440") },
+            { width: 1300, label: "1300" },
+            { width: 800, label: t("平板 800", "Tablet 800") },
+            { width: 375, label: t("手机 375", "Phone 375") },
+          ]}
+        />
       </Example>
 
       <Example title={t("每一页都一样", "On every page")} canvas="none">
@@ -611,55 +652,6 @@ export function PhoneTabsFrame() {
 }
 
 /* ---------- a panel beside the page ---------- */
-
-const PANEL_WIDTHS = ["1440", "1300", "800", "375"] as const
-const FRAME_HEIGHT = 640
-
-/** The panel's form follows the window's width, so it shows in a frame of that width (`?frame=side-panel`, main.tsx), scaled down to fit. */
-function SidePanelDemo() {
-  const [at, setAt] = React.useState<(typeof PANEL_WIDTHS)[number]>("1300")
-  const box = React.useRef<HTMLDivElement>(null)
-  const [room, setRoom] = React.useState(0)
-  React.useEffect(() => {
-    const el = box.current
-    if (!el) return
-    const ro = new ResizeObserver(([entry]) => setRoom(entry.contentRect.width))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  const width = Number(at)
-  // + 2: the frame's border, outside its window
-  const scale = room ? Math.min(1, room / (width + 2)) : 1
-  return (
-    <div className="flex flex-col gap-4">
-      <Segmented
-        aria-label={t("窗口宽度", "Window width")}
-        value={at}
-        onValueChange={setAt}
-        className="self-start"
-        options={[
-          { value: "1440", label: t("宽屏 1440", "Wide 1440") },
-          { value: "1300", label: "1300" },
-          { value: "800", label: t("平板 800", "Tablet 800") },
-          { value: "375", label: t("手机 375", "Phone 375") },
-        ]}
-      />
-      <div ref={box} className="flex justify-center overflow-hidden" style={{ height: FRAME_HEIGHT + 2 }}>
-        {room > 0 && (
-          <iframe
-            // a new window per width: a docked panel starts open, a sheet never opens by itself
-            key={at}
-            title={t("正文旁边的面板", "A panel beside the page")}
-            src={`?frame=side-panel&lang=${lang}`}
-            // box-content: the window inside is exactly `width` wide, the border sits outside it
-            className="box-content shrink-0 origin-top rounded-lg border bg-background"
-            style={{ width, height: FRAME_HEIGHT / scale, transform: `scale(${scale})` }}
-          />
-        )}
-      </div>
-    </div>
-  )
-}
 
 const HANDBOOK = () => [
   t(

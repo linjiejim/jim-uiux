@@ -60,6 +60,8 @@ export const zh = {
   expandSidebar: "展开侧边栏",
   /** AppShell `tabs`: the phone tab bar's name */
   mainNav: "主导航",
+  /** Toc */
+  contents: "本页内容",
   back: "返回",
   resizePanel: "调整宽度",
   filters: "筛选",
@@ -167,6 +169,7 @@ export const en: Strings = {
   collapseSidebar: "Collapse sidebar",
   expandSidebar: "Expand sidebar",
   mainNav: "Main navigation",
+  contents: "On this page",
   back: "Back",
   resizePanel: "Resize",
   filters: "Filters",

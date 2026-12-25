@@ -18,7 +18,7 @@
    }
    ```
 
-   Next.js 的 App Router 项目把 `rsc` 设为 `true`，`css` 指向 `app/globals.css`。交互组件都带了 `"use client"`，但还没有在 Next 项目里实际装过一次，第一次用时先跑一遍构建。
+   Next.js 的 App Router 项目把 `rsc` 设为 `true`，`css` 指向 `app/globals.css`。交互组件都带了 `"use client"`，但还没有在 Next 项目里实际装过一次，第一次用时先跑一遍构建。主题、守卫和 `.article` 在一个 Next 16 的 `aligned` 项目里用过，没有问题：字体用 `next/font` 时在皮肤里写 `--font-sans`；首屏的外观脚本放在 `<body>` 最前面，`<html>` 加 `suppressHydrationWarning`。
 3. 安装：
 
    ```bash

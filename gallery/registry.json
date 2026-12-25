@@ -34,6 +34,21 @@
       ]
     },
     {
+      "name": "article",
+      "type": "registry:file",
+      "description": "Long-form reading: .article styles rendered Markdown (headings, lists, quotes, code, tables) from the theme's tokens",
+      "registryDependencies": [
+        "@jim/theme"
+      ],
+      "files": [
+        {
+          "path": "src/registry/jim/theme/article.css",
+          "type": "registry:file",
+          "target": "src/styles/article.css"
+        }
+      ]
+    },
+    {
       "name": "preset-accents",
       "type": "registry:file",
       "description": "Accent presets: <html data-accent=\"blue|indigo|violet|pink|teal\">",
@@ -919,6 +934,25 @@
       ]
     },
     {
+      "name": "toc",
+      "type": "registry:ui",
+      "description": "Contents of a long page: one list of its headings, in three places.",
+      "registryDependencies": [
+        "@jim/button",
+        "@jim/icons",
+        "@jim/jump-to",
+        "@jim/popover",
+        "@jim/strings",
+        "@jim/utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/jim/ui/toc.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "description": "Put one at the app root so tooltips share one delay (moving between icon buttons shows the",
@@ -1024,6 +1058,17 @@
       ]
     },
     {
+      "name": "use-scrolled-down",
+      "type": "registry:hook",
+      "description": "True while the reader is scrolling down past the top of the page; false near the top and as soon",
+      "files": [
+        {
+          "path": "src/registry/jim/hooks/use-scrolled-down.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "appearance",
       "type": "registry:lib",
       "description": "Appearance preference: system | light | dark.",
@@ -1096,6 +1141,17 @@
       ]
     },
     {
+      "name": "jump-to",
+      "type": "registry:lib",
+      "description": "onClick of a link to a place on the same page (`<a href=\"#id\">`): glides there (at once under",
+      "files": [
+        {
+          "path": "src/registry/jim/lib/jump-to.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "strings",
       "type": "registry:lib",
       "description": "UI copy for the kit, Chinese by default. English ships too: configureStrings(en). Projects with",
@@ -1153,7 +1209,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.15.0: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.16.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",
@@ -1199,6 +1255,7 @@
         "@jim/switch",
         "@jim/tabs",
         "@jim/toast",
+        "@jim/toc",
         "@jim/tooltip",
         "@jim/upload-queue",
         "@jim/use-debounced-value",
@@ -1207,12 +1264,14 @@
         "@jim/use-last-defined",
         "@jim/use-list-motion",
         "@jim/use-return-focus",
+        "@jim/use-scrolled-down",
         "@jim/appearance",
         "@jim/categorical",
         "@jim/changelog",
         "@jim/focus-modality",
         "@jim/format",
         "@jim/icons",
+        "@jim/jump-to",
         "@jim/strings"
       ]
     }

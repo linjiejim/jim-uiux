@@ -64,7 +64,7 @@
 
 ## 显示 Markdown（agent 和用户写的内容）
 
-kit 没有 Markdown 组件，项目自己渲染（多半用 react-markdown）。中文内容要加 `remark-cjk-friendly`：
+kit 没有 Markdown 组件，项目自己渲染（多半用 react-markdown），外面包 `.article`（`components.md`「Toc / .article」）就有排版。中文内容要加 `remark-cjk-friendly`：
 
 - CommonMark 的规则是，收尾的 `**` 紧挨着标点、后面又直接跟着字的时候，不算收尾。中文正好常这么写：`**为什么：**适合放在首页` 里，`**` 前面是全角冒号、后面是「适」，结果加粗没生效，星号原样露在页面上。开头的 `**` 也有同样的问题。
 - agent 和用户写的内容没法逐条检查，所以渲染时修，不要求写的人避开。

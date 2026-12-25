@@ -27,6 +27,7 @@
 | 不可逆操作前的确认 | `ConfirmDialog` / `useConfirm` |
 | 触屏上的选项和操作 | `BottomSheet` |
 | 和正文对照着看的面板（笔记、批注、助手），窗口放不下一栏时 | `SideSheet`；停靠还是进盖层问 `useSidePanel` |
+| 长文的目录 | `TocAside`、`TocButton`、`TocBar` + `useActiveHeading`；正文排版用 `.article` |
 | 挂在触发点上的小面板 | `Popover`；锚到画布、3D 视图里的一个点时加 `PopoverAnchor` |
 | 一组命令 | `DropdownMenu`；一组同类选项放进一层子菜单 |
 | 右键菜单（⋯ 菜单的快捷方式） | `ContextMenu`，项和 ⋯ 菜单共用（`MenuParts`） |
@@ -152,6 +153,28 @@
 - 列表详情翻页（规则见 `patterns/overlays.md`「列表详情」）：
   - `useListPaging({ items, current, onChange })`：`items` 是屏幕顺序的 id 列表，`current` 是打开的 id。抽屉开着时绑定 ↑ / ↓、← / →、K / J；焦点在输入框里或按着 ⌘ / Ctrl / Alt 时不响应。抽屉开着时一直按打开那一刻的顺序翻（哪怕打开导致重新排序、当前项挪走或掉出列表），关掉后才用新顺序。返回 `index`、`total`、`hasPrev`、`hasNext`、`goPrev`、`goNext`。
   - `DrawerPager`：放进 `DrawerHeader actions`，把 `useListPaging` 的返回值整个传进去。显示「3 / 12」和上一条、下一条按钮，提示里写着快捷键；列表不到两项时不显示。文案在 `strings.ts`（`previousItem`、`nextItem`、`itemPosition`）。
+
+## Toc / .article
+
+长文的目录和正文排版。什么时候用哪一种见 `patterns/page-layouts.md`「长文 + 目录」，规则见 `patterns/content-site.md`。
+
+- 三个组件画同一份列表：`TocAside`（正文旁边的一栏）、`TocButton`（标题下面的小按钮 + Popover）、`TocBar`（手机上接替顶栏的标题）。都收 `items: { id, text, level? }[]` 和 `active`；少于两项时 `TocAside`、`TocButton` 不出现，`TocBar` 只显示标题。
+- `useActiveHeading(items)` 返回正在读的那一节的 id。整页滚动和只滚主区域的外壳都行。`items` 要稳定（`useMemo`，或放在组件外面）。
+- `TocBar shown={reading}`，顶栏用同一个值让位：`const reading = useScrolledDown()`。往下滚过 100 是 `true`，往上滚或回到顶部是 `false`。不在屏幕上的那一条是 `inert`，Tab 不会跑进去；顶栏自己也要加 `inert={reading}`。`TocBar` 的高度取 `--shell-top`，和顶栏一样高。
+- 点一项：`jumpTo`（`@jim/jump-to`）更新网址、滚过去（减少动效时直接到）、把焦点放到标题上，接着按 Tab 从那里往下走。「跳到正文」这类链接也用它。
+- 列表的标题在 `strings.ts` 的 `contents`（「本页内容」），也可以传 `label`。
+
+```tsx
+const active = useActiveHeading(items)
+<div className="mx-auto flex w-fit max-w-full">
+  <main className="w-[720px] min-w-0 max-w-full px-(--space-page)">
+    <article className="article">{children}</article>
+  </main>
+  <TocAside items={items} active={active} className="hidden lg:block" />
+</div>
+```
+
+- `.article` 是一个样式文件（`@jim/article` → `src/styles/article.css`，在 `jim-theme.css` 之后引入），不在 `@jim/all` 里：没有长文的项目用不上。选择器的优先级都是最低的，元素上写任何工具类都盖得过它；`not-article` 里面的内容不受影响。
 
 ## CommandPalette
 

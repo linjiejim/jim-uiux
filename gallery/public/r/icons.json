@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "src/registry/jim/lib/icons.ts",
-      "content": "/**\n * The interface icons the kit's own components draw (close, check, chevrons, message levels).\n * The one file that names an icon library: a project on another set re-exports its own icons\n * under these names here, and every component follows. Pages import from their library directly.\n */\nexport {\n  ArrowDown,\n  ArrowUp,\n  Check,\n  ChevronDown,\n  ChevronLeft,\n  ChevronRight,\n  ChevronUp,\n  ChevronsUpDown,\n  CircleAlert,\n  CircleCheck,\n  Copy,\n  Inbox,\n  Info,\n  LoaderCircle,\n  Lock,\n  Menu,\n  Minus,\n  PanelLeft,\n  Plus,\n  Search,\n  SearchX,\n  SlidersHorizontal,\n  TriangleAlert,\n  X,\n} from \"lucide-react\"\n",
+      "content": "/**\n * The interface icons the kit's own components draw (close, check, chevrons, message levels).\n * The one file that names an icon library: a project on another set re-exports its own icons\n * under these names here, and every component follows. Pages import from their library directly.\n */\nexport {\n  ArrowDown,\n  ArrowUp,\n  Check,\n  ChevronDown,\n  ChevronLeft,\n  ChevronRight,\n  ChevronUp,\n  ChevronsUpDown,\n  CircleAlert,\n  CircleCheck,\n  Copy,\n  Inbox,\n  Info,\n  ListTree,\n  LoaderCircle,\n  Lock,\n  Menu,\n  Minus,\n  PanelLeft,\n  Plus,\n  Search,\n  SearchX,\n  SlidersHorizontal,\n  TriangleAlert,\n  X,\n} from \"lucide-react\"\n",
       "type": "registry:lib"
     }
   ],

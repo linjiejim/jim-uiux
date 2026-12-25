@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "jump-to",
+  "description": "onClick of a link to a place on the same page (`<a href=\"#id\">`): glides there (at once under",
+  "files": [
+    {
+      "path": "src/registry/jim/lib/jump-to.ts",
+      "content": "import type { MouseEvent } from \"react\"\n\n/**\n * onClick of a link to a place on the same page (`<a href=\"#id\">`): glides there (at once under\n * reduced motion), puts the address in the URL bar, and moves focus so Tab carries on from there.\n *\n * Why not leave it to the browser or the router: a bare hash jump adds a history entry some routers\n * can't go back to (Next.js keeps the page and moves the URL), and a router's own link may do\n * nothing when the URL already ends in that hash, so a second press is dead. Smooth here only, not\n * `scroll-behavior: smooth` on <html>: an address opened with a hash has to land at once, or what\n * renders late above it moves the target while the page is still gliding.\n */\nexport function jumpTo(event: MouseEvent, id: string) {\n  // a new tab or window is the browser's business\n  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return\n  const target = document.getElementById(id)\n  if (!target) return\n  event.preventDefault()\n\n  const hash = `#${encodeURIComponent(id)}`\n  if (window.location.hash !== hash) window.history.pushState(null, \"\", hash)\n  const still = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n  target.scrollIntoView({ behavior: still ? \"auto\" : \"smooth\" })\n  target.tabIndex = -1\n  target.focus({ preventScroll: true })\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

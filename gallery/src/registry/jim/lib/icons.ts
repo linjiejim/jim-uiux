@@ -17,6 +17,7 @@ export {
   Copy,
   Inbox,
   Info,
+  ListTree,
   LoaderCircle,
   Lock,
   Menu,

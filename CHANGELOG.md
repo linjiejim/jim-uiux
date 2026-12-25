@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.16.0 · 2026-12-25
+
+读长文这件事有了现成的一套：正文排版、目录、页内跳转，以及博客、文档、课程这类网站的页面规范。收自两个下游项目（理由见 `references/decisions.md`「1.16.0」）。原有组件没有改动。
+
+- 新 `.article`（`@jim/article`，一个样式文件）：给 Markdown 渲染出来的标题、段落、列表、引用、代码、表格定样式，都取自主题。字号用 `--text-article` 调，不写就是 16 / 26。它不在 `@jim/all` 里，要单独装，在 `jim-theme.css` 之后引入。
+- 新组件 `TocAside`、`TocButton`、`TocBar`（`@jim/toc`）：同一份目录的三种放法。放得下时在正文旁边吸顶；放不下时收进标题下面的按钮；手机上往下读时，文章标题接替顶栏，点它打开目录。`useActiveHeading` 告诉你正在读哪一节。
+- 新 `jumpTo`（`@jim/jump-to`）：页内链接的点击。更新网址、滚过去、把焦点带到那里，第二次点同一项也有反应，按返回能退回来。
+- 新 `useScrolledDown`（`@jim/use-scrolled-down`）：往下读时让顶栏让位，往上滚就回来。
+- 新规范 `patterns/content-site.md`：内容型网站和应用不一样的地方，包括正文字号和行宽、列表页一次列全、筛选写进网址、看大图、一套线稿适配深色。`page-layouts.md`「长文 + 目录」同步改写。
+- gallery「页面布局」新例子「长文 + 目录」：1280、800、375 三个宽度，可以直接滚、直接点。
+- `strings` 新 `contents`（「本页内容」），`lib/icons.ts` 新 `ListTree`。用 `configureStrings()` 传自己文案、或换了图标库的项目，要各补一条。
+
 ## 1.15.0 · 2026-12-24
 
 正文旁边的面板：笔记、批注、助手这类「读着正文用」的面板有了规则和组件，收自 jim-learn 的课程底座（理由见 `references/decisions.md`「1.15.0」）。不用新参数时和原来一样。
