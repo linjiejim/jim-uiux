@@ -1,6 +1,6 @@
 ---
 name: jim-uiux
-description: Jim's UI/UX design system — Notion-like minimal, black/white by default, themeable through a few knobs — as defaults that are already decided: tokens, shadcn-based components (a custom registry), interaction patterns (dialogs, drawers, bottom sheets, tables, forms, feedback, CRUD lists, filters, settings), copy rules, and vitest guards. Use whenever building or reviewing any web UI — a new page, a component, a whole app, a redesign, "make it look good", "polish this UI" — or when starting a project's design system; also for 设计规范 / UI 规范 / 交互规范 / 做个页面 / 做个后台 / 弹框多大 / 表格怎么设计 / 套用我的设计系统 / jim-uiux. Project rules (AGENTS.md, an existing design system) win where they exist; this fills every gap.
+description: Jim's UI/UX design system — Notion-like minimal, black/white by default, themeable through a few knobs — as defaults that are already decided: tokens, shadcn-based components (a custom registry), interaction patterns (dialogs, drawers, bottom sheets, tables, forms, feedback, CRUD lists, filters, settings), copy rules, and vitest guards — plus an iOS section for native iPhone apps (Expo / React Native, SwiftUI): chat with an assistant, tab bar, system sheets, gestures, lists, text size. Use whenever building or reviewing any web UI or iPhone app screen — a new page, a component, a whole app, a redesign, "make it look good", "polish this UI" — or when starting a project's design system; also for 设计规范 / UI 规范 / 交互规范 / 做个页面 / 做个后台 / 弹框多大 / 表格怎么设计 / 手机 App 的对话界面 / iOS 原生设计 / 套用我的设计系统 / jim-uiux. Project rules (AGENTS.md, an existing design system) win where they exist; this fills every gap.
 ---
 
 # jim-uiux — decided defaults for UI/UX
@@ -28,6 +28,7 @@ things that float. The same intent always gets the same component.
    - Project already has jim-uiux (look for `jim-theme.css`, `design-guard.config.json`, `docs/DESIGN.md`) → use its components; read `docs/DESIGN.md` for its knobs and exceptions.
    - Project has its own design system → its tokens and components win. Use this skill for the gaps: patterns, behaviour, copy, sizes it doesn't define. Don't import a second system. To adopt the kit's components later, keep its skin and bridge its tokens to the semantic names (`references/downstream.md`).
    - New React project → install the kit (`references/adoption.md`), pick knobs (or tune a skin in the gallery's theme studio, `/#/studio`, and take its CSS; or start from an example skin, `/#/skins`), write `docs/DESIGN.md`.
+   - Native iPhone app (Expo / React Native, SwiftUI) → read `references/ios/README.md` first, then the file for the screen at hand. System controls, the kit's token names and colours; the hard rules below that name web components don't apply, the ones about behaviour and copy do.
    - Not React (Vue/Nuxt, plain CSS) → take `jim-theme.css`, the guards and these docs; rebuild components to the same specs.
    - A project that newly installs the kit or aligns its own system to these rules gets one entry in this repo's `consumers.json` (fields: `references/downstream.md`), so later changes can find it.
 2. **Before building a screen**, name the page layout (`references/patterns/page-layouts.md`: overview, list, detail page, split view, main + aside, wizard, empty/result, single card, editor, board, card grid) and the pattern (list/CRUD, settings, form…), and read their files in `references/patterns/`. Pick components from `references/components.md`. Don't ask Jim pixel questions; ask only about direction, ≤ 3 questions, each with a recommendation.
@@ -38,7 +39,7 @@ things that float. The same intent always gets the same component.
 
 - Semantic tokens only. No hex, `rgb()`, `bg-white`, `text-gray-*`, `text-[11px]` outside the theme. A new value → a new token, in the theme, with a gallery example.
 - One accent colour. Red only for danger/failure, yellow for "needs you". Colour is never the only signal.
-- Text ≥ 12px, from the type scale (`text-caption` … `text-hero`). Weights 400/500/600 only on the web; native titles follow the platform.
+- Text ≥ 12px, from the type scale (`text-caption` … `text-hero`). Weights 400/500/600 only on the web; native apps use the platform's scale and title weights (`references/ios/README.md`).
 - The four layout distances (page edge, between sections, between fields, cards) come from `--space-page` / `-section` / `-field` / `-card` (the kit's Page, Section, PageColumns, FieldGroup, Card and StatGrid use them), so the spacing knob reaches every page built from them.
 - Touch targets ≥ 44px on touch devices (the kit does this through `pointer: coarse`).
 - One primary button per region. Labels are verb + object (「新建项目」), never 「确定」「提交」.
@@ -79,8 +80,12 @@ A project may replace the whole skin (neutrals, accent, fonts, radius, shadows, 
 | `references/patterns/layout.md` | App shell (phone tab bar included), a panel beside the page (notes, comments, an assistant: docked or in a side sheet), workbench shell (rail, secondary column, inspector), page widths, responsive rules |
 | `references/patterns/page-layouts.md` | What goes inside a page: overview, detail page, list–detail split, main + aside, wizard, empty and result pages, single-card pages, editor, board, card grid; scroll and sticky rules |
 | `references/patterns/content-site.md` | A blog, docs, course or portfolio: rendered Markdown (`.article`), contents and in-page jumps, list pages, photos |
+| `references/ios/README.md` | Any native iPhone screen: start here; ten rules, floors, tokens in an app, versions |
+| `references/ios/chat.md` | A conversation with an assistant in an app: layout, waiting and where reading starts, cards, pictures, message box and keyboard, attachments and share-in, asking from any page, history |
+| `references/ios/navigation.md` | Tab bar or side drawer, system sheets, leaving a sheet, menus and confirmations, going back, which gesture wins |
+| `references/ios/surface.md` | Page tops and safe areas, lists, loading / empty / failed on a phone, text size, themes, toasts, updates, notifications |
 | `references/content.md` | Any visible text; rendering Markdown written by agents or users |
-| `references/adoption.md` | Installing into a project, knobs, guards, upgrading, non-React, native apps |
+| `references/adoption.md` | Installing into a project, knobs, guards, upgrading, non-React |
 | `references/downstream.md` | What the system owns vs a project's skin; the `consumers.json` list; pushing a change down; bringing a project's idea back |
 | `references/checklist.md` | Before handing over UI work |
 | `references/decisions.md` | Why a default is what it is; where Jim's past projects disagreed |

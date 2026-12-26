@@ -43,7 +43,7 @@ jim-uiux 仓库根目录的 `consumers.json`，每个项目一条：
 | `root` | `components.json` 所在目录，相对仓库根（monorepo 里常是子目录） |
 | `design` | 项目的设计文档，相对仓库根。写一句「基于 jim-uiux X.Y.Z」，脚本从这里读版本号 |
 | `summary` | 一句话：项目是什么 |
-| `follows` | 只给 `aligned` 用：跟的规范，写 `references/` 下的文件名（`content`、`patterns/overlays`……）。`registry` 项目跟全部，不用写 |
+| `follows` | 只给 `aligned` 用：跟的规范，写 `references/` 下的文件名（`content`、`patterns/overlays`、`ios/chat`……）。`registry` 项目跟全部，不用写 |
 | `own` | 项目自己保留、和默认不同的地方（皮肤、领域 token、主要例外），一条一行。细节在项目的设计文档里，这里只是同步时一眼看到哪些不能动 |
 
 - 只登记长期维护的项目，试验性的原型不登记。项目停止维护或换掉设计系统时，删掉它那条。
@@ -102,6 +102,8 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 | 项目给自己的颜色加对比度检查 | retrace（`retrace-contrast.test.ts`：车道色、diff 底色） | `guards/contrast-lib.ts` 已经够用，缺写法说明和一个示例测试。单独成文件，重装 guards 不会覆盖 |
 | 看大图（`Lightbox`：原生 `<dialog>`、按返回关图、左右滑） | 一个项目 | 规则已写进 `patterns/content-site.md`「图片」；等第二个项目要用再收组件 |
 | jim-learn 的 `.lesson`、`toc.tsx` | jim-learn（几门课共用） | 1.16.0 起有 `@jim/article`、`@jim/toc`，下次升级时换过来，课程自己的部分（MDX 里登记标题）留着 |
+| 手机对话界面的共用代码（列表定位、输入框、等待、图片行、错误边界） | 四个私有的手机应用各写了一套 | 1.17.0 先收成规范（`ios/chat.md`）。等第一个应用照规范改完、行为稳定了再抽包；这个仓库现在只发 web 的 registry，原生包要另定放哪 |
+| iOS 小组件 | 一个私有项目（主屏三种尺寸、锁屏三种） | 只有一个应用有成套的，先观察 |
 | 3D 视图之上、浮层之下的两层（提示条、盖在视图上的图纸） | turnery（`--z-bench-notice` 20、`--z-bench-cover` 30） | `--z-sticky`（10）和 `--z-float`（40）之间没有层；只有一个项目，先观察 |
 
 不收：retrace 的搜索高亮、另一个项目的批量选择条（都只有一个项目）；人员选择器（依赖各项目的接口）。

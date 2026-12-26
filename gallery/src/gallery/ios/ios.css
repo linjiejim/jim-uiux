@@ -1,0 +1,70 @@
+/*
+ * The iPhone mock-ups in the gallery's iOS pages. Type is iOS's own scale at the default text size
+ * (references/ios/surface.md); colours are the kit's tokens, so the mock-ups follow the theme.
+ * Only the gallery uses this file; a native app writes these values in its theme.ts.
+ */
+.ios {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+.ios-large-title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ios-title2 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ios-title3 {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ios-headline {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.ios-body {
+  font-size: 17px;
+  line-height: 25px;
+}
+.ios-sub {
+  font-size: 15px;
+  line-height: 20px;
+}
+.ios-foot {
+  font-size: 13px;
+  line-height: 18px;
+}
+.ios-caption {
+  font-size: 12px;
+  line-height: 16px;
+}
+.ios-tab {
+  font-size: 10px; /* design-allow: the system tab bar's own label size */
+  line-height: 12px;
+  font-weight: 500;
+}
+/* the hole for the camera */
+.ios-island {
+  background: #000; /* design-allow: part of the phone, black in both themes */
+}
+/* the system's material over content: the control layer only */
+.ios-glass {
+  background: color-mix(in oklab, var(--popover) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 0.5px solid var(--border);
+  box-shadow: var(--shadow-popover);
+}
+/* content fades out under the status bar and over the home bar, no line and no opaque strip */
+.ios-fade-top {
+  background: linear-gradient(to bottom, var(--background) 55%, transparent);
+}
+.ios-fade-bottom {
+  background: linear-gradient(to top, var(--background) 40%, transparent);
+}
