@@ -56,5 +56,6 @@ export default defineConfig({
     __JIM_UIUX_CHANGELOG_EN__: JSON.stringify(fs.readFileSync(path.resolve(import.meta.dirname, "../CHANGELOG.en.md"), "utf8")),
   },
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  server: { port: 5188 },
+  // the iOS pages show the docs' own screenshots (references/ios/images), outside Vite's root
+  server: { port: 5188, fs: { allow: [".."] } },
 })
