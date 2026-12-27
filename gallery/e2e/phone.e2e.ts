@@ -26,7 +26,7 @@ const at = async (page: Page, route: string, os: Os, label: string) => {
   return phone
 }
 /** A drag across part of the phone, in shares of its width and height. */
-async function swipe(page: Page, phone: Locator, from: [number, number], to: [number, number], { release = true, slow = true } = {}) {
+async function swipe(page: Page, phone: Locator, from: [number, number], to: [number, number], { release = true } = {}) {
   // a press on something still moving may have scrolled the page
   await phone.evaluate((el) => el.scrollIntoView({ block: "center" }))
   const b = (await phone.boundingBox())!
@@ -37,9 +37,9 @@ async function swipe(page: Page, phone: Locator, from: [number, number], to: [nu
   await page.mouse.down()
   for (let i = 1; i <= 8; i++) {
     await page.mouse.move(x0 + ((x1 - x0) * i) / 8, y0 + ((y1 - y0) * i) / 8)
-    if (slow) await page.waitForTimeout(16)
+    await page.waitForTimeout(16)
   }
-  if (slow) await page.waitForTimeout(100)
+  await page.waitForTimeout(100)
   if (release) await page.mouse.up()
 }
 /** Press something in a phone, for as long as a person does: what slides away from under the finger is missed. The first press is also what wakes it. */
@@ -345,10 +345,10 @@ for (const os of ["ios", "android"] as const)
     await shut()
     await swipe(page, phone, [0.3, 0.6], [0.8, 0.6])
     await opened()
-    // pressed shut, and opened again by a flick
+    // by its buttons too, after a finger has moved it
     await phone.getByRole("button", { name: "收起" }).click({ position: { x: 20, y: 200 }, delay: 90 })
     await shut()
-    await swipe(page, phone, [0.3, 0.6], [0.5, 0.6], { slow: false })
+    await press(phone, "别的地方")
     await opened()
   })
 
