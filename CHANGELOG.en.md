@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.18.0 · 2026-12-27
+
+The rules for phone apps now cover Android, and the phones in the examples really work (see `references/decisions.md`, 1.18.0). Web components and the default look are unchanged; there is nothing to upgrade.
+
+- The iOS section is now Mobile apps: `references/ios/` moved to `references/mobile/`. The rules are shared by both platforms, with Android's differences written into each one, and `README.md` has a table of where the two differ.
+- New `mobile/android.md`: what only Android has, covering back and predictive back, edge to edge, one set of pages with two sets of controls, colours and dark mode, permissions and notifications, APKs and updates.
+- The gallery's phones are no longer pictures: press, swipe and type in them. Pages push, the keyboard comes up, and what you do can be undone. Each starts as its rule needs it and goes on as a whole demo app. Mouse, finger and keyboard all work.
+- New gallery page, Mobile apps: the same demo app on an iPhone and on Android, side by side. The other three pages switch platform at the top and remember your choice.
+- The old addresses `#/ios-chat`, `#/ios-navigation` and `#/ios-surface` still open. An `aligned` project that listed `ios/…` in `follows` should list `mobile/…`.
+
 ## 1.17.0 · 2026-12-27
 
 A new section: native iOS. Chat, navigation and gestures, lists and states for iPhone apps, taken from four private phone apps, with pictures (see `references/decisions.md`, 1.17.0). Web components and the default look are unchanged; there is nothing to upgrade.
