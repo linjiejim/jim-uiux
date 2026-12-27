@@ -21,6 +21,9 @@ import {
   Square,
   RefreshCw,
   SwatchBook,
+  MessagesSquare,
+  Smartphone,
+  Navigation,
 } from "lucide-react"
 import { LucideProvider } from "lucide-react"
 import { setAppearance, resolveAppearance, getAppearance } from "@/registry/jim/lib/appearance"
@@ -45,6 +48,9 @@ import { UpdatesPattern } from "./pages/updates"
 import { StudioPage } from "./pages/studio"
 import { SkinsPage } from "./pages/skins"
 import { LayoutsPage } from "./pages/layouts"
+import { IosChatPage } from "./pages/ios-chat"
+import { IosNavigationPage } from "./pages/ios-navigation"
+import { IosSurfacePage } from "./pages/ios-surface"
 import { kitReleases, RELEASES_URL } from "./changelog"
 import { lang, setLang, t } from "./i18n"
 import { IconButton } from "@/registry/jim/ui/button"
@@ -56,7 +62,7 @@ import { Wordmark } from "./logo"
  */
 type RouteDef = { label: string; icon: React.ReactNode; page: React.ComponentType; group: string; fill?: boolean; nav?: string }
 
-const G = { root: "", base: t("基础", "Foundations"), parts: t("组件", "Components"), pages: t("页面", "Pages") }
+const G = { root: "", base: t("基础", "Foundations"), parts: t("组件", "Components"), pages: t("页面", "Pages"), ios: "iOS" }
 
 const routes: Record<string, RouteDef> = {
   principles: { label: t("原则", "Principles"), icon: <BookOpen />, page: PrinciplesPage, group: G.root },
@@ -78,6 +84,9 @@ const routes: Record<string, RouteDef> = {
   settings: { label: t("设置", "Settings"), icon: <Settings />, page: SettingsPattern, group: G.pages },
   workbench: { label: t("工作台", "Workbench"), icon: <PanelsTopLeft />, page: WorkbenchPattern, group: G.pages, fill: true },
   updates: { label: t("版本更新", "Updates"), icon: <RefreshCw />, page: UpdatesPattern, group: G.pages },
+  "ios-chat": { label: t("对话", "Chat"), icon: <MessagesSquare />, page: IosChatPage, group: G.ios },
+  "ios-navigation": { label: t("导航和手势", "Navigation"), icon: <Navigation />, page: IosNavigationPage, group: G.ios },
+  "ios-surface": { label: t("界面", "Surfaces"), icon: <Smartphone />, page: IosSurfacePage, group: G.ios },
 }
 
 /** 中 / EN next to the theme knobs: saves the choice and reloads in the other language. */

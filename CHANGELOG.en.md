@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.17.0 · 2026-12-27
+
+A new section: native iOS. Chat, navigation and gestures, lists and states for iPhone apps, taken from four private phone apps, with pictures (see `references/decisions.md`, 1.17.0). Web components and the default look are unchanged; there is nothing to upgrade.
+
+- New `references/ios/`: start with `README.md` (ten points, the floors, how tokens land in an app), then the file you need. Every rule says how, why and what goes wrong, with the Expo / React Native side where a system API is involved. In Chinese, like the other references.
+- `ios/chat.md`: talking to an assistant. The answer appears whole; while you wait there is one line; it is then read from your question down. Proposals take effect on your yes. Several pictures share one line that scrolls. The message box rides on the keyboard. What other apps share waits in the box. Any page can ask, carrying “About: this page”.
+- `ios/navigation.md`: tab bar or side drawer, three heights of system sheet, going somewhere from a sheet, menus and confirmations beside their button, and which gesture wins.
+- `ios/surface.md`: page tops and safe areas, lists that swipe left, loading and failing with old content on screen, text size, several themes, toasts, updates and notifications.
+- Three new gallery pages under iOS (Chat, Navigation, Surfaces). They follow light, dark and the theme, and “Waiting, then the answer” can be tried live.
+- `adoption.md`, native apps, is now the way in, with the details moved to `ios/`. `checklist.md` gains a section for iPhone apps.
+
 ## 1.16.0 · 2026-12-25
 
 Reading a long page now comes ready made: article typography, contents, in-page jumps, and page rules for blogs, docs and courses. Taken back from two downstream projects (see `references/decisions.md`, 1.16.0). No existing component changes.

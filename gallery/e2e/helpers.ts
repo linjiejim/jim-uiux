@@ -5,6 +5,7 @@ export const ROUTES = [
   "principles", "studio", "skins", "color", "type", "shape", "motion",
   "buttons", "forms", "overlays", "feedback", "data",
   "layouts", "crud", "media", "settings", "workbench", "updates",
+  "ios-chat", "ios-navigation", "ios-surface",
 ] as const
 
 export type Mode = { name: string; scheme?: "light" | "dark"; width?: number; more?: boolean; lang?: "zh" | "en"; reducedMotion?: boolean }
