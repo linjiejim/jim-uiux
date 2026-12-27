@@ -316,6 +316,34 @@ test("a phone nobody has pressed lets the page scroll past it", async ({ page })
   await expect.poll(async () => (await phone.boundingBox())!.y).toBeLessThan(before - 100)
 })
 
+test("a press counts even when the mouse was already there", async ({ page }) => {
+  const phone = await overview(page, "android")
+  const b = (await phone.getByRole("button", { name: "问助手" }).boundingBox())!
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+  // in, then out again by Esc; the mouse never moves
+  await phone.focus()
+  await page.keyboard.press("Enter")
+  await page.keyboard.press("Escape")
+  await expect(phone).toBeFocused()
+  await page.mouse.down()
+  await page.waitForTimeout(90)
+  await page.mouse.up()
+  await expect(phone.getByRole("dialog")).toBeVisible()
+})
+
+test.describe("a laptop with a touch screen", () => {
+  test.use({ hasTouch: true })
+  test("the first tap does what it is on", async ({ page }) => {
+    await open(page, "app")
+    const phone = phoneBy(page, "安卓上的演示 App")
+    await phone.scrollIntoViewIfNeeded()
+    const b = (await phone.locator("button[aria-label='问助手']").boundingBox())!
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2)
+    await expect(phone.getByRole("dialog")).toBeVisible()
+    await expect(phone.getByRole("dialog")).toHaveCount(1)
+  })
+})
+
 test.describe("with a finger", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 

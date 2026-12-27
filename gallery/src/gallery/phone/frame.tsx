@@ -110,8 +110,22 @@ function Body({ app, start, os, label, height, dark, scale, onUsed, back }: { ap
     byKey.current = false
   }, [mode])
 
+  /** Where a press came down on a phone still asleep: nothing inside could hear it. */
+  const missed = React.useRef<{ x: number; y: number } | null>(null)
+  /** The mouse was already there (Esc, or the page moved under it), so nothing woke the phone first: the press goes to what it is on. */
+  const passOn = (e: React.MouseEvent) => {
+    const from = missed.current
+    missed.current = null
+    if (!from || e.target !== frame.current || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 8) return
+    const on = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("button, input, textarea")
+    if (!on || !root.current?.contains(on)) return
+    on.focus({ preventScroll: true })
+    on.click()
+  }
+
   /** A finger that comes down may only be scrolling the page: it counts once it lifts here. A pan is cancelled instead. */
   const press = (e: React.PointerEvent) => {
+    missed.current = e.target === frame.current && e.button === 0 ? { x: e.clientX, y: e.clientY } : null
     if (mode === "in" || e.pointerType === "mouse") return enter()
     const id = e.pointerId
     const off = (u: PointerEvent) => {
@@ -160,6 +174,7 @@ function Body({ app, start, os, label, height, dark, scale, onUsed, back }: { ap
       onPointerEnter={() => mode === "idle" && setMode("near")}
       onPointerLeave={() => mode === "near" && setMode("idle")}
       onPointerDownCapture={press}
+      onClick={passOn}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.stopPropagation()
