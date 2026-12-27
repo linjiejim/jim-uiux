@@ -1,0 +1,218 @@
+/*
+ * The phones in the gallery's Mobile pages. Type is each platform's own scale at its default size
+ * (references/mobile/README.md); colours are the kit's tokens, so the phones follow the theme.
+ * Only the gallery uses this file: a native app writes these values in its theme.ts.
+ *
+ * --ph-scale is the demo app's own text size, --kb the keyboard's height while it is up.
+ */
+/* in the components layer, so a utility class on an element still wins */
+@layer components {
+.ph {
+  --ph-scale: 1;
+  --kb: 0px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-touch-callout: none;
+}
+.ph[data-os="android"] {
+  font-family: Roboto, "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.ph :focus-visible {
+  outline-offset: calc(var(--focus-width) * -1); /* everything in a phone sits against an edge that clips */
+}
+
+/* ---------- type: iOS, then Material where it differs ---------- */
+.ph-large {
+  font-size: calc(34px * var(--ph-scale));
+  line-height: calc(41px * var(--ph-scale));
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ph-title {
+  font-size: calc(22px * var(--ph-scale));
+  line-height: calc(28px * var(--ph-scale));
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ph-title3 {
+  font-size: calc(20px * var(--ph-scale));
+  line-height: calc(25px * var(--ph-scale));
+  font-weight: 700; /* design-allow: a native title follows the platform (HIG 700) */
+}
+.ph-head {
+  font-size: calc(17px * var(--ph-scale));
+  line-height: calc(22px * var(--ph-scale));
+  font-weight: 600;
+}
+.ph-body {
+  font-size: calc(17px * var(--ph-scale));
+  line-height: calc(25px * var(--ph-scale));
+}
+.ph-sub {
+  font-size: calc(15px * var(--ph-scale));
+  line-height: calc(20px * var(--ph-scale));
+}
+.ph-foot {
+  font-size: calc(13px * var(--ph-scale));
+  line-height: calc(18px * var(--ph-scale));
+}
+.ph-caption {
+  font-size: calc(12px * var(--ph-scale));
+  line-height: calc(16px * var(--ph-scale));
+}
+/* the system's own bar: it follows the system's text size, not the app's */
+.ph-tab {
+  font-size: 10px; /* design-allow: iOS's own tab bar label size */
+  line-height: 12px;
+  font-weight: 500;
+}
+[data-os="android"] .ph-large {
+  font-size: calc(28px * var(--ph-scale));
+  line-height: calc(36px * var(--ph-scale));
+  font-weight: 400;
+}
+[data-os="android"] :is(.ph-title, .ph-title3) {
+  font-size: calc(22px * var(--ph-scale));
+  line-height: calc(28px * var(--ph-scale));
+  font-weight: 400;
+}
+[data-os="android"] .ph-head {
+  font-size: calc(16px * var(--ph-scale));
+  line-height: calc(24px * var(--ph-scale));
+  font-weight: 500;
+}
+[data-os="android"] .ph-body {
+  font-size: calc(16px * var(--ph-scale));
+  line-height: calc(24px * var(--ph-scale));
+}
+[data-os="android"] :is(.ph-sub, .ph-foot) {
+  font-size: calc(14px * var(--ph-scale));
+  line-height: calc(20px * var(--ph-scale));
+}
+[data-os="android"] .ph-tab {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- surfaces ---------- */
+.ph-island {
+  background: #000; /* design-allow: part of the phone, black in both themes */
+}
+/* what floats over content. iOS: the system's glass, for the control layer only. Android: a solid, raised surface */
+.ph-raised {
+  background: color-mix(in oklab, var(--popover) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 0.5px solid var(--border);
+  box-shadow: var(--shadow-popover);
+}
+[data-os="android"] .ph-raised {
+  background: var(--popover);
+  backdrop-filter: none;
+  border: 0;
+}
+/* iOS: content fades out under the status bar and over the home bar, no line and no solid strip */
+.ph-fade-top {
+  background: linear-gradient(to bottom, var(--background) 72%, transparent);
+}
+.ph-fade-bottom {
+  background: linear-gradient(to top, var(--background) 40%, transparent);
+}
+
+/* ---------- pressing ---------- */
+.ph-press {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.ph[data-os="ios"] .ph-press:active:not(:disabled) {
+  opacity: 0.6;
+}
+.ph[data-os="ios"] .ph-row:active {
+  background: var(--accent); /* a row takes a fill; it doesn't fade */
+}
+.ph-ripple {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ph-ripple > span {
+  position: absolute;
+  width: 200%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ph-ripple calc(var(--duration-slow) * 2) var(--ease-out);
+}
+@keyframes ph-ripple {
+  from { opacity: 0.14; transform: translate(-50%, -50%) scale(0); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ---------- layers and how they move ---------- */
+.ph-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+.ph-settle {
+  transition: transform var(--duration-slow) var(--ease-drawer), border-radius var(--duration-slow) var(--ease-drawer), opacity var(--duration-slow) var(--ease-drawer);
+}
+.ph-aside { transform: translateX(var(--aside)); }
+.ph-push { animation: ph-push var(--duration-slow) var(--ease-drawer); }
+.ph-pop { animation: ph-pop var(--duration-base) var(--ease-out) forwards; }
+.ph-rise { animation: ph-rise var(--duration-slow) var(--ease-drawer); }
+.ph-sink { animation: ph-sink var(--duration-base) var(--ease-out) forwards; }
+/* an exit has a name of its own: with its entrance's, the browser takes it for the same one, already over */
+@keyframes ph-push { from { opacity: var(--motion); transform: translateX(calc(100% * var(--motion))); } }
+@keyframes ph-pop { to { opacity: var(--motion); transform: translateX(calc(100% * var(--motion))); } }
+@keyframes ph-sink { to { opacity: var(--motion); transform: translateY(calc(100% * var(--motion))); } }
+@keyframes ph-rise { from { opacity: var(--motion); transform: translateY(calc(100% * var(--motion))); } }
+/* Android: a short way in with a fade, not a whole screen's slide */
+[data-os="android"] .ph-push { animation-name: ph-push-android; }
+[data-os="android"] .ph-pop { animation-name: ph-pop-android; }
+@keyframes ph-pop-android { to { opacity: 0; transform: translateX(calc(25% * var(--motion))); } }
+@keyframes ph-push-android { from { opacity: 0; transform: translateX(calc(25% * var(--motion))); } }
+.ph-veil { animation: ph-veil var(--duration-base) var(--ease-out); }
+.ph-unveil { animation: ph-unveil var(--duration-base) var(--ease-out) forwards; }
+@keyframes ph-unveil { to { opacity: 0; } }
+@keyframes ph-veil { from { opacity: 0; } }
+/* what stands on the bottom edge rides on the keyboard */
+.ph-on-kb {
+  transition: bottom var(--duration-slow) var(--ease-drawer), padding var(--duration-slow) var(--ease-drawer), height var(--duration-slow) var(--ease-drawer);
+}
+.ph-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out), opacity var(--duration-slow) var(--ease-out);
+}
+.ph-fold[data-gone] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.ph-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-settle,
+  .ph-on-kb,
+  .ph-fold { transition: none; }
+  .ph-ripple > span { animation: none; }
+}
+
+/* a phone nobody has pressed yet lets the page scroll past it; pressed, its own lists scroll */
+.ph-scroll {
+  overflow: hidden;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.ph[data-live="in"] .ph-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ph-scroll::-webkit-scrollbar { display: none; }
+}

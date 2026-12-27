@@ -18,10 +18,11 @@ things that stay in one repo so they can't drift apart:
   contrast check pass, and export the skin as CSS. Five finished
   [skins](https://design.linjiejim.com/#/skins) are there to install as they are.
 
-There is also an iOS section for native iPhone apps (Expo / React Native,
-SwiftUI): [`references/ios/`](references/ios/README.md) covers chat with an
-assistant, navigation and gestures, and surfaces, with pictures
-([gallery](https://design.linjiejim.com/#/ios-chat)). It is rules, not components.
+There is also a section for native iPhone and Android apps (Expo / React Native,
+SwiftUI): [`references/mobile/`](references/mobile/README.md) covers chat with an
+assistant, navigation and gestures, and surfaces. It is rules, not components; the
+[phones in the gallery](https://design.linjiejim.com/#/app) can be pressed, swiped
+and typed in.
 
 Plus vitest guards that fail a project's build on raw colours, text under 12px,
 weights above 600, native dialogs, emoji icons, hard-coded z-index / durations /

@@ -23,6 +23,7 @@ import {
   SwatchBook,
   MessagesSquare,
   Smartphone,
+  LayoutPanelTop,
   Navigation,
 } from "lucide-react"
 import { LucideProvider } from "lucide-react"
@@ -48,9 +49,10 @@ import { UpdatesPattern } from "./pages/updates"
 import { StudioPage } from "./pages/studio"
 import { SkinsPage } from "./pages/skins"
 import { LayoutsPage } from "./pages/layouts"
-import { IosChatPage } from "./pages/ios-chat"
-import { IosNavigationPage } from "./pages/ios-navigation"
-import { IosSurfacePage } from "./pages/ios-surface"
+import { AppOverviewPage } from "./pages/app-overview"
+import { AppChatPage } from "./pages/app-chat"
+import { AppNavigationPage } from "./pages/app-navigation"
+import { AppSurfacePage } from "./pages/app-surface"
 import { kitReleases, RELEASES_URL } from "./changelog"
 import { lang, setLang, t } from "./i18n"
 import { IconButton } from "@/registry/jim/ui/button"
@@ -62,7 +64,7 @@ import { Wordmark } from "./logo"
  */
 type RouteDef = { label: string; icon: React.ReactNode; page: React.ComponentType; group: string; fill?: boolean; nav?: string }
 
-const G = { root: "", base: t("基础", "Foundations"), parts: t("组件", "Components"), pages: t("页面", "Pages"), ios: "iOS" }
+const G = { root: "", base: t("基础", "Foundations"), parts: t("组件", "Components"), pages: t("页面", "Pages"), mobile: t("手机 App", "Mobile apps") }
 
 const routes: Record<string, RouteDef> = {
   principles: { label: t("原则", "Principles"), icon: <BookOpen />, page: PrinciplesPage, group: G.root },
@@ -84,9 +86,14 @@ const routes: Record<string, RouteDef> = {
   settings: { label: t("设置", "Settings"), icon: <Settings />, page: SettingsPattern, group: G.pages },
   workbench: { label: t("工作台", "Workbench"), icon: <PanelsTopLeft />, page: WorkbenchPattern, group: G.pages, fill: true },
   updates: { label: t("版本更新", "Updates"), icon: <RefreshCw />, page: UpdatesPattern, group: G.pages },
-  "ios-chat": { label: t("对话", "Chat"), icon: <MessagesSquare />, page: IosChatPage, group: G.ios },
-  "ios-navigation": { label: t("导航和手势", "Navigation"), icon: <Navigation />, page: IosNavigationPage, group: G.ios },
-  "ios-surface": { label: t("界面", "Surfaces"), icon: <Smartphone />, page: IosSurfacePage, group: G.ios },
+  app: { label: t("总览", "Overview"), icon: <Smartphone />, page: AppOverviewPage, group: G.mobile },
+  "app-chat": { label: t("对话", "Chat"), icon: <MessagesSquare />, page: AppChatPage, group: G.mobile },
+  "app-navigation": { label: t("导航和手势", "Navigation"), icon: <Navigation />, page: AppNavigationPage, group: G.mobile },
+  "app-surface": { label: t("界面", "Surfaces"), icon: <LayoutPanelTop />, page: AppSurfacePage, group: G.mobile },
+  // their addresses in 1.17.0
+  "ios-chat": { label: t("对话", "Chat"), icon: <MessagesSquare />, page: AppChatPage, group: G.mobile, nav: "app-chat" },
+  "ios-navigation": { label: t("导航和手势", "Navigation"), icon: <Navigation />, page: AppNavigationPage, group: G.mobile, nav: "app-navigation" },
+  "ios-surface": { label: t("界面", "Surfaces"), icon: <LayoutPanelTop />, page: AppSurfacePage, group: G.mobile, nav: "app-surface" },
 }
 
 /** 中 / EN next to the theme knobs: saves the choice and reloads in the other language. */
@@ -176,7 +183,7 @@ export function App() {
           {groups.map((g) => (
             <CommandGroup key={g || "root"} heading={g || t("开始", "Start")}>
               {Object.entries(routes)
-                .filter(([k, r]) => r.group === g && k !== "filters")
+                .filter(([k, r]) => r.group === g && k !== "filters" && !k.startsWith("ios-"))
                 .map(([k, r]) => (
                   <CommandItem key={k} icon={r.icon} value={`${r.label} ${k}`} onSelect={() => (window.location.hash = `#/${k}`)}>
                     {r.label}
