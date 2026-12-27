@@ -316,6 +316,42 @@ test("a phone nobody has pressed lets the page scroll past it", async ({ page })
   await expect.poll(async () => (await phone.boundingBox())!.y).toBeLessThan(before - 100)
 })
 
+for (const os of ["ios", "android"] as const)
+  test(`${os}: the drawer stays where the swipe left it`, async ({ page }) => {
+    const phone = await at(page, "app-navigation", os, "左边的抽屉滑开")
+    /** How far the conversation stands aside, in shares of the phone. */
+    const aside = async () => {
+      const [p, c] = [(await phone.boundingBox())!, (await phone.getByText("今天 09:20").locator("visible=true").last().boundingBox())!]
+      return (c.x + c.width / 2 - p.x) / p.width - 0.5
+    }
+    const settled = () => page.waitForTimeout(600)
+    const opened = async () => {
+      await settled()
+      expect(await aside()).toBeCloseTo(0.8, 1)
+      await expect(phone.getByRole("button", { name: "收起" })).toBeVisible()
+    }
+    const shut = async () => {
+      await settled()
+      expect(await aside()).toBeCloseTo(0, 1)
+      await expect(phone.getByRole("button", { name: "收起" })).toHaveCount(0)
+    }
+    await opened()
+    // begun, and thought better of
+    await swipe(page, phone, [0.9, 0.5], [0.8, 0.5])
+    await opened()
+    await swipe(page, phone, [0.9, 0.5], [0.3, 0.5])
+    await shut()
+    await swipe(page, phone, [0.3, 0.6], [0.4, 0.6])
+    await shut()
+    await swipe(page, phone, [0.3, 0.6], [0.8, 0.6])
+    await opened()
+    // pressed shut, and opened again by a flick
+    await phone.getByRole("button", { name: "收起" }).click({ position: { x: 20, y: 200 }, delay: 90 })
+    await shut()
+    await swipe(page, phone, [0.3, 0.6], [0.5, 0.6], { slow: false })
+    await opened()
+  })
+
 test("a press counts even when the mouse was already there", async ({ page }) => {
   const phone = await overview(page, "android")
   const b = (await phone.getByRole("button", { name: "问助手" }).boundingBox())!

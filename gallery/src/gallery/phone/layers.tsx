@@ -171,7 +171,10 @@ export const SheetHandle = React.createContext<{ onPointerDown: (e: React.Pointe
 
 const DRAWER = 0.8
 
-/** The rest of the app behind the home page, which slides aside to show it. */
+/**
+ * The rest of the app behind the home page, which slides aside to show it. Where the page rests is
+ * a class; the inline transform is the finger's alone, so letting go only has to clear it.
+ */
 export function DrawerHost({ drawer, children }: { drawer?: React.ReactNode; children: React.ReactNode }) {
   const phone = usePhone()
   const main = React.useRef<HTMLDivElement>(null)
@@ -188,11 +191,9 @@ export function DrawerHost({ drawer, children }: { drawer?: React.ReactNode; chi
     },
     onEnd: ({ dx }, { thrown, cancelled }) => {
       const turn = !cancelled && (Math.abs(dx) > wide / 3 || thrown)
-      const to = turn ? !open : open
-      // settles from where the finger left it; React hears about it on the side
-      follow(main.current, { transform: to ? `translateX(${wide}px)` : "translateX(0)", borderRadius: to ? "44px" : "0px" }, true)
-      if (turn) phone.setDrawer(to)
-      settled(() => follow(main.current, AT_REST))
+      // it settles from where the finger left it
+      follow(main.current, AT_REST, true)
+      if (turn) phone.setDrawer(!open)
     },
   })
   if (!drawer) return <div className="absolute inset-0">{children}</div>
@@ -203,8 +204,8 @@ export function DrawerHost({ drawer, children }: { drawer?: React.ReactNode; chi
       </div>
       <div
         ref={main}
-        className={cn("ph-settle absolute inset-0 overflow-clip bg-background", open && "rounded-[44px]")}
-        style={open ? { transform: `translateX(${wide}px)` } : undefined}
+        className={cn("ph-settle absolute inset-0 overflow-clip bg-background", open && "ph-aside rounded-[44px]")}
+        style={{ "--aside": `${wide}px` } as React.CSSProperties}
         {...swipe}
       >
         <div className="absolute inset-0" inert={open}>

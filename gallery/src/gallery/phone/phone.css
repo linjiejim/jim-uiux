@@ -161,6 +161,7 @@
 .ph-settle {
   transition: transform var(--duration-slow) var(--ease-drawer), border-radius var(--duration-slow) var(--ease-drawer), opacity var(--duration-slow) var(--ease-drawer);
 }
+.ph-aside { transform: translateX(var(--aside)); }
 .ph-push { animation: ph-push var(--duration-slow) var(--ease-drawer); }
 .ph-pop { animation: ph-pop var(--duration-base) var(--ease-out) forwards; }
 .ph-rise { animation: ph-rise var(--duration-slow) var(--ease-drawer); }
