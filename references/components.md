@@ -300,7 +300,7 @@ const notes = <Notes onClose={() => setOpen(false)} /> // 状态放在面板外�
 
 - `useListMotion(items, keyOf, scope, max = 6)`：返回要画的行 `{ item, key, motion }`，`motion` 是 `enter`（刚来，展开进来）、`stay`、`leave`（刚走，原地收起）。走了的行留在它原来跟着的那一行后面，等退出动画放完（主题的 `--duration-base`）才拿掉，期间是 `inert`。
 - 不动的情况：`scope` 变了（换标签、筛选、搜索、翻页，传一个代表「这是哪个列表」的字符串）、第一次加载、一次来或走超过 `max` 行。每次渲染重新拼出来的数组没关系，只看 key 有没有变。
-- `MotionRow motion={r.motion}`：每一行套一层，`key` 用 `r.key`。它是单行的 grid，靠 `grid-template-rows` 展开、收起（`animate-row-in` / `animate-row-out`）；减少动效时只淡入淡出。行之间的分隔线放在行里面，跟着一起收起。
+- `MotionRow motion={r.motion}`：每一行套一层，`key` 用 `r.key`。它是单行的 grid，列宽跟着列表（`minmax(0,1fr)`，一行字再长也不会把行撑出去），靠 `grid-template-rows` 展开、收起（`animate-row-in` / `animate-row-out`）；减少动效时只淡入淡出。行之间的分隔线放在行里面，跟着一起收起。
 - `useFreshAbove(rows)`：读者离开顶部时上面来了几行，`{ count, sentinel, jump }`。`sentinel` 是 ref，挂在列表最上面的一个空元素上；回到顶部时清零；`jump` 滚回顶部（减少动效时不平滑滚动）。胶囊由页面自己画：`count > 0` 时浮在列表顶上，「↑ 3 条新」，点了调 `jump`。
 - 自己发的一条不算「新来的」：把它的 `motion` 改成 `stay`，或者用 `animate-rise` 让它从输入框升上来。
 

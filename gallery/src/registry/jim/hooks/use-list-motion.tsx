@@ -135,7 +135,8 @@ export function MotionRow({ motion, className, children }: { motion: RowMotion; 
     <div
       data-motion={motion}
       inert={motion === "leave" || undefined}
-      className={cn("grid", motion === "enter" && "animate-row-in", motion === "leave" && "animate-row-out", className)}
+      // As wide as the list, however long a line in it is: a bare `grid` would grow with the line.
+      className={cn("grid grid-cols-[minmax(0,1fr)]", motion === "enter" && "animate-row-in", motion === "leave" && "animate-row-out", className)}
     >
       <div className={cn("min-h-0", motion !== "stay" && "overflow-hidden")}>{children}</div>
     </div>
