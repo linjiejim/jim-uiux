@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.1 · 2026-12-28
+
+- Fixed: in a list that uses `MotionRow`, one long line made the whole row wider than the list, and the time and buttons at its right were pushed out of sight. Rows are now as wide as the list, and long text ends in an ellipsis as it should. Projects using `@jim/use-list-motion` only need to update that one file.
+
 ## 1.18.0 · 2026-12-27
 
 The rules for phone apps now cover Android, and the phones in the examples really work (see `references/decisions.md`, 1.18.0). Web components and the default look are unchanged; there is nothing to upgrade.

@@ -102,7 +102,8 @@ describe("list motion", () => {
 
   it("MotionRow folds through its grid row; a leaving row can't be reached", () => {
     const row = (motion: "enter" | "stay" | "leave") => renderToString(h(MotionRow, { motion, children: h("button", null, "归档") }))
-    expect(row("stay")).toMatch(/^<div data-motion="stay" class="grid"><div class="min-h-0">/)
+    // The column is the list's width, not its longest line's: a bare `grid` pushed what's on the right out of the list.
+    expect(row("stay")).toMatch(/^<div data-motion="stay" class="grid grid-cols-\[minmax\(0,1fr\)\]"><div class="min-h-0">/)
     expect(row("enter")).toContain("animate-row-in")
     expect(row("enter")).toContain("overflow-hidden")
     expect(row("leave")).toContain("animate-row-out")
