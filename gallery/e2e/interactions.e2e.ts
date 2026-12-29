@@ -173,3 +173,17 @@ test("release notes follow the gallery's language", async ({ page }) => {
   await expect(zh).toContainText("1.10.1")
   expect(share(await zh.innerText())).toBeGreaterThan(0.2)
 })
+
+test("a tip goes when the pointer leaves the window from its button in one go", async ({ page }) => {
+  await open(page, "forms")
+  const button = page.getByRole("button", { name: "收起侧边栏" })
+  const box = (await button.boundingBox())!
+  await page.mouse.move(box.x + 8, box.y + 8)
+  const tip = page.getByRole("tooltip")
+  await expect(tip).toHaveCount(1)
+  // The browser's own leave, with no move after it: what a flick past the window's edge gives.
+  await button.evaluate((el) => {
+    for (let e: Element | null = el; e; e = e.parentElement) e.dispatchEvent(new PointerEvent("pointerleave", { clientX: -40, clientY: 200 }))
+  })
+  await expect(tip).toHaveCount(0)
+})
