@@ -10,7 +10,7 @@ A field looks like something you can type in, a placeholder no longer looks fill
 - `SearchInput` takes something at its end (`children`, such as a switch for another way of searching), a `ref` and the input's other props, and pressing its icon starts typing too.
 - New `.beside` (in the theme): a panel docked beside the page stands on the sidebar's ground, and the lines and controls in it follow without any change to components. The gallery's panel beside the page wears it.
 - Fixed: when a button sits by the window's edge and the pointer leaves the window in one go, its tooltip stayed until the pointer came back. It now goes with the pointer.
-- New rules: a run of messages with a reply (the reply stays at the foot, grows upwards while you write, and what's above still scrolls); whatever unfolds also folds; in a workbench, places can be dragged into your own order, pointing at one doesn't change the second column, and a group used now and then is pinned to the column's foot.
+- New rules: a run of messages with a reply (the reply box stays beside the newest message and doesn't scroll away; mail has the newest on top, chat at the bottom); whatever unfolds also folds; in a workbench, places can be dragged into your own order, pointing at one doesn't change the second column, and a group used now and then is pinned to the column's foot.
 - New in the guards: placeholders ≥ 3:1; in a panel beside the page, meta text ≥ 4.5:1 and, with more contrast on, control edges ≥ 3:1.
 - When upgrading: reinstall `theme` together with the components or the guards, which use the new names `text-placeholder`, `border-input-hover`, `bg-field-hover` and `beside`. Change `placeholder:text-faint-foreground` in your own code to `placeholder:text-placeholder`.
 
