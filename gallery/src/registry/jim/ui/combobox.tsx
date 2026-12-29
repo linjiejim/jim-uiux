@@ -10,7 +10,7 @@ import { useDebouncedValue } from "@/registry/jim/hooks/use-debounced-value"
 import { useDelayedFlag } from "@/registry/jim/hooks/use-delayed-flag"
 import { Button } from "@/registry/jim/ui/button"
 import { useFieldControl } from "@/registry/jim/ui/field"
-import { controlClass } from "@/registry/jim/ui/input"
+import { controlClass, fieldHover } from "@/registry/jim/ui/input"
 import { Spinner } from "@/registry/jim/ui/spinner"
 
 /*
@@ -109,6 +109,7 @@ function SingleCombobox(props: ComboboxSingleProps) {
         }}
         className={cn(
           controlClass,
+          fieldHover,
           "flex h-(--control-md) items-center justify-between gap-2 px-2.5 text-left",
           !current && "text-faint-foreground",
           className,
@@ -131,7 +132,7 @@ function SingleCombobox(props: ComboboxSingleProps) {
               <Search className="size-4 text-faint-foreground" />
               <Command.Input
                 placeholder={searchPlaceholder}
-                className="h-(--control-md) w-full min-w-0 bg-transparent text-body outline-hidden placeholder:text-faint-foreground"
+                className="h-(--control-md) w-full min-w-0 bg-transparent text-body outline-hidden placeholder:text-placeholder"
               />
             </div>
             <Command.List label={searchPlaceholder} className={resultsClass}>
@@ -445,7 +446,7 @@ function MultiCombobox(props: ComboboxMultipleProps) {
               setOpen(true)
             }
           }}
-          className={cn(controlClass, "flex h-(--control-md) items-center justify-between gap-2 px-2.5 text-left")}
+          className={cn(controlClass, fieldHover, "flex h-(--control-md) items-center justify-between gap-2 px-2.5 text-left")}
         >
           {picked.length ? (
             <span className="sr-only">{summary}</span>
@@ -499,7 +500,7 @@ function MultiCombobox(props: ComboboxMultipleProps) {
                 setCreateFailed(null)
               }}
               onKeyDown={onSearchKeyDown}
-              className="h-(--control-md) w-full min-w-0 bg-transparent text-body outline-hidden placeholder:text-faint-foreground"
+              className="h-(--control-md) w-full min-w-0 bg-transparent text-body outline-hidden placeholder:text-placeholder"
             />
             {spinning && items.length > 0 && <Spinner label={s().searching} className="shrink-0 text-faint-foreground" />}
           </div>

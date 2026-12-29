@@ -289,7 +289,7 @@ export function InlineRename({
             }}
             className={cn(
               box,
-              "w-full bg-background text-foreground outline-hidden placeholder:text-faint-foreground",
+              "w-full bg-background text-foreground outline-hidden placeholder:text-placeholder",
               "border-input transition-[border-color,box-shadow] duration-(--duration-fast) focus:border-ring focus:ring-3 focus:ring-(color:--focus-halo) focus:ring-inset",
               "aria-invalid:border-destructive aria-invalid:focus:ring-destructive/15",
               pending && "text-muted-foreground",

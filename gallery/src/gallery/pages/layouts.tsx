@@ -519,8 +519,8 @@ export function LayoutsPage() {
           <div className="flex flex-col gap-2">
             <span>
               {t(
-                "1280 起停靠，宽 360–520，拖左边缘调整；不到 1440 时外壳的侧栏收成图标栏让出地方（AppShell 的 rail），读者自己展开就还给他。更窄时是盖层：sm 以上从右边滑出，手机上从底部升起、跟着键盘走。面板是同一个，标题和关闭按钮都是它自己的。",
-                "It docks from 1280, 360–520 wide, dragged from its left edge. Under 1440 the shell's sidebar folds to its icon rail to make room (AppShell rail); unfold it and it's yours again. Narrower, it's an overlay: from the right at sm and up, from the bottom on phones, where it follows the keyboard. It's the same panel either way, with its own title and close button.",
+                "1280 起停靠，宽 360–520，拖左边缘调整；不到 1440 时外壳的侧栏收成图标栏让出地方（AppShell 的 rail），读者自己展开就还给他。停靠时底色和侧栏一样（beside），一眼看得出它不是正文。更窄时是盖层：sm 以上从右边滑出，手机上从底部升起、跟着键盘走。面板是同一个，标题和关闭按钮都是它自己的。",
+                "It docks from 1280, 360–520 wide, dragged from its left edge. Under 1440 the shell's sidebar folds to its icon rail to make room (AppShell rail); unfold it and it's yours again. Docked, it stands on the sidebar's ground (beside), so it isn't read as part of the page. Narrower, it's an overlay: from the right at sm and up, from the bottom on phones, where it follows the keyboard. It's the same panel either way, with its own title and close button.",
               )}
             </span>
             <code className="font-mono text-caption">registry/jim/ui/side-sheet.tsx · references/patterns/layout.md</code>
@@ -776,7 +776,7 @@ export function SidePanelFrame() {
         </AppShell>
       </div>
       {panel.docked && (
-        <aside aria-label={name} style={{ width }} className="sticky top-0 h-dvh shrink-0 self-start border-l bg-background">
+        <aside aria-label={name} style={{ width }} className="beside sticky top-0 h-dvh shrink-0 self-start border-l">
           <ResizeHandle side="left" value={width} min={INSPECTOR_WIDTH.min} max={INSPECTOR_WIDTH.max} defaultValue={INSPECTOR_WIDTH.default} onValueChange={setWidth} />
           {body}
         </aside>

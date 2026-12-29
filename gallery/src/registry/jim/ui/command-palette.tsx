@@ -74,7 +74,7 @@ export function CommandPalette({
                 <Search className="size-4 text-faint-foreground" />
                 <Command.Input
                   placeholder={placeholder}
-                  className="h-12 w-full bg-transparent text-reading outline-hidden placeholder:text-faint-foreground"
+                  className="h-12 w-full bg-transparent text-reading outline-hidden placeholder:text-placeholder"
                 />
               </div>
               <Command.List className="min-h-0 flex-1 overflow-y-auto p-1.5 [scrollbar-gutter:stable]">

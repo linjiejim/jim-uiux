@@ -103,6 +103,7 @@ pnpm consumers --discover --owner linjiejim    # 找提到 jim-uiux 但还没登
 | 看大图（`Lightbox`：原生 `<dialog>`、按返回关图、左右滑） | 一个项目 | 规则已写进 `patterns/content-site.md`「图片」；等第二个项目要用再收组件 |
 | jim-learn 的 `.lesson`、`toc.tsx` | jim-learn（几门课共用） | 1.16.0 起有 `@jim/article`、`@jim/toc`，下次升级时换过来，课程自己的部分（MDX 里登记标题）留着 |
 | 手机对话界面的共用代码（列表定位、输入框、等待、图片行、错误边界） | 四个私有的手机应用各写了一套 | 1.17.0 先收成规范（现在是 `mobile/chat.md`）。等第一个应用照规范改完、行为稳定了再抽包；这个仓库现在只发 web 的 registry，原生包要另定放哪 |
+| 拖着排序的一列（`useSortable`：真鼠标拖、长按不误触、键盘和菜单另有一条路） | 一个私有的桌面应用（侧栏的地点、项目排序两处） | 规则已写进 `patterns/layout.md`「工作台外壳」；等第二个项目要用再收 |
 | iOS 小组件 | 一个私有项目（主屏三种尺寸、锁屏三种） | 只有一个应用有成套的，先观察 |
 | 3D 视图之上、浮层之下的两层（提示条、盖在视图上的图纸） | turnery（`--z-bench-notice` 20、`--z-bench-cover` 30） | `--z-sticky`（10）和 `--z-float`（40）之间没有层；只有一个项目，先观察 |
 

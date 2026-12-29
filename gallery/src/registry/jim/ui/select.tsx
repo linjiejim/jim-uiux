@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Check, ChevronDown } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { useFieldControl } from "@/registry/jim/ui/field"
-import { controlClass } from "@/registry/jim/ui/input"
+import { controlClass, fieldHover } from "@/registry/jim/ui/input"
 
 export type Option = { value: string; label: React.ReactNode; disabled?: boolean }
 
@@ -52,6 +52,7 @@ export function Select(
         aria-labelledby={ariaLabelledBy}
         className={cn(
           controlClass,
+          fieldHover,
           "flex h-(--control-md) items-center justify-between gap-2 px-2.5 text-left",
           "data-placeholder:text-faint-foreground [&>span]:truncate",
           className,

@@ -1,9 +1,12 @@
 import * as React from "react"
-import { Button } from "@/registry/jim/ui/button"
+import { ArrowUp, CaseSensitive, FileText, X } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Checkbox } from "@/registry/jim/ui/checkbox"
 import { Combobox, type ComboOption } from "@/registry/jim/ui/combobox"
 import { Field, FieldGroup } from "@/registry/jim/ui/field"
-import { Input, Textarea } from "@/registry/jim/ui/input"
+import { SearchInput } from "@/registry/jim/ui/filter-bar"
+import { fieldBare, fieldBox, Input, Textarea } from "@/registry/jim/ui/input"
 import { RadioGroup } from "@/registry/jim/ui/radio-group"
 import { Select } from "@/registry/jim/ui/select"
 import { Slider } from "@/registry/jim/ui/slider"
@@ -107,7 +110,10 @@ export function FormsPage() {
         </form>
       </Example>
 
-      <Example title={t("控件状态", "States")}>
+      <Example
+        title={t("控件状态", "States")}
+        note={t("指针移到能编辑的框上，边框深一档、底色动一点；只读和禁用的不动。", "Point at a field you can edit: its edge darkens and its fill shifts a little. Read-only and disabled fields stay as they are.")}
+      >
         <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
           <Field label={t("默认", "Default")}>
             <Input placeholder={t("例如：官网改版", "e.g. Website redesign")} />
@@ -122,6 +128,17 @@ export function FormsPage() {
             <Input defaultValue={t("官网改版", "Website redesign")} />
           </Field>
         </div>
+      </Example>
+
+      <Example
+        title={t("框里不止一行字", "More in the box than the text")}
+        note={t("附带的东西和按钮跟字放在同一个框里，点框里的空白处也是接着打字。", "What goes with the text, and its buttons, share one box. Press an empty spot in it and you're typing.")}
+        info={t(
+          "框用 fieldBox，里面的输入框用 fieldBare：边框、悬停、焦点都由外面的框来画，看着就是一个输入框。这句话带着什么（关于哪个文件、引用、图片）放在字的上面，不要在框外面另放一张卡片。",
+          "The box takes fieldBox and the field in it fieldBare: the edge, the pointer and the focus are drawn once, by the box. What a message carries (the file it's about, a quote, pictures) goes over the text inside the box, not in a card of its own above it.",
+        )}
+      >
+        <MoreInTheBox />
       </Example>
 
       <Example
@@ -167,6 +184,8 @@ export function FormsPage() {
           rows={t<[string, string][]>(
             [
               ["标签", "字段上方，13px / 500；必填标红色 *"],
+              ["占位文字", "比元信息再浅一档（placeholder），只用来举例"],
+              ["悬停", "能编辑的框：边框 input-hover，底色 field-hover；聚焦、只读、禁用时不变"],
               ["说明", "字段下方一行，12px；更长的放进 ⓘ"],
               ["错误", "替换说明，红色加图标，说清怎么改"],
               ["校验时机", "离开字段时校验，改正时立即清除；提交时全部校验"],
@@ -180,6 +199,8 @@ export function FormsPage() {
             ],
             [
               ["Label", "Above the field, 13px / 500; required gets a red *"],
+              ["Placeholder", "A step lighter than meta text (placeholder), for examples only"],
+              ["Hover", "Fields you can edit: edge input-hover, fill field-hover; no change when focused, read-only or disabled"],
               ["Hint", "One line below, 12px; anything longer goes in ⓘ"],
               ["Error", "Replaces the hint, red with an icon, says how to fix it"],
               ["Validation", "On leaving a field, cleared as soon as it's fixed; everything on submit"],
@@ -207,6 +228,86 @@ export function FormsPage() {
         />
       </Example>
     </DocPage>
+  )
+}
+
+/** A search box with a way of searching at its end, and a message box carrying what it's about. */
+function MoreInTheBox() {
+  const [query, setQuery] = React.useState("")
+  const [exact, setExact] = React.useState(false)
+  const [about, setAbout] = React.useState(true)
+  const [text, setText] = React.useState("")
+  const line = React.useRef<HTMLTextAreaElement>(null)
+  const caseLabel = t("区分大小写", "Match case")
+  return (
+    <div className="flex max-w-[480px] flex-col gap-4">
+      <SearchInput value={query} onValueChange={setQuery} placeholder={t("搜索正文", "Search the text")} className="w-full">
+        <IconButton
+          label={caseLabel}
+          type="button"
+          size="icon-sm"
+          aria-pressed={exact}
+          onClick={() => setExact((on) => !on)}
+          className={cn("size-5.5 rounded-sm text-faint-foreground pointer-coarse:size-9", exact && "bg-pressed text-foreground")}
+        >
+          <CaseSensitive />
+        </IconButton>
+      </SearchInput>
+      <form
+        className={cn(fieldBox, "cursor-text rounded-lg p-1")}
+        // Anywhere in the box that isn't something of its own is the text.
+        onMouseDown={(e) => {
+          if ((e.target as Element).closest("textarea, button")) return
+          e.preventDefault()
+          line.current?.focus()
+        }}
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (!text.trim()) return
+          setText("")
+          setAbout(false)
+          notify.success(t("已发送", "Sent"))
+        }}
+      >
+        {about && (
+          <div className="mb-1 flex h-(--control-sm) items-center gap-2 rounded-md bg-muted pr-1 pl-2 text-small text-muted-foreground">
+            <FileText className="size-4 shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1 truncate">{t("关于：官网改版 · 需求说明", "About: Website redesign · Brief")}</span>
+            <IconButton
+              label={t("不带这一条", "Leave this out")}
+              type="button"
+              size="icon-sm"
+              onClick={() => {
+                setAbout(false)
+                line.current?.focus()
+              }}
+              className="size-5.5 rounded-sm text-muted-foreground pointer-coarse:size-9"
+            >
+              <X />
+            </IconButton>
+          </div>
+        )}
+        <div className="flex items-end gap-1">
+          <textarea
+            ref={line}
+            rows={1}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return
+              e.preventDefault()
+              e.currentTarget.form?.requestSubmit()
+            }}
+            placeholder={t("问点什么", "Ask something")}
+            aria-label={t("要问的话", "Your question")}
+            className={cn(fieldBare, "field-sizing-content max-h-40 min-h-(--control-md) flex-1 resize-none px-2 py-[5px] text-body pointer-coarse:text-reading")}
+          />
+          <IconButton label={t("发送", "Send")} type="submit" variant="primary" disabled={!text.trim()}>
+            <ArrowUp />
+          </IconButton>
+        </div>
+      </form>
+    </div>
   )
 }
 

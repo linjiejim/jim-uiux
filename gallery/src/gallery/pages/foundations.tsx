@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { MotionRow, useFreshAbove, useListMotion } from "@/registry/jim/hooks/use-list-motion"
 import { CATEGORICAL, catClass } from "@/registry/jim/lib/categorical"
 import { Button, IconButton } from "@/registry/jim/ui/button"
+import { fieldBare } from "@/registry/jim/ui/input"
 import { Segmented } from "@/registry/jim/ui/segmented"
 import { Switch } from "@/registry/jim/ui/switch"
 import { DocPage, Example, Rules, Spec } from "../doc"
@@ -61,7 +62,8 @@ const surfaces = [
 const texts = [
   ["--foreground", t("正文", "Body text"), 7],
   ["--muted-foreground", t("次要文字", "Secondary"), 4.5],
-  ["--faint-foreground", t("元信息、占位", "Meta, placeholder"), 4.5],
+  ["--faint-foreground", t("元信息", "Meta"), 4.5],
+  ["--placeholder", t("占位文字", "Placeholder"), 3],
   ["--primary", t("强调色", "Accent"), 3],
   ["--destructive", t("危险", "Danger"), 4.5],
   ["--success", t("成功", "Success"), 4.5],
@@ -71,6 +73,7 @@ const texts = [
 const lines = [
   ["--border", t("细线：分割、卡片", "Hairline: dividers, cards")],
   ["--input", t("控件边框", "Control border")],
+  ["--input-hover", t("控件边框，悬停", "Control border, hovered")],
   ["--ring", t("焦点环", "Focus ring")],
 ] as const
 
@@ -103,7 +106,7 @@ export function ColorPage() {
             </div>
           ))}
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {lines.map(([v, label]) => (
             <div key={v} className="flex items-center gap-3 rounded-lg border p-3">
               <div className="h-8 w-12 rounded-md bg-background" style={{ boxShadow: `inset 0 0 0 2px var(${v})` }} />
@@ -119,7 +122,10 @@ export function ColorPage() {
       <Example
         title={t("文字与对比度", "Text and contrast")}
         note={t("实时对比度：画布 / 下沉表面 · 门槛", "Live contrast on canvas / on sunken · minimum")}
-        info={t("换主题或深浅色，数值跟着变。低于门槛时守卫测试失败。", "The numbers follow the current theme and mode. Below the minimum, the guard tests fail.")}
+        info={t(
+          "换主题或深浅色，数值跟着变。低于门槛时守卫测试失败。占位文字只举例、不承载信息，门槛放到 3:1；打开增强对比度后和元信息一样。",
+          "The numbers follow the current theme and mode. Below the minimum, the guard tests fail. A placeholder only gives an example, so it may go down to 3:1; with more contrast on it equals meta text.",
+        )}
         canvas="none"
       >
         <div className="divide-y rounded-lg border">
@@ -129,14 +135,18 @@ export function ColorPage() {
             const ok = (r1 ?? 0) >= min && (v === "--primary" || (r2 ?? 0) >= min)
             return (
               <div key={v} className="flex items-center gap-4 px-4 py-3">
-                <span className="w-32 shrink-0 text-body font-medium" style={{ color: `var(${v})` }}>
-                  {label}
-                </span>
+                {v === "--placeholder" ? (
+                  <input readOnly tabIndex={-1} aria-label={label} placeholder={label} className={cn(fieldBare, "w-32 shrink-0 text-body font-medium")} />
+                ) : (
+                  <span className="w-32 shrink-0 text-body font-medium" style={{ color: `var(${v})` }}>
+                    {label}
+                  </span>
+                )}
                 <code className="flex-1 truncate font-mono text-caption text-faint-foreground">{v}</code>
                 <span className="tabular w-36 text-right text-small text-muted-foreground">
                   {r1?.toFixed(1)} / {r2?.toFixed(1)} · ≥{min}
                 </span>
-                <span className={cn("w-8 text-right text-small font-medium", ok ? "text-success" : "text-destructive")}>{ok ? "AA" : "✕"}</span>
+                <span className={cn("w-8 text-right text-small font-medium", ok ? "text-success" : "text-destructive")}>{!ok ? "✕" : v === "--placeholder" ? "✓" : "AA"}</span>
               </div>
             )
           })}
