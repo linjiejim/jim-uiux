@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { Check, ChevronDown, Search, X } from "@/registry/jim/lib/icons"
 import { s } from "@/registry/jim/lib/strings"
 import { Button } from "@/registry/jim/ui/button"
-import { controlClass } from "@/registry/jim/ui/input"
+import { fieldBare, fieldBox } from "@/registry/jim/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/jim/ui/popover"
 
 /*
@@ -40,47 +40,63 @@ export function FilterBar({ className, children, onClear, active }: { className?
   )
 }
 
-/** Search box. Debounce the query yourself (useDebouncedValue, 250ms). Esc clears. */
+/**
+ * Search box. Debounce the query yourself (useDebouncedValue, 250ms). Esc clears. `children`: what else is in it, at
+ * its end (a way of searching). The rest goes to the input.
+ */
 export function SearchInput({
   value,
   onValueChange,
   placeholder = s().searchPlaceholder,
   className,
+  children,
+  ref,
+  onKeyDown,
+  ...props
 }: {
   value: string
   onValueChange: (v: string) => void
   placeholder?: string
+  /** The box's: 240 wide unless this says otherwise. */
   className?: string
-}) {
-  const inputRef = React.useRef<HTMLInputElement>(null)
+  children?: React.ReactNode
+} & Omit<React.ComponentProps<"input">, "value" | "onChange" | "type" | "className">) {
+  const own = React.useRef<HTMLInputElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
   return (
-    <div className={cn("relative w-60 max-sm:w-full", className)}>
-      <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint-foreground" />
+    <label className={cn(fieldBox, "flex h-(--control-sm) w-60 cursor-text items-center gap-1.5 pr-1 pl-2 max-sm:w-full", className)}>
+      <Search className="size-4 shrink-0 text-faint-foreground" aria-hidden />
       <input
-        ref={inputRef}
+        ref={own}
         type="search"
         value={value}
         placeholder={placeholder}
         aria-label={placeholder}
         onChange={(e) => onValueChange(e.target.value)}
-        onKeyDown={(e) => e.key === "Escape" && value && (e.stopPropagation(), onValueChange(""))}
-        className={cn(controlClass, "h-(--control-sm) pl-8 pr-7 text-small [&::-webkit-search-cancel-button]:hidden")}
+        onKeyDown={(e) => {
+          onKeyDown?.(e)
+          if (e.defaultPrevented || e.key !== "Escape" || !value) return
+          e.stopPropagation()
+          onValueChange("")
+        }}
+        className={cn(fieldBare, "h-full w-full text-small [&::-webkit-search-cancel-button]:hidden")}
+        {...props}
       />
       {value && (
         <button
           type="button"
           aria-label={s().clear}
-          onClick={() => {
-            onValueChange("")
-            inputRef.current?.focus()
-          }}
+          // The input keeps the focus.
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onValueChange("")}
           // hit area 44 on touch
-          className="absolute right-1.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-sm text-faint-foreground hover:text-foreground after:absolute pointer-coarse:after:-inset-3"
+          className="relative grid size-5 shrink-0 place-items-center rounded-sm text-faint-foreground hover:text-foreground after:absolute pointer-coarse:after:-inset-3"
         >
           <X className="size-3.5" />
         </button>
       )}
-    </div>
+      {children}
+    </label>
   )
 }
 

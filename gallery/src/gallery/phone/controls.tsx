@@ -502,7 +502,7 @@ export function TextBox({ value, onChange, onEnter, placeholder, label, many, re
         {...shared}
         type="text"
         onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && onEnter?.()}
-        className={cn("ph-body min-w-0 flex-1 bg-transparent outline-none placeholder:text-faint-foreground", className)}
+        className={cn("ph-body min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder", className)}
       />
     )
   return (
@@ -513,7 +513,7 @@ export function TextBox({ value, onChange, onEnter, placeholder, label, many, re
           {value || " "}
           {value.endsWith("\n") && " "}
         </span>
-        <textarea {...shared} rows={1} className="absolute inset-0 size-full resize-none overflow-hidden bg-transparent py-[7.5px] outline-none placeholder:text-faint-foreground" />
+        <textarea {...shared} rows={1} className="absolute inset-0 size-full resize-none overflow-hidden bg-transparent py-[7.5px] outline-none placeholder:text-placeholder" />
       </div>
     </div>
   )

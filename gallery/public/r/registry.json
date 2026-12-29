@@ -583,6 +583,7 @@
     {
       "name": "input",
       "type": "registry:ui",
+      "description": "Under the pointer: it can be typed in, or picked from. */",
       "registryDependencies": [
         "@jim/field",
         "@jim/utils"
@@ -1209,7 +1210,7 @@
     {
       "name": "all",
       "type": "registry:item",
-      "description": "jim-uiux 1.18.1: theme, every component, hooks and libs",
+      "description": "jim-uiux 1.19.0: theme, every component, hooks and libs",
       "registryDependencies": [
         "@jim/utils",
         "@jim/theme",

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bell, ChevronDown, Folder, Home, Inbox, MoreHorizontal, Plus, Search, Settings } from "lucide-react"
+import { Bell, ChevronDown, Folder, Home, Inbox, MoreHorizontal, Plus, Settings } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CHART_SERIES, catClass } from "@/registry/jim/lib/categorical"
 import { Badge, StatusDot } from "@/registry/jim/ui/badge"
@@ -7,6 +7,7 @@ import { Button, IconButton } from "@/registry/jim/ui/button"
 import { Callout } from "@/registry/jim/ui/callout"
 import { Checkbox } from "@/registry/jim/ui/checkbox"
 import { Field } from "@/registry/jim/ui/field"
+import { SearchInput } from "@/registry/jim/ui/filter-bar"
 import { Input } from "@/registry/jim/ui/input"
 import { Kbd } from "@/registry/jim/ui/kbd"
 import { Progress } from "@/registry/jim/ui/progress"
@@ -143,6 +144,7 @@ function Panel({ title, sunken, children }: { title: string; sunken?: boolean; c
 /** A miniature app: sidebar, title bar, filters, a table with a selected row. */
 function AppFrame({ view, setView }: { view: string; setView: (v: string) => void }) {
   const [selected, setSelected] = React.useState(rows[1].id)
+  const [query, setQuery] = React.useState("")
   return (
     <div className="flex h-[400px] overflow-hidden rounded-lg border bg-background max-sm:h-auto">
       <aside className="flex w-48 shrink-0 flex-col gap-px border-r bg-sunken p-2 max-md:hidden">
@@ -179,10 +181,7 @@ function AppFrame({ view, setView }: { view: string; setView: (v: string) => voi
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
-          <div className="relative w-52 max-sm:w-full">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint-foreground" />
-            <Input placeholder={t("搜索名称或编号", "Search name or ID")} className="h-(--control-sm) pl-8 text-small" />
-          </div>
+          <SearchInput value={query} onValueChange={setQuery} placeholder={t("搜索名称或编号", "Search name or ID")} className="w-52" />
           <span className="inline-flex h-(--control-sm) items-center gap-1 rounded-md bg-selected px-2.5 text-small font-medium">
             {t("状态：", "Status: ")}
             {statusMeta.active.label} <ChevronDown className="size-3.5 text-faint-foreground" />

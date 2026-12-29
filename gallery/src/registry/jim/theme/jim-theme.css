@@ -49,12 +49,23 @@
   /* text */
   --foreground: #1a1a1a;
   --muted-foreground: #5c5c5c; /* secondary text */
-  --faint-foreground: #6b6b6b; /* meta, placeholder; still ≥4.5:1 */
+  --faint-foreground: #6b6b6b; /* meta; still ≥4.5:1 */
   --inverse-foreground: #f5f5f5;
 
   /* lines */
   --border: #e8e8e8; /* hairlines, cards, dividers */
   --input: #d4d4d4; /* input and control edges */
+
+  /* derived: an empty field's hint, lighter than anything there is to read (≥3:1); a field under the pointer */
+  --placeholder: color-mix(in oklab, var(--faint-foreground) 78%, var(--background));
+  --input-hover: color-mix(in oklab, var(--foreground) 24%, var(--input));
+  --field-hover: color-mix(in oklab, var(--foreground) 2.5%, var(--background));
+  /* derived: a panel docked beside the page (.beside) stands on the sidebar's ground, what's on it a step further */
+  --beside: var(--sunken);
+  --beside-sunken: color-mix(in oklab, var(--foreground) 2.5%, var(--sunken));
+  --beside-muted: color-mix(in oklab, var(--foreground) 7%, var(--sunken));
+  --beside-border: color-mix(in oklab, var(--foreground) 10%, var(--sunken));
+  --beside-input: color-mix(in oklab, var(--foreground) 19%, var(--sunken));
 
   /* the one accent */
   --primary: #1a1a1a;
@@ -203,6 +214,15 @@
   --border: #2e2e2e;
   --input: #3d3d3d;
 
+  --placeholder: color-mix(in oklab, var(--faint-foreground) 78%, var(--background));
+  --input-hover: color-mix(in oklab, var(--foreground) 24%, var(--input));
+  --field-hover: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
+  --beside: var(--sunken);
+  --beside-sunken: color-mix(in oklab, var(--foreground) 4%, var(--sunken));
+  --beside-muted: color-mix(in oklab, var(--foreground) 7%, var(--sunken));
+  --beside-border: color-mix(in oklab, var(--foreground) 10%, var(--sunken));
+  --beside-input: color-mix(in oklab, var(--foreground) 19%, var(--sunken));
+
   --primary: #ececec;
   --primary-foreground: #191919;
 
@@ -239,6 +259,18 @@
   /* dark: elevation reads from surface lightness + a 1px light ring */
   --shadow-popover: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.4);
   --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px rgb(0 0 0 / 0.55);
+}
+
+/* A panel docked beside the page (notes, an assistant): the sidebar's ground, so that it isn't read as part of the page.
+   Everything in it goes along through the tokens; nothing in it needs to know. */
+.beside {
+  --background: var(--beside);
+  --sunken: var(--beside-sunken);
+  --muted: var(--beside-muted);
+  --border: var(--beside-border);
+  --input: var(--beside-input);
+  --field-hover: color-mix(in oklab, var(--foreground) 3.5%, var(--beside));
+  background: var(--background);
 }
 
 /* ---------- knobs ---------- */
@@ -303,8 +335,11 @@
 [data-contrast="more"] {
   --muted-foreground: color-mix(in oklab, var(--foreground) 86%, var(--background)) !important;
   --faint-foreground: color-mix(in oklab, var(--foreground) 76%, var(--background)) !important;
+  --placeholder: var(--faint-foreground) !important;
   --border: color-mix(in oklab, var(--foreground) 26%, var(--background)) !important;
   --input: color-mix(in oklab, var(--foreground) 56%, var(--background)) !important;
+  --beside-border: color-mix(in oklab, var(--foreground) 26%, var(--sunken)) !important;
+  --beside-input: color-mix(in oklab, var(--foreground) 56%, var(--sunken)) !important;
   --accent: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
   --pressed: color-mix(in oklab, var(--foreground) 14%, transparent) !important;
   --focus-width: 3px !important;
@@ -314,8 +349,11 @@
   :root {
     --muted-foreground: color-mix(in oklab, var(--foreground) 86%, var(--background)) !important;
     --faint-foreground: color-mix(in oklab, var(--foreground) 76%, var(--background)) !important;
+    --placeholder: var(--faint-foreground) !important;
     --border: color-mix(in oklab, var(--foreground) 26%, var(--background)) !important;
     --input: color-mix(in oklab, var(--foreground) 56%, var(--background)) !important;
+    --beside-border: color-mix(in oklab, var(--foreground) 26%, var(--sunken)) !important;
+    --beside-input: color-mix(in oklab, var(--foreground) 56%, var(--sunken)) !important;
     --accent: color-mix(in oklab, var(--foreground) 8%, transparent) !important;
     --pressed: color-mix(in oklab, var(--foreground) 14%, transparent) !important;
     --focus-width: 3px !important;
@@ -331,6 +369,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-faint-foreground: var(--faint-foreground);
+  --color-placeholder: var(--placeholder);
   --color-card: var(--card);
   --color-card-foreground: var(--foreground);
   --color-popover: var(--popover);
@@ -344,6 +383,8 @@
   --color-selected: var(--selected);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-input-hover: var(--input-hover);
+  --color-field-hover: var(--field-hover);
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.19.0 · 2026-12-29
+
+A field looks like something you can type in, a placeholder no longer looks filled in, and a panel docked beside the page has a ground of its own (see `references/decisions.md`, 1.19.0).
+
+- Fields you can edit have a hover: the edge a step darker, the fill shifted a little. `Input`, `Textarea`, `Select`, `Combobox` and `SearchInput` all have it; focused, read-only and disabled fields don't change.
+- Placeholders in inputs take a new colour, `placeholder`, a step lighter than meta text (≥ 3:1). With more contrast on it equals meta text. The words a select shows with nothing picked stay as they were.
+- New `fieldBox` and `fieldBare` (in `input.tsx`): when a box holds more than the text, the box draws the edge, the hover and the focus once and the field in it draws none. New gallery example on Forms, more in the box than the text.
+- `SearchInput` takes something at its end (`children`, such as a switch for another way of searching), a `ref` and the input's other props, and pressing its icon starts typing too.
+- New `.beside` (in the theme): a panel docked beside the page stands on the sidebar's ground, and the lines and controls in it follow without any change to components. The gallery's panel beside the page wears it.
+- Fixed: when a button sits by the window's edge and the pointer leaves the window in one go, its tooltip stayed until the pointer came back. It now goes with the pointer.
+- New rules: a run of messages with a reply (the reply box stays beside the newest message and doesn't scroll away; mail has the newest on top, chat at the bottom); whatever unfolds also folds; in a workbench, places can be dragged into your own order, pointing at one doesn't change the second column, and a group used now and then is pinned to the column's foot.
+- New in the guards: placeholders ≥ 3:1; in a panel beside the page, meta text ≥ 4.5:1 and, with more contrast on, control edges ≥ 3:1.
+- When upgrading: reinstall `theme` together with the components or the guards, which use the new names `text-placeholder`, `border-input-hover`, `bg-field-hover` and `beside`. Change `placeholder:text-faint-foreground` in your own code to `placeholder:text-placeholder`.
+
 ## 1.18.1 · 2026-12-28
 
 - Fixed: in a list that uses `MotionRow`, one long line made the whole row wider than the list, and the time and buttons at its right were pushed out of sight. Rows are now as wide as the list, and long text ends in an ellipsis as it should. Projects using `@jim/use-list-motion` only need to update that one file.

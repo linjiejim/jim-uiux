@@ -20,6 +20,30 @@ export function TooltipProvider({ delayDuration = 500, ...props }: React.Compone
 }
 
 /**
+ * In an open tip. Radix waits for the pointer's next move to see that it left; out of the window in one go (a control
+ * by the window's edge) there is no next move, and the tip would stay until the pointer came back. So it's told.
+ */
+function GoneWithThePointer() {
+  React.useEffect(() => {
+    const root = document.documentElement
+    let telling = 0
+    const back = () => window.clearInterval(telling)
+    const gone = () => {
+      back()
+      telling = window.setInterval(() => document.dispatchEvent(new PointerEvent("pointermove", { clientX: -1e5, clientY: -1e5 })), 50)
+    }
+    root.addEventListener("pointerleave", gone)
+    root.addEventListener("pointerenter", back)
+    return () => {
+      back()
+      root.removeEventListener("pointerleave", gone)
+      root.removeEventListener("pointerenter", back)
+    }
+  }, [])
+  return null
+}
+
+/**
  * Names an icon-only control or adds a short fact. Never the only place
  * for something the user must read, and never on touch-only paths.
  */
@@ -76,6 +100,7 @@ export function Tooltip({
           )}
         >
           {content}
+          <GoneWithThePointer />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

@@ -141,11 +141,12 @@ export function over(fg: Color, bg: Color): Color {
 
 export const SURFACES = ["--background", "--sunken", "--popover"]
 
-/** The floors: body text 7:1, secondary text and status colours 4.5:1, the accent and focus ring 3:1. */
+/** The floors: body text 7:1, secondary text and status colours 4.5:1, a placeholder, the accent and focus ring 3:1. */
 export const RULES: Rule[] = [
   ["--foreground", [...SURFACES, "--muted", "--selected", "--destructive-subtle"], 7],
   ["--muted-foreground", [...SURFACES, "--muted", "--selected"], 4.5],
-  ["--faint-foreground", SURFACES, 4.5],
+  ["--faint-foreground", [...SURFACES, "--beside-sunken"], 4.5],
+  ["--placeholder", [...SURFACES, "--field-hover"], 3],
   ["--primary-foreground", ["--primary"], 4.5],
   ["--background", ["--destructive"], 4.5],
   ["--inverse-foreground", ["--inverse"], 4.5],
@@ -165,6 +166,7 @@ export const MORE_RULES: Rule[] = [
   ["--muted-foreground", [...SURFACES, "--muted"], 7],
   ["--faint-foreground", SURFACES, 5.5],
   ["--input", ["--background", "--popover"], 3],
+  ["--beside-input", ["--beside"], 3],
 ]
 
 /** Rules for a scope: the floors, every categorical colour it declares, and the stricter set under "more". */
